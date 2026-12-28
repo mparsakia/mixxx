@@ -1,5 +1,10 @@
 #include "waveform/renderers/allshader/waveformrendererfiltered.h"
 
+#include <QDomNode>
+#include <algorithm>
+#include <array>
+#include <cmath>
+
 #include "rendergraph/material/rgbmaterial.h"
 #include "rendergraph/vertexupdaters/rgbvertexupdater.h"
 #include "track/track.h"
@@ -21,7 +26,11 @@ WaveformRendererFiltered::WaveformRendererFiltered(
     setUsePreprocess(true);
 }
 
-void WaveformRendererFiltered::onSetup(const QDomNode&) {
+void WaveformRendererFiltered::onSetup(const QDomNode& node) {
+    const float pitch = node.firstChildElement(QStringLiteral("BarPitch")).text().toFloat();
+    const float width = node.firstChildElement(QStringLiteral("BarWidth")).text().toFloat();
+    m_barPitch = pitch >= 2.f ? pitch : 0.f;
+    m_barWidth = width > 0.f ? math_min(width, m_barPitch) : m_barPitch * 0.6f;
 }
 
 void WaveformRendererFiltered::preprocess() {
@@ -92,19 +101,6 @@ bool WaveformRendererFiltered::preprocessInner() {
 
     const float heightFactor = allGain * halfBreadth / m_maxValue;
 
-    // Effective visual frame for x
-    double xVisualFrame = qRound(firstVisualFrame / visualIncrementPerPixel) *
-            visualIncrementPerPixel;
-
-    const int numVerticesPerLine = 6; // 2 triangles
-
-    // low, mid, high + horizontal axis
-    int reserved = numVerticesPerLine * (pixelLength * 3 + 1);
-
-    geometry().setDrawingMode(Geometry::DrawingMode::Triangles);
-    geometry().allocate(reserved);
-    markDirtyGeometry();
-
     QVector3D rgb[3];
     if (m_bRgbStacked) {
         rgb[0] = QVector3D(static_cast<float>(m_rgbLowColor_r),
@@ -127,6 +123,31 @@ bool WaveformRendererFiltered::preprocessInner() {
                 static_cast<float>(m_highColor_g),
                 static_cast<float>(m_highColor_b));
     }
+
+    if (m_barPitch > 0.f) {
+        addBars(data,
+                visualFramesSize,
+                firstVisualFrame,
+                visualIncrementPerPixel * devicePixelRatio,
+                halfBreadth,
+                heightFactor,
+                bandGain,
+                rgb);
+        return true;
+    }
+
+    // Effective visual frame for x
+    double xVisualFrame = qRound(firstVisualFrame / visualIncrementPerPixel) *
+            visualIncrementPerPixel;
+
+    const int numVerticesPerLine = 6; // 2 triangles
+
+    // low, mid, high + horizontal axis
+    int reserved = numVerticesPerLine * (pixelLength * 3 + 1);
+
+    geometry().setDrawingMode(Geometry::DrawingMode::Triangles);
+    geometry().allocate(reserved);
+    markDirtyGeometry();
 
     RGBVertexUpdater axisVertexUpdater{geometry().vertexDataAs<Geometry::RGBColoredPoint2D>()};
     axisVertexUpdater.addRectangle({0.f,
@@ -201,6 +222,74 @@ bool WaveformRendererFiltered::preprocessInner() {
     markDirtyMaterial();
 
     return true;
+}
+
+// Draws one solid bar per fixed slice of the track, instead of one line per pixel.
+void WaveformRendererFiltered::addBars(const WaveformData* data,
+        int visualFramesSize,
+        double firstVisualFrame,
+        double visualFramesPerPixel,
+        float halfBreadth,
+        float heightFactor,
+        const float (&bandGain)[3],
+        const QVector3D (&rgb)[3]) {
+    // The slices are whole numbers of visual frames counted from the start of the
+    // track, so a bar keeps its height while it scrolls. Rounding the slice to
+    // quarter-octave steps keeps the grid stable while the tempo is nudged.
+    const double targetFrames = math_max(1.0, m_barPitch * visualFramesPerPixel);
+    const int framesPerBar = math_max(1,
+            static_cast<int>(std::lround(
+                    std::exp2(std::round(std::log2(targetFrames) * 4.0) / 4.0))));
+    const double pixelsPerBar = framesPerBar / visualFramesPerPixel;
+    const float barWidth = static_cast<float>(pixelsPerBar * m_barWidth / m_barPitch);
+
+    const double length = m_pWaveformRenderer->getLength();
+    const int firstBar = math_max(0, static_cast<int>(std::floor(firstVisualFrame / framesPerBar)));
+    const int lastBar = math_min((visualFramesSize - 1) / framesPerBar,
+            static_cast<int>(std::ceil(
+                    (firstVisualFrame + length * visualFramesPerPixel) / framesPerBar)));
+    const int numBars = math_max(0, lastBar - firstBar + 1);
+
+    constexpr int kNumVerticesPerRectangle = 6;
+    constexpr float kMinHalfHeight = 1.5f;
+    geometry().setDrawingMode(Geometry::DrawingMode::Triangles);
+    geometry().allocate(kNumVerticesPerRectangle * numBars * 3);
+    markDirtyGeometry();
+    RGBVertexUpdater vertexUpdater{geometry().vertexDataAs<Geometry::RGBColoredPoint2D>()};
+
+    const double devicePixelRatio = m_pWaveformRenderer->getDevicePixelRatio();
+    for (int bar = firstBar; bar <= lastBar; ++bar) {
+        std::array<float, 3> peak{};
+        const int stop = math_min((bar + 1) * framesPerBar, visualFramesSize) * 2;
+        for (int i = bar * framesPerBar * 2; i < stop; ++i) {
+            peak[0] = math_max(peak[0], static_cast<float>(data[i].filtered.low));
+            peak[1] = math_max(peak[1], static_cast<float>(data[i].filtered.mid));
+            peak[2] = math_max(peak[2], static_cast<float>(data[i].filtered.high));
+        }
+        for (int band = 0; band < 3; ++band) {
+            peak[band] = math_max(kMinHalfHeight, heightFactor * peak[band] * bandGain[band]);
+        }
+
+        // Tallest band first, so that a shorter band is never hidden behind it.
+        std::array<int, 3> order{0, 1, 2};
+        std::stable_sort(order.begin(), order.end(), [&peak](int a, int b) {
+            return peak[a] > peak[b];
+        });
+
+        // Snap to device pixels, so that all bars are equally wide and sharp.
+        const double x = static_cast<double>(bar) * framesPerBar - firstVisualFrame;
+        const float left = static_cast<float>(
+                std::round(x / visualFramesPerPixel * devicePixelRatio) / devicePixelRatio);
+        const float width = static_cast<float>(
+                math_max(1.0, std::round(barWidth * devicePixelRatio)) / devicePixelRatio);
+        for (const int band : order) {
+            vertexUpdater.addRectangle({left, halfBreadth - peak[band]},
+                    {left + width, halfBreadth + peak[band]},
+                    rgb[band]);
+        }
+    }
+
+    markDirtyMaterial();
 }
 
 } // namespace allshader

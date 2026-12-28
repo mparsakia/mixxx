@@ -69,6 +69,8 @@ class Library: public QObject {
 
     void bindSearchboxWidget(WSearchLineEdit* pSearchboxWidget);
     void bindSidebarWidget(WLibrarySidebar* sidebarWidget);
+    /// Sets the folder with the skin's own sidebar icons. Empty restores the built-in ones.
+    void setSidebarIconDir(const QString& iconDir);
     void bindLibraryWidget(WLibrary* libraryWidget,
                     KeyboardEventFilter* pKeyboard);
 

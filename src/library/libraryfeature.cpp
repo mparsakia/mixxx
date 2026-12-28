@@ -1,5 +1,6 @@
 #include "library/libraryfeature.h"
 
+#include <QFile>
 #include <QStandardPaths>
 
 #include "library/library.h"
@@ -30,6 +31,15 @@ LibraryFeature::LibraryFeature(
     if (!m_iconName.isEmpty()) {
         m_icon = QIcon(kIconPath.arg(m_iconName));
     }
+}
+
+void LibraryFeature::setIconDir(const QString& iconDir) {
+    if (m_iconName.isEmpty()) {
+        return;
+    }
+    const QString skinIcon = iconDir + QStringLiteral("/ic_library_%1.svg").arg(m_iconName);
+    const bool useSkinIcon = !iconDir.isEmpty() && QFile::exists(skinIcon);
+    m_icon = QIcon(useSkinIcon ? skinIcon : kIconPath.arg(m_iconName));
 }
 
 void LibraryFeature::selectAndActivate(const QModelIndex& index) {

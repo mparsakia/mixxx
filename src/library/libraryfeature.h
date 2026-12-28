@@ -48,6 +48,10 @@ class LibraryFeature : public QObject {
         return m_icon;
     }
 
+    /// Uses the icon from a skin's folder, or the built-in icon if the folder is
+    /// empty or has none for this feature.
+    void setIconDir(const QString& iconDir);
+
     virtual bool dropAccept([[maybe_unused]] const QList<QUrl>& urls,
             [[maybe_unused]] QObject* pSource) {
         return false;

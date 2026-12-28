@@ -19,9 +19,11 @@ using namespace rendergraph;
 namespace allshader {
 
 WaveformRenderBeat::WaveformRenderBeat(WaveformWidgetRenderer* waveformWidget,
-        ::WaveformRendererAbstract::PositionSource type)
+        ::WaveformRendererAbstract::PositionSource type,
+        Layer layer)
         : ::WaveformRendererAbstract(waveformWidget),
-          m_isSlipRenderer(type == ::WaveformRendererAbstract::Slip) {
+          m_isSlipRenderer(type == ::WaveformRendererAbstract::Slip),
+          m_layer(layer) {
     initForRectangles<UniColorMaterial>(0);
     setUsePreprocess(true);
 }
@@ -29,6 +31,9 @@ WaveformRenderBeat::WaveformRenderBeat(WaveformWidgetRenderer* waveformWidget,
 void WaveformRenderBeat::setup(const QDomNode& node, const SkinContext& skinContext) {
     m_color = QColor(skinContext.selectString(node, QStringLiteral("BeatColor")));
     m_color = WSkinColor::getCorrectColor(m_color).toRgb();
+    // The slip overlay has only one beat renderer, so it always stays enabled.
+    const bool drawsBars = skinContext.selectDouble(node, QStringLiteral("BarPitch")) > 0;
+    m_enabled = m_isSlipRenderer || drawsBars == (m_layer == Layer::BehindSignal);
 }
 
 void WaveformRenderBeat::draw(QPainter*, QPaintEvent*) {
@@ -43,6 +48,10 @@ void WaveformRenderBeat::preprocess() {
 }
 
 bool WaveformRenderBeat::preprocessInner() {
+    if (!m_enabled) {
+        return false;
+    }
+
     const TrackPointer trackInfo = m_pWaveformRenderer->getTrackInfo();
 
     if (!trackInfo || (m_isSlipRenderer && !m_pWaveformRenderer->isSlipActive())) {

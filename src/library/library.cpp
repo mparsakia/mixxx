@@ -343,6 +343,12 @@ void Library::bindSearchboxWidget(WSearchLineEdit* pSearchboxWidget) {
             &LibraryControl::setLibraryFocus);
 }
 
+void Library::setSidebarIconDir(const QString& iconDir) {
+    for (const auto& pFeature : std::as_const(m_features)) {
+        pFeature->setIconDir(iconDir);
+    }
+}
+
 void Library::bindSidebarWidget(WLibrarySidebar* pSidebarWidget) {
     const auto sidebarHoverExpandDelay =
             m_pConfig->getValue(

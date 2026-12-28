@@ -52,6 +52,9 @@ WaveformWidget::WaveformWidget(QWidget* parent,
     // WaveformRendererStem do the rendering, and vice-versa.
     pOpacityNode->appendChildNode(addRendererNode<WaveformRendererStem>());
 #endif
+    pOpacityNode->appendChildNode(addRendererNode<WaveformRenderBeat>(
+            ::WaveformRendererAbstract::Play,
+            WaveformRenderBeat::Layer::BehindSignal));
     std::unique_ptr<WaveformRendererSignalBase> pWaveformRendererSignal = addWaveformSignalRenderer(
             type, options, ::WaveformRendererAbstract::Play);
     m_pWaveformRendererSignal = pWaveformRendererSignal.get();

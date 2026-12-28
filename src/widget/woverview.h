@@ -225,6 +225,10 @@ class WOverview : public WWidget, public TrackDropTarget {
     QColor m_labelTextColor;
     QColor m_labelBackgroundColor;
     QColor m_axesColor;
+    // Draws the waveform as solid bars if the skin sets <BarPitch>, in logical pixels.
+    double m_barPitch{0.0};
+    double m_barWidth{0.0};
+    QImage drawAsBars(const QImage& source, const QSize& size) const;
     QColor m_playPosColor;
     QColor m_endOfTrackColor;
     QColor m_passthroughOverlayColor;

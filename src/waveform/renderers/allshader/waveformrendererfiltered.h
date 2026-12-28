@@ -1,8 +1,12 @@
 #pragma once
 
+#include <QVector3D>
+
 #include "rendergraph/geometrynode.h"
 #include "util/class.h"
 #include "waveform/renderers/allshader/waveformrenderersignalbase.h"
+
+struct WaveformData;
 
 namespace allshader {
 class WaveformRendererFiltered;
@@ -24,7 +28,18 @@ class allshader::WaveformRendererFiltered final
 
   private:
     const bool m_bRgbStacked;
+    // Bar mode, enabled by a skin that sets <BarPitch>. Both are in logical pixels.
+    float m_barPitch{0.f};
+    float m_barWidth{0.f};
     bool preprocessInner();
+    void addBars(const WaveformData* data,
+            int visualFramesSize,
+            double firstVisualFrame,
+            double visualFramesPerPixel,
+            float halfBreadth,
+            float heightFactor,
+            const float (&bandGain)[3],
+            const QVector3D (&rgb)[3]);
 
     DISALLOW_COPY_AND_ASSIGN(WaveformRendererFiltered);
 };

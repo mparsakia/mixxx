@@ -149,6 +149,13 @@ void WOverview::setup(const QDomNode& node, const SkinContext& context) {
 
     m_backgroundColor = m_signalColors.getBgColor();
     m_axesColor = m_signalColors.getAxesColor();
+    m_barPitch = context.selectDouble(node, QStringLiteral("BarPitch"));
+    m_barWidth = context.selectDouble(node, QStringLiteral("BarWidth"));
+    if (m_barPitch < 2.0) {
+        m_barPitch = 0.0;
+    } else if (m_barWidth <= 0.0 || m_barWidth > m_barPitch) {
+        m_barWidth = m_barPitch * 0.6;
+    }
     m_playPosColor = m_signalColors.getPlayPosColor();
     m_passthroughOverlayColor = m_signalColors.getPassthroughOverlayColor();
     m_playedOverlayColor = m_signalColors.getPlayedOverlayColor();
@@ -782,6 +789,40 @@ void WOverview::drawAxis(QPainter* pPainter) {
     }
 }
 
+QImage WOverview::drawAsBars(const QImage& source, const QSize& size) const {
+    const int pitch = math_max(2, static_cast<int>(std::lround(m_barPitch * m_devicePixelRatio)));
+    const int barWidth = math_clamp(
+            static_cast<int>(std::lround(m_barWidth * m_devicePixelRatio)), 1, pitch);
+    QImage bars(size, QImage::Format_ARGB32_Premultiplied);
+    bars.fill(Qt::transparent);
+    if (source.isNull() || size.isEmpty()) {
+        return bars;
+    }
+
+    // One column per bar holds the average level of that slice of the track.
+    const int numBars = math_max(1, size.width() / pitch);
+    const QImage columns = source.scaled(
+            QSize(numBars, size.height()), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    const int middle = size.height() / 2;
+    // m_lowColor is half transparent for the blended styles; solid bars need the full colour.
+    QColor barColor = m_lowColor;
+    barColor.setAlpha(255);
+    QPainter painter(&bars);
+    for (int bar = 0; bar < numBars; ++bar) {
+        // The bar reaches as far from the middle as the column is at least a third opaque.
+        int reach = 1;
+        for (int y = 0; y < middle; ++y) {
+            if (math_max(qAlpha(columns.pixel(bar, y)),
+                        qAlpha(columns.pixel(bar, size.height() - 1 - y))) > 85) {
+                reach = middle - y;
+                break;
+            }
+        }
+        painter.fillRect(bar * pitch, middle - reach, barWidth, 2 * reach, barColor);
+    }
+    return bars;
+}
+
 void WOverview::drawWaveformPixmap(QPainter* pPainter) {
     if (m_waveformSourceImage.isNull()) {
         return;
@@ -826,9 +867,12 @@ void WOverview::drawWaveformPixmap(QPainter* pPainter) {
             // Rotate pixmap
             croppedImage = croppedImage.transformed(QTransform(0, 1, 1, 0, 0, 0));
         }
-        m_waveformImageScaled = croppedImage.scaled(size() * m_devicePixelRatio,
-                Qt::IgnoreAspectRatio,
-                Qt::SmoothTransformation);
+        const QSize targetSize = size() * m_devicePixelRatio;
+        m_waveformImageScaled = m_barPitch > 0.0 && m_orientation == Qt::Horizontal
+                ? drawAsBars(croppedImage, targetSize)
+                : croppedImage.scaled(targetSize,
+                          Qt::IgnoreAspectRatio,
+                          Qt::SmoothTransformation);
         m_diffGain = diffGain;
     }
 

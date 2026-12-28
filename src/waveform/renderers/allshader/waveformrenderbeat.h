@@ -19,9 +19,18 @@ class allshader::WaveformRenderBeat final
           public rendergraph::GeometryNode {
     Q_OBJECT
   public:
+    // Beat lines are drawn over the waveform, or behind it if the skin draws the
+    // waveform as solid bars. A widget holds one renderer for each layer, and
+    // setup() leaves only the matching one enabled.
+    enum class Layer {
+        OverSignal,
+        BehindSignal,
+    };
+
     explicit WaveformRenderBeat(WaveformWidgetRenderer* waveformWidget,
             ::WaveformRendererAbstract::PositionSource type =
-                    ::WaveformRendererAbstract::Play);
+                    ::WaveformRendererAbstract::Play,
+            Layer layer = Layer::OverSignal);
 
     // Pure virtual from WaveformRendererAbstract, not used
     void draw(QPainter* painter, QPaintEvent* event) override final;
@@ -39,6 +48,8 @@ class allshader::WaveformRenderBeat final
   private:
     QColor m_color;
     bool m_isSlipRenderer;
+    const Layer m_layer;
+    bool m_enabled{true};
 
     bool preprocessInner();
 
