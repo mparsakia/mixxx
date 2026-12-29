@@ -3725,9 +3725,10 @@ WTrackTableViewHeader { background-color: #efefef; border: none; border-bottom: 
 WTrackTableViewHeader::section { background-color: #efefef; border-image: none; border: none; border-right: 1px solid #d6d6d6; padding: 3px 4px; }
 WTrackTableViewHeader::up-arrow, WTrackTableViewHeader::down-arrow { background-color: #efefef; }
 
-#LatencyMeterBox, #LatencyMeterBox[highlight="0"] { background-color: #d3e6c8; border: 1px solid #a5bd98; border-radius: 2px; }
-#LatencyMeterBox[highlight="1"] { background-color: #d3e6c8; border: 1px solid #c11f12; border-radius: 2px; }
-#LatencyLabel { color: #6c6c6c; }
+#LatencyBatteryContainer { background-color: #e4e4e4; border: 1px solid rgba(0, 0, 0, 20); border-radius: 5px; padding: 2px 6px 2px 4px; qproperty-layoutAlignment: 'AlignVCenter'; }
+#LatencyMeterBox, #LatencyMeterBox[highlight="0"], #LatencyMeterBox[highlight="1"] { background-color: #dde5d8; border: 1px solid #c3cebc; border-radius: 2px; }
+#LatencyLabel { color: #909090; font-weight: normal; }
+#LatencyLabel[highlight="1"] { color: #a8584e; }
 /* The padding keeps the square contents clear of the round corners. */
 WTrackTableView, WTrackTableView:focus { border: 1px solid #cacaca; border-radius: 7px; padding: 2px; }
 WTrackTableView:focus { border-color: #a8a8a8; }

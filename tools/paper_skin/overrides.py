@@ -517,15 +517,30 @@ for f in ('mixer/vumeter_main.xml', 'mixer/vumeter_deck.xml'):
     i = s.index('<!-- Right -->')
     write(f, s[:i].replace('/vu_deck_', '/vu_deck_left_') + s[i:].replace('/vu_deck_', '/vu_deck_right_'))
 
-# --- buffer meter: a small green LCD ------------------------------------------------------
-LCD, LCD_OFF, LCD_ON = '#d3e6c8', '#bfd6b2', '#23803a'
+# --- buffer meter: a small muted pill, label and LCD side by side ----------------------------
+# It is background information. Only the label changes color when the audio overloads.
+LCD, LCD_OFF, LCD_ON = '#dde5d8', '#ced9c7', '#86a88d'
 for f, lit in (('latency_bg.png', False), ('latency_over.png', True)):
-    im = Image.new('RGBA', (66, 9), rgb(LCD))
-    for i in range(16):
-        c = (LCD_ON if i < 11 else '#d98a12' if i < 14 else RED) if lit else LCD_OFF
-        im.paste(rgb(c), (1 + i * 4, 1, 4 + i * 4, 8))
+    im = Image.new('RGBA', (49, 6), rgb(LCD))
+    for i in range(12):
+        c = (LCD_ON if i < 8 else '#d3ae74' if i < 10 else '#c47d73') if lit else LCD_OFF
+        im.paste(rgb(c), (1 + i * 4, 1, 4 + i * 4, 5))
     im.save(f'{OUT}/paper/style/{f}')
-edit('toolbar.xml', (r'<Size>61f,7f</Size>', '<Size>68f,11f</Size>'), (r'<Size>59f,5f</Size>', '<Size>66f,9f</Size>'), (r'<PeakHoldSize>5</PeakHoldSize>', '<PeakHoldSize>4</PeakHoldSize><SegmentLength>4</SegmentLength>'))
+s = open(f'{OUT}/toolbar.xml').read()
+i = s.index('<ObjectName>LatencyBatteryContainer</ObjectName>')
+a = s.index('<Children>', i) + len('<Children>')
+b = s.index('</WidgetGroup><!-- LatencyBatteryContainer -->', a)
+group = s[a:b]
+meter = re.search(r'<WidgetGroup>\s*<ObjectName>LatencyMeterBox</ObjectName>.*?</WidgetGroup><!-- LatencyMeterBox -->', group, re.S)[0]
+label = re.search(r'<Label>.*?</Label>', group, re.S)[0]
+overload = re.search(r'<Connection>\s*<ConfigKey>\[App\],audio_latency_overload</ConfigKey>.*?</Connection>', meter, re.S)[0]
+meter = meter.replace(overload, '')
+meter, n = re.subn(r'<Size>61f,7f</Size>', '<Size>51f,8f</Size>', meter); assert n == 1
+meter, n = re.subn(r'<Size>59f,5f</Size>', '<Size>49f,6f</Size>', meter); assert n == 1
+meter, n = re.subn(r'<PeakHoldSize>5</PeakHoldSize>', '<PeakHoldSize>4</PeakHoldSize><SegmentLength>4</SegmentLength>', meter); assert n == 1
+label = label.replace('<Size>0min,10f</Size>', '<Size>36f,14f</Size>').replace('Buffer %', 'Buffer').replace('</Label>', overload + '</Label>')
+s = s[:a] + label + meter + '</Children>' + s[b:]
+write('toolbar.xml', s)
 
 # --- pressed buttons and the track table ----------------------------
 s = open(p).read()
@@ -535,9 +550,10 @@ s = s.replace(f'background-color: {PRESSED};', ON_PANE)
 ROW, ROW_ALT, ROW_ON = SHEET, '#ededed', '#d9e1ee'
 s = s.replace('background-color: #cecece;', f'background-color: {ROW_ON};')
 s += f"""
-#LatencyMeterBox, #LatencyMeterBox[highlight="0"] {{ background-color: {LCD}; border: 1px solid #a5bd98; border-radius: 2px; }}
-#LatencyMeterBox[highlight="1"] {{ background-color: {LCD}; border: 1px solid {RED}; border-radius: 2px; }}
-#LatencyLabel {{ color: #6c6c6c; }}
+#LatencyBatteryContainer {{ background-color: #e4e4e4; border: 1px solid rgba(0, 0, 0, 20); border-radius: 5px; padding: 2px 6px 2px 4px; qproperty-layoutAlignment: 'AlignVCenter'; }}
+#LatencyMeterBox, #LatencyMeterBox[highlight="0"], #LatencyMeterBox[highlight="1"] {{ background-color: {LCD}; border: 1px solid #c3cebc; border-radius: 2px; }}
+#LatencyLabel {{ color: #909090; font-weight: normal; }}
+#LatencyLabel[highlight="1"] {{ color: #a8584e; }}
 /* The padding keeps the square contents clear of the round corners. */
 WTrackTableView, WTrackTableView:focus {{ border: 1px solid #cacaca; border-radius: 7px; padding: 2px; }}
 WTrackTableView:focus {{ border-color: #a8a8a8; }}

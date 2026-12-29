@@ -154,21 +154,23 @@
         <ObjectName>LatencyBatteryContainer</ObjectName>
         <Layout>horizontal</Layout>
         <SizePolicy>min,min</SizePolicy>
-        <Children>
-
-          <WidgetGroup>
-            <ObjectName></ObjectName>
-            <Layout>vertical</Layout>
-            <Children>
-              <WidgetGroup><Size>,0min</Size></WidgetGroup>
-              <WidgetGroup>
+        <Children><Label>
+                <ObjectName>LatencyLabel</ObjectName>
+                <TooltipId>audio_latency_and_overload_indicator</TooltipId>
+                <Size>36f,14f</Size>
+                <Alignment>center</Alignment>
+                <Text>Buffer</Text>
+              <Connection>
+                  <ConfigKey>[App],audio_latency_overload</ConfigKey>
+                  <BindProperty>highlight</BindProperty>
+                </Connection></Label><WidgetGroup>
                 <ObjectName>LatencyMeterBox</ObjectName>
-                <Size>68f,11f</Size>
+                <Size>51f,8f</Size>
                 <Layout>vertical</Layout>
                 <Children>
                   <VuMeter>
                     <TooltipId>audio_latency_and_overload_indicator</TooltipId>
-                    <Size>66f,9f</Size>
+                    <Size>49f,6f</Size>
                     <PathBack>skin:/<Variable name="StyleScheme"/>/style/latency_bg.png</PathBack>
                     <PathVu>skin:/<Variable name="StyleScheme"/>/style/latency_over.png</PathVu>
                     <Horizontal>true</Horizontal>
@@ -181,22 +183,8 @@
                     </Connection>
                   </VuMeter>
                 </Children>
-                <Connection>
-                  <ConfigKey>[App],audio_latency_overload</ConfigKey>
-                  <BindProperty>highlight</BindProperty>
-                </Connection>
-              </WidgetGroup><!-- LatencyMeterBox -->
-              <Label>
-                <ObjectName>LatencyLabel</ObjectName>
-                <TooltipId>audio_latency_and_overload_indicator</TooltipId>
-                <Size>0min,10f</Size>
-                <Alignment>center</Alignment>
-                <Text>Buffer %</Text>
-              </Label>
-            </Children>
-          </WidgetGroup><!-- LatencyMeterBox -->
-        </Children>
-      </WidgetGroup><!-- LatencyBatteryContainer -->
+                
+              </WidgetGroup><!-- LatencyMeterBox --></Children></WidgetGroup><!-- LatencyBatteryContainer -->
 
       <WidgetGroup><Size>7f,1min</Size></WidgetGroup>
 
