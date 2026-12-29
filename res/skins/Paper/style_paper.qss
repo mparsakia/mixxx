@@ -3741,3 +3741,21 @@ WTrackTableView::corner, WTrackTableView QAbstractScrollArea::corner { backgroun
 WTrackTableViewHeader { border-bottom: 1px solid #d0d0d0; margin: 0px; padding: 0px; }
 WTrackTableView { qproperty-extendedRowLineColor: #cecece; background-color: #f8f8f8; alternate-background-color: #f1f1f1; }
 WTrackTableViewHeader { border-radius: 0px; border-bottom-right-radius: 0px; qproperty-boldSortedColumn: true; }
+
+#LatencyLabel { font-size: 9px; margin: 0px; padding: 0px; }
+#PreviewBlock, #CoverBox { background-color: transparent; border: none; margin: 0px; padding: 0px; }
+#PreviewBlock { qproperty-layoutSpacing: 5; margin-bottom: 5px; margin-left: 3px; }
+#PreviewDeck { margin: 0px; padding: 0px; border: none; qproperty-layoutSpacing: 3; }
+#PreviewTitleEjectRow { qproperty-layoutSpacing: 5; }
+#PreviewDeckLeftPart { qproperty-layoutSpacing: 2; }
+#PreviewEjectBox { padding: 0px; }
+/* An empty preview deck shows where its waveform will be. */
+#PreviewDeck #OverviewBox { margin: 0px; border: 1px solid #dcdcdc; border-radius: 4px; background-color: #e8e8e8; }
+/* The highlight is a rounded pane around icon and name; the arrow stays outside of it. */
+WLibrarySidebar::item { padding: 5px 4px; border: 1px solid transparent; border-radius: 6px; }
+WLibrarySidebar::item:hover:!selected { background-color: #e3e3e3; border: 1px solid #e3e3e3; }
+WLibrarySidebar::item:selected { background-color: #d9e1ee; border: 1px solid #d9e1ee; }
+WLibrarySidebar[dragHover="true"]::item:hover { border: 1px solid #1d4fa8; }
+WLibrarySidebar:focus { border: 1px solid #d9d9d9; border-radius: 6px; }
+/* Qt fills the space of the arrow like the item, so the arrow covers that again. */
+WLibrarySidebar::branch:open:has-children:has-siblings, WLibrarySidebar::branch:open:has-children:!has-siblings, WLibrarySidebar::branch:open:!has-children:has-siblings, WLibrarySidebar::branch:open:!has-children:!has-siblings, WLibrarySidebar::branch:closed:has-children:has-siblings, WLibrarySidebar::branch:closed:has-children:!has-siblings, WLibrarySidebar::branch:closed:!has-children:has-siblings, WLibrarySidebar::branch:closed:!has-children:!has-siblings, WLibrarySidebar::branch:open:has-children:has-siblings:selected, WLibrarySidebar::branch:open:has-children:!has-siblings:selected, WLibrarySidebar::branch:open:!has-children:has-siblings:selected, WLibrarySidebar::branch:open:!has-children:!has-siblings:selected, WLibrarySidebar::branch:closed:has-children:has-siblings:selected, WLibrarySidebar::branch:closed:has-children:!has-siblings:selected, WLibrarySidebar::branch:closed:!has-children:has-siblings:selected, WLibrarySidebar::branch:closed:!has-children:!has-siblings:selected, WLibrarySidebar::branch:open:has-children:has-siblings:hover, WLibrarySidebar::branch:open:has-children:!has-siblings:hover, WLibrarySidebar::branch:open:!has-children:has-siblings:hover, WLibrarySidebar::branch:open:!has-children:!has-siblings:hover, WLibrarySidebar::branch:closed:has-children:has-siblings:hover, WLibrarySidebar::branch:closed:has-children:!has-siblings:hover, WLibrarySidebar::branch:closed:!has-children:has-siblings:hover, WLibrarySidebar::branch:closed:!has-children:!has-siblings:hover { background-color: #efefef; }

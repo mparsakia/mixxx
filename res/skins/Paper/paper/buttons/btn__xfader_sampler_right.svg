@@ -1,11 +1,1 @@
-<svg width="21" height="18" version="1.1" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="a" x1="-11.2589" x2="-1.077" y1="8" y2="8" gradientTransform="matrix(.875436 0 0 .875445 -12.0953 -16.2929)" gradientUnits="userSpaceOnUse">
-      <stop offset="0"/>
-      <stop stop-color="#1a1a1a" stop-opacity="0" offset="1"/>
-    </linearGradient>
-  </defs>
-  <rect x=".5" y="6" width="20" height="8" rx="4" ry="4" fill="#e7e7e7"/>
-  <circle transform="scale(-1,1)" cx="-16.5" cy="10" r="4" fill="#707070"/>
-  <ellipse transform="matrix(-.500007 -.866021 -.86603 .499993 0 0)" cx="-16.9102" cy="-9.28933" rx="3.50174" ry="3.50178" fill="none" stroke="url(#a)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.00001"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="30" viewBox="0 0 34 30"><rect x="1" y="3" width="32" height="24" rx="6" fill="#fbfbfb" stroke="#bdbdbd" stroke-width="1.5"/><rect x="2.0" y="4" width="30.0" height="22" rx="5" fill="#1f9d4d"/><path transform="translate(17.0 15) scale(1.05)" d="M-3.5 5V-5H.5A2.9 2.9 0 0 1 .5 .8H-3.5M.3 .8L4 5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>

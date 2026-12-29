@@ -213,7 +213,7 @@ void WCoverArt::paintEvent(QPaintEvent* /*unused*/) {
 
     if (!toDraw.isNull()) {
         QSize widgetSize = size();
-        QSize pixmapSize = toDraw.size();
+        QSize pixmapSize = toDraw.deviceIndependentSize().toSize();
 
         int x = math_max(0, (widgetSize.width() - pixmapSize.width()) / 2);
         int y = math_max(0, (widgetSize.height() - pixmapSize.height()) / 2);

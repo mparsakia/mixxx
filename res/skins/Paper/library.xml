@@ -32,7 +32,28 @@
                 <MinimumSize>100,</MinimumSize>
                 <Children>
 
-                  <Template src="skin:/decks/preview_deck.xml"/>
+                  <WidgetGroup>
+                    <ObjectName>PreviewBlock</ObjectName>
+                    <Layout>horizontal</Layout>
+                    <SizePolicy>me,max</SizePolicy>
+                    <Children>
+                      <WidgetGroup>
+                        <ObjectName>CoverBox</ObjectName>
+                        <Layout>vertical</Layout>
+                        <SizePolicy>f,f</SizePolicy>
+                        <Children>
+                          <CoverArt>
+                            <Size>56f,56f</Size>
+                          </CoverArt>
+                        </Children>
+                        <Connection>
+                          <ConfigKey persist="true">[Skin],show_library_coverart</ConfigKey>
+                          <BindProperty>visible</BindProperty>
+                        </Connection>
+                      </WidgetGroup>
+                      <Template src="skin:/decks/preview_deck.xml"/>
+                    </Children>
+                  </WidgetGroup><!-- PreviewBlock -->
 
                   <WidgetGroup><!--SearchBox + Library expand toggle -->
                     <Layout>horizontal</Layout>
@@ -69,39 +90,13 @@
                     <Children/>
                   </WidgetGroup>
 
-                  <Splitter>
-                    <ObjectName>SidebarCoverSplitter</ObjectName>
-                    <Size>me,me</Size>
-                    <SplitSizes>1,1</SplitSizes>
-                    <SplitSizesConfigKey>[Skin],coverArt_splitsize</SplitSizesConfigKey>
-                    <Orientation>vertical</Orientation>
-                    <Collapsible>0,0</Collapsible>
-                    <Children>
-                      <!--Library Tree View-->
-                      <WidgetGroup>
+                  <WidgetGroup>
                         <ObjectName>SidebarBox</ObjectName>
                         <Layout>vertical</Layout>
                         <Children>
                           <LibrarySidebar><IconDir>skin:/paper/icons</IconDir></LibrarySidebar>
                         </Children>
                       </WidgetGroup>
-                      <!--Cover Art-->
-                      <WidgetGroup>
-                        <ObjectName>AlignCenter</ObjectName>
-                        <Layout>vertical</Layout>
-                        <Children>
-                          <CoverArt>
-                            <SizePolicy>me,me</SizePolicy>
-                            <MinimumSize>40,40</MinimumSize>
-                          </CoverArt>
-                        </Children>
-                        <Connection>
-                          <ConfigKey persist="true">[Skin],show_library_coverart</ConfigKey>
-                          <BindProperty>visible</BindProperty>
-                        </Connection>
-                      </WidgetGroup><!--Cover Art-->
-                    </Children>
-                  </Splitter><!-- SidebarCoverSplitter -->
 
                 </Children>
               </WidgetGroup><!-- LibSidebarContainer -->

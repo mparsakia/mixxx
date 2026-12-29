@@ -152,15 +152,15 @@
 
       <WidgetGroup>
         <ObjectName>LatencyBatteryContainer</ObjectName>
-        <Layout>horizontal</Layout>
+        <Layout>vertical</Layout>
         <SizePolicy>min,min</SizePolicy>
         <Children><Label>
                 <ObjectName>LatencyLabel</ObjectName>
                 <TooltipId>audio_latency_and_overload_indicator</TooltipId>
-                <Size>44f,16f</Size>
+                <Size>60f,11f</Size>
                 <Alignment>center</Alignment>
                 <Text>BUFFER</Text>
-              </Label><WidgetGroup>
+              </Label><WidgetGroup><Layout>horizontal</Layout><SizePolicy>min,min</SizePolicy><Children><WidgetGroup>
                 <ObjectName>LatencyMeterBox</ObjectName>
                 <Size>55f,8f</Size>
                 <Layout>vertical</Layout>
@@ -187,7 +187,7 @@
   <PathBack>skin:/paper/style/latency_overload_off.png</PathBack>
   <PathStatusLight>skin:/paper/style/latency_overload_on.png</PathStatusLight>
   <Connection><ConfigKey>[App],audio_latency_overload</ConfigKey></Connection>
-</StatusLight></Children></WidgetGroup><!-- LatencyBatteryContainer -->
+</StatusLight></Children></WidgetGroup></Children></WidgetGroup><!-- LatencyBatteryContainer -->
 
       <WidgetGroup><Size>7f,1min</Size></WidgetGroup>
 

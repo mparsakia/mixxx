@@ -20,6 +20,12 @@ Variables:
     <Layout>vertical</Layout>
     <SizePolicy>max,max</SizePolicy>
     <Children>
+      <Label>
+        <ObjectName>KnobLabel</ObjectName>
+        <Size>58f,14f</Size>
+        <Alignment>center</Alignment>
+        <Text>FX</Text>
+      </Label>
       <WidgetGroup>
         <ObjectName>FxAssignButtons</ObjectName>
         <Layout>horizontal</Layout>
@@ -28,7 +34,6 @@ Variables:
           <Template src="skin:/fx/assign_button.xml">
             <SetVariable name="FxUnit">1</SetVariable>
             <SetVariable name="Width">29</SetVariable>
-            <SetVariable name="Text">&#8202;FX&#8202;</SetVariable>
           </Template><Template src="skin:/fx/assign_button.xml">
             <SetVariable name="FxUnit">2</SetVariable>
             <SetVariable name="Width">29</SetVariable>

@@ -577,3 +577,113 @@ WTrackTableView {{ qproperty-extendedRowLineColor: #cecece; background-color: {R
 WTrackTableViewHeader {{ border-radius: 0px; border-bottom-right-radius: 0px; qproperty-boldSortedColumn: true; }}
 """
 open(p, 'w').write(s)
+
+# --- crossfader assignment: three labeled choices, with the active one lit ---------------------
+# L and R are the sides of the crossfader, the middle is "not on the crossfader".
+# The template has one invisible button over each third, so each third can be clicked.
+def assign(active, slots, w):
+    h, sw = 30, w / len(slots)
+    glyph = {'L': 'M-3 -5V5H4', '-': 'M-3.5 0H3.5', 'R': 'M-3.5 5V-5H.5A2.9 2.9 0 0 1 .5 .8H-3.5M.3 .8L4 5'}
+    b = f'<rect x="1" y="3" width="{w - 2}" height="24" rx="6" fill="{KEY}" stroke="#bdbdbd" stroke-width="1.5"/>'
+    for i, k in enumerate(slots):
+        lit = k == active
+        if lit:
+            b += f'<rect x="{i * sw + 2}" y="4" width="{sw - 4}" height="22" rx="5" fill="{"#8c8c8c" if k == "-" else LIT}"/>'
+        b += f'<path transform="translate({i * sw + sw / 2} 15) scale(1.05)" d="{glyph[k]}" fill="none" stroke="{"#ffffff" if lit else "#8c8c8c"}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+    return SVG.format(w=w, h=h, b=b)
+for side, k in (('left', 'L'), ('mid', '-'), ('right', 'R')):
+    for kind in ('default', 'warning'):
+        write(f'paper/buttons/btn__xfader_deck_{side}_{kind}.svg', assign(k, 'L-R', 66))
+# Samplers have room for one letter only.
+for side, k in (('left', 'L'), ('main', '-'), ('right', 'R')):
+    write(f'paper/buttons/btn__xfader_sampler_{side}.svg', assign(k, k, 34))
+
+# --- buffer meter: label above the segments ----------------------------
+s = open(f'{OUT}/toolbar.xml').read()
+i = s.index('<ObjectName>LatencyBatteryContainer</ObjectName>')
+b = s.index('</Children></WidgetGroup><!-- LatencyBatteryContainer -->', i)
+t = s[i:b]
+def one(t, a, b):
+    assert t.count(a) == 1, (t.count(a), a)
+    return t.replace(a, b)
+t = one(t, '<Layout>horizontal</Layout>', '<Layout>vertical</Layout>')
+t = one(t, '<Size>44f,16f</Size>', '<Size>60f,11f</Size>')
+t = one(t, '</Label><WidgetGroup>', '</Label><WidgetGroup><Layout>horizontal</Layout><SizePolicy>min,min</SizePolicy><Children><WidgetGroup>')
+s = s[:i] + t + '</Children></WidgetGroup>' + s[b:]
+write('toolbar.xml', s)
+
+# --- library sidebar: cover art and preview deck in one block, navigation below ----------------
+s = open(f'{OUT}/library.xml').read()
+split = re.search(r'<Splitter>\s*<ObjectName>SidebarCoverSplitter</ObjectName>.*?</Splitter><!-- SidebarCoverSplitter -->', s, re.S)[0]
+tree = re.search(r'<WidgetGroup>\s*<ObjectName>SidebarBox</ObjectName>.*?</WidgetGroup>', split, re.S)[0]
+s = one(s, split, tree)
+s = one(s, '<Template src="skin:/decks/preview_deck.xml"/>', """<WidgetGroup>
+                    <ObjectName>PreviewBlock</ObjectName>
+                    <Layout>horizontal</Layout>
+                    <SizePolicy>me,max</SizePolicy>
+                    <Children>
+                      <WidgetGroup>
+                        <ObjectName>CoverBox</ObjectName>
+                        <Layout>vertical</Layout>
+                        <SizePolicy>f,f</SizePolicy>
+                        <Children>
+                          <CoverArt>
+                            <Size>56f,56f</Size>
+                          </CoverArt>
+                        </Children>
+                        <Connection>
+                          <ConfigKey persist="true">[Skin],show_library_coverart</ConfigKey>
+                          <BindProperty>visible</BindProperty>
+                        </Connection>
+                      </WidgetGroup>
+                      <Template src="skin:/decks/preview_deck.xml"/>
+                    </Children>
+                  </WidgetGroup><!-- PreviewBlock -->""")
+write('library.xml', s)
+s = open(f'{OUT}/decks/preview_deck.xml').read()
+play = re.search(r'<WidgetGroup>\s*<ObjectName>PreviewPlayBox</ObjectName>.*?</WidgetGroup><!-- PreviewPlayBox -->', s, re.S)[0]
+s = one(s, play, '')
+s = re.sub(r'(?=<WidgetGroup>\s*<ObjectName>PreviewDeckTextBoxBox</ObjectName>)', lambda _: one(play, '34f,34f', '26f,26f'), s, count=1)
+s = one(s, '<Size>0me,34f</Size>', '<Size>0me,28f</Size>')
+s = s.replace('<Size>0me,20f</Size>', '<Size>0me,26f</Size>').replace('<Size>45f,20f</Size>', '<Size>45f,26f</Size>')
+write('decks/preview_deck.xml', s)
+
+s = open(p).read()
+s += f"""
+#LatencyLabel {{ font-size: 9px; margin: 0px; padding: 0px; }}
+#PreviewBlock, #CoverBox {{ background-color: transparent; border: none; margin: 0px; padding: 0px; }}
+#PreviewBlock {{ qproperty-layoutSpacing: 5; margin-bottom: 5px; margin-left: 3px; }}
+#PreviewDeck {{ margin: 0px; padding: 0px; border: none; qproperty-layoutSpacing: 3; }}
+#PreviewTitleEjectRow {{ qproperty-layoutSpacing: 5; }}
+#PreviewDeckLeftPart {{ qproperty-layoutSpacing: 2; }}
+#PreviewEjectBox {{ padding: 0px; }}
+/* An empty preview deck shows where its waveform will be. */
+#PreviewDeck #OverviewBox {{ margin: 0px; border: 1px solid #dcdcdc; border-radius: 4px; background-color: #e8e8e8; }}
+/* The highlight is a rounded pane around icon and name; the arrow stays outside of it. */
+WLibrarySidebar::item {{ padding: 5px 4px; border: 1px solid transparent; border-radius: 6px; }}
+WLibrarySidebar::item:hover:!selected {{ background-color: #e3e3e3; border: 1px solid #e3e3e3; }}
+WLibrarySidebar::item:selected {{ background-color: {ROW_ON}; border: 1px solid {ROW_ON}; }}
+WLibrarySidebar[dragHover="true"]::item:hover {{ border: 1px solid {A}; }}
+WLibrarySidebar:focus {{ border: 1px solid #d9d9d9; border-radius: 6px; }}
+/* Qt fills the space of the arrow like the item, so the arrow covers that again. */
+{', '.join(f'WLibrarySidebar::branch:{o}:{c}has-children:{b}has-siblings{t}' for t in ('', ':selected', ':hover') for o in ('open', 'closed') for c in ('', '!') for b in ('', '!'))} {{ background-color: {PANEL}; }}
+"""
+open(p, 'w').write(s)
+
+# --- effect assignment: one label above the 2 x 2 block, or a prefix on every button -----------
+s = open(f'{OUT}/fx/assign_buttons_main.xml').read()
+s = one(s, '            <SetVariable name="Text">&#8202;FX&#8202;</SetVariable>\n', '')
+s = one(s, '<ObjectName>AlignLeft</ObjectName>\n    <Layout>vertical</Layout>\n    <SizePolicy>max,max</SizePolicy>\n    <Children>', '''<ObjectName>AlignLeft</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>max,max</SizePolicy>
+    <Children>
+      <Label>
+        <ObjectName>KnobLabel</ObjectName>
+        <Size>58f,14f</Size>
+        <Alignment>center</Alignment>
+        <Text>FX</Text>
+      </Label>''')
+write('fx/assign_buttons_main.xml', s)
+edit('fx/assign_buttons.xml',
+     (r'&#8202;FX&#8202;', '&#8202;FX'),
+     (r'(<SetVariable name="FxUnit">[2-4]</SetVariable>\s*<SetVariable name="Width">29</SetVariable>)(?=\s*</Template>)', r'\1<SetVariable name="Text">&#8202;FX</SetVariable>'))

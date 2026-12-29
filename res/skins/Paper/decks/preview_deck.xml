@@ -28,6 +28,22 @@
                 <Children>
 
                   <WidgetGroup>
+                    <ObjectName>PreviewPlayBox</ObjectName>
+                    <Layout>horizontal</Layout>
+                    <SizePolicy>min,min</SizePolicy>
+                    <Children>
+                      <Template src="skin:/controls/button_2state_right_display.xml">
+                        <SetVariable name="TooltipId">cue_gotoandplay_cue_default</SetVariable>
+                        <SetVariable name="ObjectName">PlayPreview</SetVariable>
+                        <SetVariable name="Size">26f,26f</SetVariable>
+                        <SetVariable name="BtnType">embedded</SetVariable>
+                        <SetVariable name="BtnSize">square_big</SetVariable>
+                        <SetVariable name="ConfigKey"><Variable name="Group"/>,play</SetVariable>
+                        <SetVariable name="ConfigKeyRight"><Variable name="Group"/>,start</SetVariable>
+                        <SetVariable name="ConfigKeyDisp"><Variable name="Group"/>,play_indicator</SetVariable>
+                      </Template>
+                    </Children>
+                  </WidgetGroup><!-- PreviewPlayBox --><WidgetGroup>
                     <ObjectName>PreviewDeckTextBoxBox</ObjectName>
                     <Layout>stacked</Layout>
                     <SizePolicy>i,min</SizePolicy>
@@ -39,7 +55,7 @@
                           <TrackProperty>
                             <ObjectName>PreviewTitle</ObjectName>
                             <TooltipId>text</TooltipId>
-                            <Size>0me,20f</Size>
+                            <Size>0me,26f</Size>
                             <Elide>right</Elide>
                             <Group><Variable name="Group"/></Group>
                             <Property>info</Property>
@@ -47,7 +63,7 @@
                           <Number>
                             <ObjectName>PreviewBPM</ObjectName>
                             <TooltipId>visual_bpm</TooltipId>
-                            <Size>45f,20f</Size>
+                            <Size>45f,26f</Size>
                             <Group><Variable name="Group"/></Group>
                             <!--CSS alignments not respected, bug #5459 -->
                             <Alignment>right</Alignment>
@@ -65,7 +81,7 @@
                         It's underneath so the empty title is still drag'n'drop target -->
                       <Label>
                         <ObjectName>PreviewLabel</ObjectName>
-                        <Size>0me,20f</Size>
+                        <Size>0me,26f</Size>
                         <Text>Preview</Text>
                         <Connection>
                           <ConfigKey><Variable name="Group"/>,track_loaded</ConfigKey>
@@ -102,28 +118,12 @@
                 <Layout>horizontal</Layout>
                 <SizePolicy>me,me</SizePolicy>
                 <Children>
-                  <WidgetGroup>
-                    <ObjectName>PreviewPlayBox</ObjectName>
-                    <Layout>horizontal</Layout>
-                    <SizePolicy>min,min</SizePolicy>
-                    <Children>
-                      <Template src="skin:/controls/button_2state_right_display.xml">
-                        <SetVariable name="TooltipId">cue_gotoandplay_cue_default</SetVariable>
-                        <SetVariable name="ObjectName">PlayPreview</SetVariable>
-                        <SetVariable name="Size">34f,34f</SetVariable>
-                        <SetVariable name="BtnType">embedded</SetVariable>
-                        <SetVariable name="BtnSize">square_big</SetVariable>
-                        <SetVariable name="ConfigKey"><Variable name="Group"/>,play</SetVariable>
-                        <SetVariable name="ConfigKeyRight"><Variable name="Group"/>,start</SetVariable>
-                        <SetVariable name="ConfigKeyDisp"><Variable name="Group"/>,play_indicator</SetVariable>
-                      </Template>
-                    </Children>
-                  </WidgetGroup><!-- PreviewPlayBox -->
+                  
 
                   <WidgetGroup>
                     <ObjectName>OverviewBox</ObjectName>
                     <Layout>vertical</Layout>
-                    <Size>0me,34f</Size>
+                    <Size>0me,28f</Size>
                     <Children>
                       <Template src="skin:/decks/overview.xml"><SetVariable name="DeckColor">#585858</SetVariable>
                         <SetVariable name="OverviewFontSize"><Variable name="OverviewFontSizePreview"/></SetVariable>
