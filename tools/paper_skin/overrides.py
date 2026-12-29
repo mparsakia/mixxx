@@ -529,7 +529,8 @@ def pips(colors, f):
 pips(QUIET, 'latency_over.png')
 pips([QUIET_OFF] * len(QUIET), 'latency_bg.png')
 pips(['#c28f87'], 'latency_overload_on.png')
-pips([QUIET_OFF], 'latency_overload_off.png')
+# At rest it is a darker gray, so that it reads as the end of the scale. Red means overload.
+pips(['#a9a9a9'], 'latency_overload_off.png')
 s = open(f'{OUT}/toolbar.xml').read()
 i = s.index('<ObjectName>LatencyBatteryContainer</ObjectName>')
 a = s.index('<Children>', i) + len('<Children>')
