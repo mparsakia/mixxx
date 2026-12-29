@@ -22,7 +22,7 @@ Other skins opt in to these by setting the same elements, and look the same with
   Bars follow the beatgrid: `<SignalLowColor>` is the bar on each beat, `<SignalMidColor>` the bars between.
 - `<BarSplitBackground>` in `<Visual>` splits these bars into bands: low hangs down, mid stands up, high is
   on top of it, each in its `<Signal...Color>`. The value is the color that bars between the beats fade to.
-- The same elements in `<Overview>` draw the overview as bars.
+- `<BarPitch>` and `<BarWidth>` in `<Overview>` draw the overview as bars. `<BarSplit>` splits them in the same way.
 - `<IconDir>` in `<LibrarySidebar>` replaces the sidebar icons.
 - `<SegmentLength>` in `<VuMeter>` lights whole segments, given in pixels of the meter image.
 - `<PathForegroundPlaying>` in `<Spinny>` is the needle of a playing deck.

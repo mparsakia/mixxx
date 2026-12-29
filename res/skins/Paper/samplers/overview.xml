@@ -10,7 +10,7 @@
     <BgColor><Variable name="BgColorOverview_12"/></BgColor>
     <SignalColor><Variable name="SignalColor_12"/></SignalColor>
     <!-- Default colors are used for high/mid/low: blue/green/red -->
-    <SignalHighColor>#1e1e1e</SignalHighColor><SignalMidColor>#585858</SignalMidColor><SignalLowColor>#585858</SignalLowColor><SignalRGBHighColor>#1e1e1e</SignalRGBHighColor><SignalRGBMidColor>#585858</SignalRGBMidColor><SignalRGBLowColor>#585858</SignalRGBLowColor><BarPitch>4</BarPitch><BarWidth>3</BarWidth><PlayedOverlayColor><Variable name="PlayedOverlayColor"/></PlayedOverlayColor>
+    <SignalHighColor>#2fb0a8</SignalHighColor><SignalMidColor>#f0973a</SignalMidColor><SignalLowColor>#2456c4</SignalLowColor><SignalRGBHighColor>#2fb0a8</SignalRGBHighColor><SignalRGBMidColor>#f0973a</SignalRGBMidColor><SignalRGBLowColor>#2456c4</SignalRGBLowColor><BarPitch>4</BarPitch><BarWidth>3</BarWidth><BarSplit>true</BarSplit><PlayedOverlayColor><Variable name="PlayedOverlayColor"/></PlayedOverlayColor>
     <PlayPosColor><Variable name="PlayPosColor"/></PlayPosColor>
     <EndOfTrackColor><Variable name="EndOfTrackColor"/></EndOfTrackColor>
     <LabelFontSize><Variable name="OverviewFontSizeSampler"/></LabelFontSize>

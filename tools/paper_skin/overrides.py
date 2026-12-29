@@ -29,12 +29,11 @@ put('skin.xml', [(r'<SplitSizes>100,550</SplitSizes>', '<SplitSizes>230,600</Spl
 
 # --- waveforms: bars ---------------------------------------------------------
 BANDS = lambda c: ''.join(f'<Signal{k}Color>{v}</Signal{k}Color>' for k, v in (('High', INK), ('Mid', c), ('Low', c), ('RGBHigh', INK), ('RGBMid', c), ('RGBLow', c)))
-DECK = '<Variable name="DeckColor"/>'
 empty = r'(<Signal(?:RGB)?(?:High|Mid|Low)Color></Signal(?:RGB)?(?:High|Mid|Low)Color>\s*)+'
 mix = lambda c, bg, k: '#' + ''.join(f'{round(int(c[i:i + 2], 16) * k + int(bg[i:i + 2], 16) * (1 - k)):02x}' for i in (1, 3, 5))
 # The big waveforms are split bars: low hangs down, mid stands up, high is on top. The colors
 # are the same on every deck, because the position already tells which deck a waveform is.
-LOW, MID, HIGH, DECK_TONE, BADGE = '#2456c4', '#f0973a', '#2fb0a8', '#4d6088', '#3a3f4a'
+LOW, MID, HIGH, BADGE = '#2456c4', '#f0973a', '#2fb0a8', '#3a3f4a'
 LANE = ''.join(f'<Signal{p}{k}Color>{c}</Signal{p}{k}Color>' for p in ('', 'RGB') for k, c in (('High', HIGH), ('Mid', MID), ('Low', LOW)))
 put('waveform.xml', [(empty, LANE + '<BarPitch>12.5</BarPitch><BarWidth>7</BarWidth><BarSplitBackground>#efefef</BarSplitBackground>'), (r'<SignalColor><Variable name="SignalColor"/></SignalColor>', f'<SignalColor>{LINE}</SignalColor>'),
     (r'skin:/classic/style/mark_\w+\.svg', ''),
@@ -43,13 +42,9 @@ s = open(f'{OUT}/waveforms_container.xml').read()
 for n, l in enumerate('ABCD', 1):
     s = s.replace(f'<SetVariable name="ChanNum">{n}</SetVariable>', f'<SetVariable name="ChanNum">{n}</SetVariable><SetVariable name="DeckLetter">{l}</SetVariable>')
 open(f'{OUT}/waveforms_container.xml', 'w').write(s)
-s = open(f'{OUT}/skin.xml').read()
-for n in range(1, 5):
-    s = re.sub(rf'(<SetVariable name="ChanNum">{n}</SetVariable>)', rf'\1<SetVariable name="DeckColor">{DECK_TONE}</SetVariable>', s)
-open(f'{OUT}/skin.xml', 'w').write(s)
+# The overviews of the decks, the preview deck and the samplers are split in the same way.
 for f in ('decks/overview.xml', 'samplers/overview.xml'):
-    s = open(f'{OUT}/{f}').read(); s = re.sub(empty, BANDS(DECK if f.startswith('decks') else SOFT) + '<BarPitch>4</BarPitch><BarWidth>3</BarWidth>', s); open(f'{OUT}/{f}', 'w').write(s)
-put('decks/preview_deck.xml', [(r'(<Template src="skin:/decks/overview.xml">)', rf'\1<SetVariable name="DeckColor">{SOFT}</SetVariable>')])
+    s = open(f'{OUT}/{f}').read(); s = re.sub(empty, LANE + '<BarPitch>4</BarPitch><BarWidth>3</BarWidth><BarSplit>true</BarSplit>', s); open(f'{OUT}/{f}', 'w').write(s)
 
 # --- buttons ------------------------------------------------------------------
 # LateNight draws button frames as pictures that stretch with the button, which makes

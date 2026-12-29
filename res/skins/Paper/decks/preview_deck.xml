@@ -72,7 +72,7 @@
                     <Layout>vertical</Layout>
                     <Size>0me,30f</Size>
                     <Children>
-                      <Template src="skin:/decks/overview.xml"><SetVariable name="DeckColor">#585858</SetVariable>
+                      <Template src="skin:/decks/overview.xml">
                         <SetVariable name="OverviewFontSize"><Variable name="OverviewFontSizePreview"/></SetVariable>
                         <SetVariable name="SignalColor"><Variable name="SignalColor_12"/></SetVariable>
                       </Template>
