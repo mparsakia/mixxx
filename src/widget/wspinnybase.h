@@ -87,6 +87,7 @@ class WSpinnyBase : public WGLWidget,
     double calculatePositionFromAngle(double angle);
 
     void setLoadedCover(const QPixmap& pixmap);
+    QPixmap scaleAndDimCover(const QPixmap& pixmap) const;
 
     bool shouldDrawVinylQuality() const;
 
@@ -132,6 +133,8 @@ class WSpinnyBase : public WGLWidget,
     TrackPointer m_pLoadedTrack;
     QPixmap m_loadedCover;
     QPixmap m_loadedCoverScaled;
+    // How much to darken the cover, 0.0 - 1.0. Set in <CoverDim>.
+    double m_coverDim;
     CoverInfo m_lastRequestedCover;
     bool m_bShowCover;
 

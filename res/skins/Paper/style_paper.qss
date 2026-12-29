@@ -3743,11 +3743,11 @@ WTrackTableView { qproperty-extendedRowLineColor: #cecece; background-color: #f8
 WTrackTableViewHeader { border-radius: 0px; border-bottom-right-radius: 0px; qproperty-boldSortedColumn: true; }
 
 #LatencyLabel { font-size: 9px; margin: 0px; padding: 0px; }
-#PreviewBlock, #CoverBox { background-color: transparent; border: none; margin: 0px; padding: 0px; }
-#PreviewBlock { qproperty-layoutSpacing: 5; margin-bottom: 5px; margin-left: 3px; }
+#PreviewBlock, #CoverBox, #PreviewInfo, #PreviewNames, #PreviewFacts { background-color: transparent; border: none; margin: 0px; padding: 0px; }
+#PreviewBlock { qproperty-layoutSpacing: 5; margin: 0px 2px 6px 3px; }
+#PreviewInfo { qproperty-layoutSpacing: 6; }
+#PreviewNames, #PreviewFacts { padding: 6px 0px; }
 #PreviewDeck { margin: 0px; padding: 0px; border: none; qproperty-layoutSpacing: 3; }
-#PreviewTitleEjectRow { qproperty-layoutSpacing: 5; }
-#PreviewDeckLeftPart { qproperty-layoutSpacing: 2; }
 #PreviewEjectBox { padding: 0px; }
 /* An empty preview deck shows where its waveform will be. */
 #PreviewDeck #OverviewBox { margin: 0px; border: 1px solid #dcdcdc; border-radius: 4px; background-color: #e8e8e8; }
@@ -3764,11 +3764,6 @@ WEffectChainPresetSelector#QuickEffectSelectorLeft, WEffectChainPresetSelector#Q
 WEffectChainPresetSelector#QuickEffectSelectorLeft::drop-down, WEffectChainPresetSelector#QuickEffectSelectorRight::drop-down, WEffectChainPresetSelector#StemQuickEffectSelector::drop-down { subcontrol-origin: border; subcontrol-position: right center; width: 14px; }
 WEffectChainPresetSelector#QuickEffectSelectorLeft::down-arrow, WEffectChainPresetSelector#QuickEffectSelectorRight::down-arrow, WEffectChainPresetSelector#StemQuickEffectSelector::down-arrow { width: 9px; height: 14px; }
 #XfaderLabel { font-size: 9px; font-weight: bold; color: #6c6c6c; }
-#PreviewLarge, #PreviewTitleRow, #PreviewDeckText, #PreviewArtistRow, #SidebarLower { background-color: transparent; border: none; margin: 0px; padding: 0px; }
-#PreviewLarge { qproperty-layoutSpacing: 2; margin: 0px 2px 0px 3px; }
-#PreviewTitleRow, #PreviewDeckText { qproperty-layoutSpacing: 4; }
-#PreviewLarge #PreviewTitle { font-weight: bold; }
-#PreviewArtist { color: #6c6c6c; padding-left: 1px; }
-#PreviewExpand { background-color: rgba(251, 251, 251, 225); border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-radius: 4px; }
-#PreviewExpand[value="0"] { image: url(skin:/paper/buttons/btn__preview_expand_0.svg) no-repeat center center; }
-#PreviewExpand[value="1"] { image: url(skin:/paper/buttons/btn__preview_expand_1.svg) no-repeat center center; }
+#XfaderSides, #XfaderSide { background-color: transparent; border: none; margin: 0px; padding: 0px; qproperty-layoutAlignment: 'AlignHCenter'; }
+#PreviewTitle { font-weight: bold; }
+#PreviewArtist, #PreviewKey { color: #6c6c6c; padding-left: 1px; }

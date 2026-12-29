@@ -132,7 +132,7 @@
         <Layout>vertical</Layout>
         <SizePolicy>min,min</SizePolicy>
         <Children>
-          <Template src="skin:/controls/button_xfader_deck.xml"/>
+          <Template src="skin:/controls/xfader_side.xml"/>
         </Children>
       </WidgetGroup>
 

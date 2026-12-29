@@ -364,6 +364,9 @@ Description:
                           <Template src="skin:/helpers/skin_settings_button_2state.xml">
                             <SetVariable name="Text">Crossfader</SetVariable>
                             <SetVariable name="Setting">[Skin],show_xfader</SetVariable>
+                          </Template><Template src="skin:/helpers/skin_settings_button_2state.xml">
+                            <SetVariable name="Text">Crossfader Side of Each Deck</SetVariable>
+                            <SetVariable name="Setting">[Skin],show_xfader_sides</SetVariable>
                           </Template>
 
                         </Children>

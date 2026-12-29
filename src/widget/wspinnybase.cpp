@@ -42,6 +42,7 @@ WSpinnyBase::WSpinnyBase(
           m_pSignalEnabled(nullptr),
           m_pSlipEnabled(nullptr),
           m_pShowCoverProxy(nullptr),
+          m_coverDim(0.0),
           m_bShowCover(true),
           m_dInitialPos(0.),
           m_iVinylInput(-1),
@@ -152,6 +153,7 @@ void WSpinnyBase::setup(const QDomNode& node,
     } else {
         setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
     }
+    m_coverDim = math_clamp(context.selectDouble(node, "CoverDim"), 0.0, 1.0);
     m_pMaskImage = WImageStore::getImage(
             context.getPixmapSource(context.selectNode(node, "PathMask")),
             context.getScaleFactor());
@@ -228,9 +230,21 @@ void WSpinnyBase::setup(const QDomNode& node,
     updateVinylControlSpeed(33.0);
 }
 
+QPixmap WSpinnyBase::scaleAndDimCover(const QPixmap& pixmap) const {
+    QPixmap scaled = scaleToSize(pixmap);
+    if (m_coverDim > 0.0 && !scaled.isNull()) {
+        QPainter painter(&scaled);
+        // Transparent parts of the cover stay transparent.
+        painter.setCompositionMode(QPainter::CompositionMode_SourceAtop);
+        painter.fillRect(QRectF(QPointF(0, 0), scaled.deviceIndependentSize()),
+                QColor(0, 0, 0, qRound(m_coverDim * 255)));
+    }
+    return scaled;
+}
+
 void WSpinnyBase::setLoadedCover(const QPixmap& pixmap) {
     m_loadedCover = pixmap;
-    m_loadedCoverScaled = scaleToSize(pixmap);
+    m_loadedCoverScaled = scaleAndDimCover(pixmap);
 }
 
 void WSpinnyBase::slotLoadTrack(TrackPointer pTrack) {
@@ -366,7 +380,7 @@ QPixmap WSpinnyBase::scaleToSize(const QPixmap& pixmap) const {
 }
 
 void WSpinnyBase::resizeEvent(QResizeEvent* pEvent) {
-    m_loadedCoverScaled = scaleToSize(m_loadedCover);
+    m_loadedCoverScaled = scaleAndDimCover(m_loadedCover);
     m_fgImageScaled = scaleToSize(m_pFgImage);
     m_fgPlayingImageScaled = scaleToSize(m_pFgPlayingImage);
     m_ghostImageScaled = scaleToSize(m_pGhostImage);

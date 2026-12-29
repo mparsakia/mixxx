@@ -348,7 +348,7 @@ edit('mixer/mixer_2decks.xml', (r'(<WidgetGroup><!-- Pfl \+ VU -->)', half + r'\
 # the top segment, so a deck meter has 19 + 1 segments. Mixxx reads the pitch from
 # <SegmentLength>; without that support the meter still draws, but lights partial segments.
 SEG, SEG_ON = 5, 3
-METERS = {'deck': (8, 19, PANEL), 'preview': (6, 9, SHEET), 'micaux': (6, 9, PANEL), 'sampler': (6, 10, PANEL)}
+METERS = {'deck': (8, 19, PANEL), 'preview': (6, 5, SHEET), 'micaux': (6, 9, PANEL), 'sampler': (6, 10, PANEL)}
 RED, AMBER, LIT, UNLIT = '#c11f12', '#eda020', '#1f9d4d', '#d3d3d3'
 def segments(colors, width, ground):
     im = Image.new('RGBA', (width, SEG * len(colors)), rgb(ground))
@@ -395,9 +395,14 @@ rings = ''.join(f'<circle cx="50" cy="50" r="{r}" fill="none" stroke="{GROOVE}" 
 write('paper/style/spinny_bg.svg', SVG.format(w=100, h=100, b=f'<rect width="100" height="100" fill="{PANEL}"/><circle cx="50" cy="50" r="46.5" fill="{DISC}" stroke="#bdbdbd" stroke-width="1.8"/>{rings}<circle cx="50" cy="50" r="16" fill="#f7f7f7" stroke="#c6c6c6" stroke-width="1"/>'))
 for f in ('spinny_mask_12.svg', 'spinny_mask_34.svg'):
     write(f'paper/style/{f}', SVG.format(w=100, h=100, b=f'<path fill-rule="evenodd" fill="{PANEL}" d="M0 0H100V100H0ZM50 1.5A48.5 48.5 0 1 0 50 98.5A48.5 48.5 0 1 0 50 1.5Z"/><circle cx="50" cy="50" r="2.6" fill="#8a8a8a"/>'))
+# The needle has to stand out from the vinyl and from any cover art, so it has a light outline
+# and a soft shadow. Qt draws no blur filters, so the shadow is a stack of translucent outlines.
 def needle(c):
-    return SVG.format(w=110, h=110, b=f'<rect x="50.7" y="5.7" width="8.6" height="34.6" rx="4.3" fill="{PANEL}"/><rect x="51.7" y="6.7" width="6.6" height="32.6" rx="3.3" fill="{c}"/>')
-write('paper/style/spinny_indicator.svg', needle(INK))
+    pill = lambda grow, fill, extra='': f'<rect x="{51.7 - grow:g}" y="{6.7 - grow:g}" width="{6.6 + 2 * grow:g}" height="{32.6 + 2 * grow:g}" rx="{3.3 + grow:g}" fill="{fill}"{extra}/>'
+    shadow = ''.join(pill(g, '#000000', ' fill-opacity=".11"') for g in (4.4, 3.7, 3, 2.3))
+    return SVG.format(w=110, h=110, b=shadow + pill(1.6, '#ffffff') + pill(0, c))
+IDLE = '#747474'
+write('paper/style/spinny_indicator.svg', needle(IDLE))
 write('paper/style/spinny_indicator_playing.svg', needle(PLAY))
 write('paper/style/spinny_indicator_ghost.svg', needle('#e39a2e'))
 for root, _, files in os.walk(OUT):
@@ -405,7 +410,7 @@ for root, _, files in os.walk(OUT):
         if f.endswith('.xml'):
             q = os.path.relpath(os.path.join(root, f), OUT)
             s = open(f'{OUT}/{q}').read()
-            t = re.sub(r'(<PathForeground>)([^\n]*?)spinny_indicator\.svg</PathForeground>', r'\g<0><PathForegroundPlaying>\2spinny_indicator_playing.svg</PathForegroundPlaying>', s)
+            t = re.sub(r'(<PathForeground>)([^\n]*?)spinny_indicator\.svg</PathForeground>', r'\g<0><PathForegroundPlaying>\2spinny_indicator_playing.svg</PathForegroundPlaying><CoverDim>0.5</CoverDim>', s)
             if t != s: write(q, t)
 
 # --- one gap between all panels, and one kind of scrollbar --------------------------------
@@ -613,85 +618,47 @@ s = s[:i] + t + '</Children></WidgetGroup>' + s[b:]
 write('toolbar.xml', s)
 
 # --- library sidebar: a preview player above the navigation -------------------------------------
-# It has two sizes. The compact one is a row: cover, play button, title, waveform. The large one
-# is a stack: cover, title, artist, player. An arrow on the player switches between them, and the
-# large one can be resized with the splitter below it.
-BIG, P1 = '[Skin],expand_preview', ' persist="true"'
+# First row: cover, title and artist, BPM and key. Second row: the controls.
 def visible(key, negate=False, persist=False):
-    t = '<Transform><Not/></Transform>' if negate else ''
-    return f'<Connection><ConfigKey{P1 if persist else str()}>{key}</ConfigKey>{t}<BindProperty>visible</BindProperty></Connection>'
-SHOW_COVER = visible('[Skin],show_library_coverart', persist=True)
-def cover(size, pos=''):
-    """The cover of the previewed track, or of the selected one while the preview deck is empty."""
-    return f"""<CoverArt>{pos}{size}{visible('[PreviewDeck1],track_loaded', True)}</CoverArt>
-<CoverArt><Group>[PreviewDeck1]</Group>{pos}{size}{visible('[PreviewDeck1],track_loaded')}</CoverArt>"""
-def arrow(pos=''):
-    states = ''.join(f'<State><Number>{n}</Number></State>' for n in (0, 1))
-    return f"""<PushButton><Tooltip>Expand or collapse the preview player</Tooltip><ObjectName>PreviewExpand</ObjectName>{pos}<Size>18f,18f</Size>
-<NumberStates>2</NumberStates>{states}<Connection><ConfigKey persist="true">{BIG}</ConfigKey><ButtonState>LeftButton</ButtonState></Connection></PushButton>"""
-for n, d in ((0, 'M4.5 7L9 11.5L13.5 7'), (1, 'M4.5 11L9 6.5L13.5 11')):
-    write(f'paper/buttons/btn__preview_expand_{n}.svg', SVG.format(w=18, h=18, b=f'<path d="{d}" fill="none" stroke="#585858" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'))
-
+    t, k = '<Transform><Not/></Transform>' if negate else '', ' persist="true"' if persist else ''
+    return f'<Connection><ConfigKey{k}>{key}</ConfigKey>{t}<BindProperty>visible</BindProperty></Connection>'
+def box(name, layout, policy, *children, extra=''):
+    return f'<WidgetGroup><ObjectName>{name}</ObjectName><Layout>{layout}</Layout><SizePolicy>{policy}</SizePolicy><Children>{"".join(children)}</Children>{extra}</WidgetGroup>\n'
+LOADED = '[PreviewDeck1],track_loaded'
+SHOW_DECK = visible('[Skin],show_preview_decks')
 s = open(f'{OUT}/decks/preview_deck.xml').read()
 def part(name, end):
     return re.search(rf'<WidgetGroup>\s*<ObjectName>{name}</ObjectName>.*?</WidgetGroup>{end}', s, re.S)[0]
 play, overview = part('PreviewPlayBox', '<!-- PreviewPlayBox -->'), part('OverviewBox', '<!-- OverviewBox -->')
 eject, meter = part('PreviewEjectBox', '<!-- PreviewEjectBox -->'), part('PreviewVuMeter', '')
-gain = re.search(r'<SliderComposed>.*?</SliderComposed>', s, re.S)[0]
+gain = one(re.search(r'<SliderComposed>.*?</SliderComposed>', s, re.S)[0], '10f,54f', '10f,30f')
 names = part('PreviewDeckTextBoxBox', '<!-- PreviewDeckTextBox -->')
 bpm = re.search(r'<Number>.*?</Number>', names, re.S)[0]
-title = one(names, bpm, '').replace('<Property>info</Property>', '<Property>titleInfo</Property>')
-s = one(s, play, '')
-s = one(s, names, one(play, '34f,34f', '26f,26f') + names)
-s = one(s, '<Size>0me,34f</Size>', '<Size>0me,28f</Size>')
-s = s.replace('<Size>0me,20f</Size>', '<Size>0me,26f</Size>').replace('<Size>45f,20f</Size>', '<Size>45f,26f</Size>')
-write('decks/preview_deck.xml', s)
-
-def row(name, *children, extra=''):
-    return f'<WidgetGroup><ObjectName>{name}</ObjectName><Layout>horizontal</Layout><SizePolicy>me,max</SizePolicy><Children>{"".join(children)}</Children>{extra}</WidgetGroup>'
-SHOW_DECK = visible('[Skin],show_preview_decks')
-write('decks/preview_deck_large.xml', f"""<Template>
-<SetVariable name="Group">[PreviewDeck1]</SetVariable><SetVariable name="Type">preview</SetVariable>
-<WidgetGroup><ObjectName>PreviewLarge</ObjectName><Layout>vertical</Layout><SizePolicy>me,me</SizePolicy><MinimumSize>100,120</MinimumSize>
-<Children>
-<WidgetGroup><ObjectName>CoverBox</ObjectName><Layout>vertical</Layout><SizePolicy>me,me</SizePolicy><Children>
-{cover('<SizePolicy>me,me</SizePolicy><MinimumSize>40,40</MinimumSize>')}
-</Children>{SHOW_COVER}</WidgetGroup>
-{row('PreviewTitleRow', row('PreviewDeckText', title, eject, extra=SHOW_DECK), arrow())}
-{row('PreviewArtistRow', '<TrackProperty><ObjectName>PreviewArtist</ObjectName><TooltipId>text</TooltipId><Size>0me,18f</Size><Elide>right</Elide><Group>[PreviewDeck1]</Group><Property>artist</Property></TrackProperty>', bpm.replace('45f,20f', '45f,18f'), extra=SHOW_DECK)}
-{row('PreviewDeck', play, overview.replace('0me,34f', '0me,44f'), meter, gain, extra=SHOW_DECK)}
-</Children></WidgetGroup></Template>""")
-
+title = one(one(names, bpm, ''), '<Property>info</Property>', '<Property>titleInfo</Property>')
+artist = '<TrackProperty><ObjectName>PreviewArtist</ObjectName><TooltipId>text</TooltipId><Size>0me,18f</Size><Elide>right</Elide><Group>[PreviewDeck1]</Group><Property>artist</Property></TrackProperty>'
+key = '<Key><ObjectName>PreviewKey</ObjectName><TooltipId>track_key</TooltipId><Group>[PreviewDeck1]</Group><Size>52f,18f</Size><Alignment>right</Alignment><Elide>right</Elide><Connection><ConfigKey>[PreviewDeck1],visual_key</ConfigKey></Connection>' + visible(LOADED) + '</Key>'
+# The cover of the previewed track, or of the selected one while the preview deck is empty.
+size = '<Size>56f,56f</Size>'
+cover = f'<CoverArt>{size}{visible(LOADED, True)}</CoverArt><CoverArt><Group>[PreviewDeck1]</Group>{size}{visible(LOADED)}</CoverArt>'
+write('decks/preview_deck.xml', '<Template>\n<SetVariable name="Group">[PreviewDeck1]</SetVariable><SetVariable name="Type">preview</SetVariable>\n' + box('PreviewBlock', 'vertical', 'me,max',
+    box('PreviewInfo', 'horizontal', 'me,max',
+        box('CoverBox', 'vertical', 'f,f', cover, extra=visible('[Skin],show_library_coverart', persist=True)),
+        box('PreviewNames', 'vertical', 'me,max', title, artist, extra=SHOW_DECK),
+        box('PreviewFacts', 'vertical', 'min,max', one(bpm, '45f,20f', '52f,20f'), key, extra=SHOW_DECK)),
+    box('PreviewDeck', 'horizontal', 'me,max', one(play, '34f,34f', '30f,30f'), one(overview, '0me,34f', '0me,30f'), eject, meter, gain, extra=SHOW_DECK).replace('<SizePolicy>me,max</SizePolicy>', '<Size>1me,32f</Size>', 1)) + '</Template>\n')
 s = open(f'{OUT}/library.xml').read()
 split = re.search(r'<Splitter>\s*<ObjectName>SidebarCoverSplitter</ObjectName>.*?</Splitter><!-- SidebarCoverSplitter -->', s, re.S)[0]
-tree = re.search(r'<WidgetGroup>\s*<ObjectName>SidebarBox</ObjectName>.*?</WidgetGroup>', split, re.S)[0]
-a = s.index('<Template src="skin:/decks/preview_deck.xml"/>'); b = s.index(split)
-search = s[a + len('<Template src="skin:/decks/preview_deck.xml"/>'):b]
-small = f"""<WidgetGroup><ObjectName>PreviewBlock</ObjectName><Layout>horizontal</Layout><SizePolicy>me,max</SizePolicy><Children>
-<WidgetGroup><ObjectName>CoverBox</ObjectName><Size>56f,56f</Size><Children>
-{cover('<Size>56f,56f</Size>', '<Pos>0,0</Pos>')}
-{arrow('<Pos>36,2</Pos>')}
-</Children>{SHOW_COVER}</WidgetGroup>
-<Template src="skin:/decks/preview_deck.xml"/>
-</Children>{visible(BIG, True)}</WidgetGroup><!-- PreviewBlock -->"""
-s = s[:a] + f"""<Splitter>
-<ObjectName>SidebarCoverSplitter</ObjectName><Size>me,me</Size>
-<SplitSizes>340,180</SplitSizes><SplitSizesConfigKey>[Skin],coverArt_splitsize</SplitSizesConfigKey>
-<Orientation>vertical</Orientation><Collapsible>0,0</Collapsible>
-<Children>
-<WidgetGroup><Layout>vertical</Layout><SizePolicy>me,me</SizePolicy><Children><Template src="skin:/decks/preview_deck_large.xml"/></Children>{visible(BIG)}</WidgetGroup>
-<WidgetGroup><ObjectName>SidebarLower</ObjectName><Layout>vertical</Layout><SizePolicy>me,me</SizePolicy><Children>{small}{search}{tree}</Children></WidgetGroup>
-</Children></Splitter><!-- SidebarCoverSplitter -->""" + s[b + len(split):]
+s = one(s, split, re.search(r'<WidgetGroup>\s*<ObjectName>SidebarBox</ObjectName>.*?</WidgetGroup>', split, re.S)[0])
 write('library.xml', s)
 
 s = open(p).read()
 s += f"""
 #LatencyLabel {{ font-size: 9px; margin: 0px; padding: 0px; }}
-#PreviewBlock, #CoverBox {{ background-color: transparent; border: none; margin: 0px; padding: 0px; }}
-#PreviewBlock {{ qproperty-layoutSpacing: 5; margin-bottom: 5px; margin-left: 3px; }}
+#PreviewBlock, #CoverBox, #PreviewInfo, #PreviewNames, #PreviewFacts {{ background-color: transparent; border: none; margin: 0px; padding: 0px; }}
+#PreviewBlock {{ qproperty-layoutSpacing: 5; margin: 0px 2px 6px 3px; }}
+#PreviewInfo {{ qproperty-layoutSpacing: 6; }}
+#PreviewNames, #PreviewFacts {{ padding: 6px 0px; }}
 #PreviewDeck {{ margin: 0px; padding: 0px; border: none; qproperty-layoutSpacing: 3; }}
-#PreviewTitleEjectRow {{ qproperty-layoutSpacing: 5; }}
-#PreviewDeckLeftPart {{ qproperty-layoutSpacing: 2; }}
 #PreviewEjectBox {{ padding: 0px; }}
 /* An empty preview deck shows where its waveform will be. */
 #PreviewDeck #OverviewBox {{ margin: 0px; border: 1px solid #dcdcdc; border-radius: 4px; background-color: #e8e8e8; }}
@@ -725,10 +692,24 @@ edit('fx/assign_buttons.xml',
      (r'(<SetVariable name="FxUnit">[2-4]</SetVariable>\s*<SetVariable name="Width">29</SetVariable>)(?=\s*</Template>)', r'\1<SetVariable name="Text">&#8202;FX</SetVariable>'))
 
 # --- mixer: the effect menu looks like a menu, and the crossfader side has a label of its own ---
-s = open(f'{OUT}/mixer/mixer_2decks.xml').read()
-s, n = re.subn(r'<WidgetGroup><Size>min,2f</Size></WidgetGroup>(?=\s*<Template src="skin:/controls/button_xfader_deck.xml">)',
-    '<WidgetGroup><Size>min,3f</Size></WidgetGroup><Label><ObjectName>XfaderLabel</ObjectName><Size>40f,11f</Size><Alignment>center</Alignment><Text>X-FADE</Text></Label>', s); assert n == 2, n
-write('mixer/mixer_2decks.xml', s)
+# The crossfader side of a deck is rarely changed, so the switch is hidden. It shows when it is
+# enabled in the skin settings, and for every deck that is not on its usual side: otherwise a deck
+# could ignore the crossfader without a visible reason.
+SIDES = '[Skin],show_xfader_sides'
+LABELED = box('XfaderSide', 'vertical', 'min,min', '<Label><ObjectName>XfaderLabel</ObjectName><Size>60f,11f</Size><Alignment>center</Alignment><Text>CROSSFADER</Text></Label><Template src="skin:/controls/button_xfader_deck.xml"/>', extra='%s')
+moved = '<Connection><ConfigKey><Variable name="Group"/>,orientation</ConfigKey><Transform><IsEqual><Variable name="HomeSide"/></IsEqual><Not/></Transform><BindProperty>visible</BindProperty></Connection>'
+write('controls/xfader_side.xml', '<Template>\n' + box('XfaderSides', 'vertical', 'min,min', LABELED % visible(SIDES), box('XfaderSides', 'vertical', 'min,min', LABELED % moved, extra=visible(SIDES, True))) + '</Template>\n')
+HOME = lambda m: m[0] + f'<SetVariable name="HomeSide">{0 if m[1] == "default" else 2}</SetVariable>'
+for f in ('mixer/mixer_2decks.xml', 'mixer/mixer_4decks.xml'):
+    s = open(f'{OUT}/{f}').read()
+    s, n = re.subn(r'<SetVariable name="xfaderLeft">(default|warning)</SetVariable>', HOME, s); assert n >= 2
+    write(f, s.replace('skin:/controls/button_xfader_deck.xml', 'skin:/controls/xfader_side.xml'))
+# Both effect menus stay below their knobs.
+edit('mixer/mixer_2decks.xml', (r'(<!-- xfader switch -->\s*<WidgetGroup>\s*<Layout>horizontal</Layout>\s*<SizePolicy>)min,min', r'\1min,me'))
+edit('mixer/channel_4decks.xml', (r'skin:/controls/button_xfader_deck\.xml', 'skin:/controls/xfader_side.xml'))
+edit('skin.xml', (r'(<attribute persist="true" config_key="\[Skin\],show_xfader">1</attribute>)', rf'\1\n      <attribute persist="true" config_key="{SIDES}">0</attribute>'))
+edit('skin_settings.xml', (r'(<Template src="skin:/helpers/skin_settings_button_2state.xml">\s*<SetVariable name="Text">)Crossfader(</SetVariable>\s*<SetVariable name="Setting">)\[Skin\],show_xfader(</SetVariable>\s*</Template>)',
+    lambda m: m[0] + f'{m[1]}Crossfader Side of Each Deck{m[2]}{SIDES}{m[3]}'))
 s = open(p).read()
 MENU = [f'WEffectChainPresetSelector#{k}' for k in ('QuickEffectSelectorLeft', 'QuickEffectSelectorRight', 'StemQuickEffectSelector')]
 s += f"""
@@ -736,13 +717,8 @@ s += f"""
 {', '.join(m + '::drop-down' for m in MENU)} {{ subcontrol-origin: border; subcontrol-position: right center; width: 14px; }}
 {', '.join(m + '::down-arrow' for m in MENU)} {{ width: 9px; height: 14px; }}
 #XfaderLabel {{ font-size: 9px; font-weight: bold; color: #6c6c6c; }}
-#PreviewLarge, #PreviewTitleRow, #PreviewDeckText, #PreviewArtistRow, #SidebarLower {{ background-color: transparent; border: none; margin: 0px; padding: 0px; }}
-#PreviewLarge {{ qproperty-layoutSpacing: 2; margin: 0px 2px 0px 3px; }}
-#PreviewTitleRow, #PreviewDeckText {{ qproperty-layoutSpacing: 4; }}
-#PreviewLarge #PreviewTitle {{ font-weight: bold; }}
-#PreviewArtist {{ color: #6c6c6c; padding-left: 1px; }}
-#PreviewExpand {{ background-color: rgba(251, 251, 251, 225); {RIM} border-radius: 4px; }}
-#PreviewExpand[value="0"] {{ image: url(skin:/paper/buttons/btn__preview_expand_0.svg) no-repeat center center; }}
-#PreviewExpand[value="1"] {{ image: url(skin:/paper/buttons/btn__preview_expand_1.svg) no-repeat center center; }}
+#XfaderSides, #XfaderSide {{ background-color: transparent; border: none; margin: 0px; padding: 0px; qproperty-layoutAlignment: 'AlignHCenter'; }}
+#PreviewTitle {{ font-weight: bold; }}
+#PreviewArtist, #PreviewKey {{ color: #6c6c6c; padding-left: 1px; }}
 """
 open(p, 'w').write(s)

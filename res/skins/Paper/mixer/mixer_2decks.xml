@@ -16,7 +16,7 @@
 
           <Template src="skin:/mixer/channel_left.xml">
             <SetVariable name="ChanNum">1</SetVariable>
-            <SetVariable name="xfaderLeft">default</SetVariable>
+            <SetVariable name="xfaderLeft">default</SetVariable><SetVariable name="HomeSide">0</SetVariable>
             <SetVariable name="xfaderRight">warning</SetVariable>
           </Template>
 
@@ -73,7 +73,7 @@
 
           <WidgetGroup><Size>15f,0min</Size></WidgetGroup><Template src="skin:/mixer/channel_right.xml">
             <SetVariable name="ChanNum">2</SetVariable>
-            <SetVariable name="xfaderLeft">warning</SetVariable>
+            <SetVariable name="xfaderLeft">warning</SetVariable><SetVariable name="HomeSide">2</SetVariable>
             <SetVariable name="xfaderRight">default</SetVariable>
           </Template>
 
@@ -112,7 +112,7 @@
               <!-- xfader switch -->
               <WidgetGroup>
                 <Layout>horizontal</Layout>
-                <SizePolicy>min,min</SizePolicy>
+                <SizePolicy>min,me</SizePolicy>
                 <Children>
                   <!-- center xfader buttons below EQ knobs -->
                   <WidgetGroup>
@@ -138,11 +138,11 @@
                     <Layout>vertical</Layout>
                     <SizePolicy>min,min</SizePolicy>
                     <Children>
-                      <WidgetGroup><Size>min,3f</Size></WidgetGroup><Label><ObjectName>XfaderLabel</ObjectName><Size>40f,11f</Size><Alignment>center</Alignment><Text>X-FADE</Text></Label>
-                      <Template src="skin:/controls/button_xfader_deck.xml">
+                      <WidgetGroup><Size>min,2f</Size></WidgetGroup>
+                      <Template src="skin:/controls/xfader_side.xml">
                         <SetVariable name="Group">[Channel1]</SetVariable>
                         <SetVariable name="DeckGroup">Deck</SetVariable>
-                        <SetVariable name="xfaderLeft">default</SetVariable>
+                        <SetVariable name="xfaderLeft">default</SetVariable><SetVariable name="HomeSide">0</SetVariable>
                         <SetVariable name="xfaderRight">warning</SetVariable>
                       </Template>
                     </Children>
@@ -251,11 +251,11 @@
                     <Layout>vertical</Layout>
                     <SizePolicy>min,min</SizePolicy>
                     <Children>
-                      <WidgetGroup><Size>min,3f</Size></WidgetGroup><Label><ObjectName>XfaderLabel</ObjectName><Size>40f,11f</Size><Alignment>center</Alignment><Text>X-FADE</Text></Label>
-                      <Template src="skin:/controls/button_xfader_deck.xml">
+                      <WidgetGroup><Size>min,2f</Size></WidgetGroup>
+                      <Template src="skin:/controls/xfader_side.xml">
                         <SetVariable name="Group">[Channel2]</SetVariable>
                         <SetVariable name="DeckGroup">Deck</SetVariable>
-                        <SetVariable name="xfaderLeft">warning</SetVariable>
+                        <SetVariable name="xfaderLeft">warning</SetVariable><SetVariable name="HomeSide">2</SetVariable>
                         <SetVariable name="xfaderRight">default</SetVariable>
                       </Template>
                     </Children>
