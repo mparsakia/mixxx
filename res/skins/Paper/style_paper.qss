@@ -2964,13 +2964,13 @@ WLibrary QPlainTextEdit,
 #spinBoxTransition,
 #spinBoxRecentDays,
 #LibraryBPMSpinBox {
-  background-color: #f4f4f4;
+  background-color: #efefef;
 }
 
 WTrackTableView,
 WLibraryTextBrowser,
 WLibrarySidebar {
-  alternate-background-color: #f4f4f4;
+  alternate-background-color: #efefef;
 /* In selected library rows this sets the color of
   * shapes in star rating delegate
   * focus border of Cover Art and Color delegates
@@ -2998,8 +2998,8 @@ WTrackTableView::item:selected,
   /* Highlight currentIndex which can be moved with Ctrl + arrow keys */
   WTrackTableView::item:!selected:focus {
     /* For outline to be applied, background-color must be set, too ...
-       Use a value between #f4f4f4 and #f4f4f4 (alternate-background-color) */
-    background-color: #f4f4f4;
+       Use a value between #efefef and #efefef (alternate-background-color) */
+    background-color: #efefef;
     outline: 1px solid #1a1a1a;
     color: #1a1a1a;
   }
@@ -3042,7 +3042,7 @@ WTrackTableView {
   /* This is the color used to paint the text of missing tracks. */
   qproperty-trackMissingColor: #7a4fa8; /* pink */
   /* Color for the track drop indicator line, ie. target position in playlist */
-  qproperty-dropIndicatorColor: #f4f4f4; /* orange like fader highlight */
+  qproperty-dropIndicatorColor: #efefef; /* orange like fader highlight */
 }
 
 /* Table cell in edit mode */
@@ -3133,8 +3133,8 @@ WTrackTableViewHeader::down-arrow {
   /* horizontal gradient to fade out the text underneath */
   background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
     stop: 0 transparent,
-    stop: 0.2 #f4f4f4,
-    stop: 1 #f4f4f4);
+    stop: 0.2 #efefef,
+    stop: 1 #efefef);
   }
   WTrackTableViewHeader::up-arrow {
     image: url(skin:/paper/buttons/btn__lib_sort_up.svg);
@@ -3183,7 +3183,7 @@ WSearchLineEdit QAbstractScrollArea QScrollBar {
     background-color: #cccccc;
   }
   #LibraryContainer QScrollBar:vertical {
-    border-top: 1px solid #f4f4f4;
+    border-top: 1px solid #efefef;
   }
   /* catch scroll bar of focused treeview like this:
   WLibrarySidebar:focus QScrollBar:vertical {
@@ -3245,7 +3245,7 @@ WEffectChainPresetButton QMenu QAbstractScrollArea QScrollBar::corner,
 WSearchLineEdit QAbstractScrollArea QScrollBar::corner {
   border: 0px;
   border: 0px;
-  background-color: #f4f4f4;
+  background-color: #efefef;
 }
 /*********** scrollbars *********************************/
 
@@ -3263,9 +3263,9 @@ WSearchLineEdit {
     border-radius: 0px;
   }
   WSearchLineEdit:disabled {
-    background-color: #f4f4f4;
+    background-color: #efefef;
     /* hide '---' placeholder text */
-    color: #f4f4f4;
+    color: #efefef;
   }
 
 /************ splitters ***********************/
@@ -3378,7 +3378,7 @@ WLibrarySidebar::branch:open:has-children:has-siblings {
   WLibrarySidebar::branch:open:!has-children:!has-siblings:selected,
   WLibrarySidebar::branch:open:!has-children:has-siblings:selected {
     border-image: none;
-    background-color: #f4f4f4;
+    background-color: #efefef;
   }
 /************** Library *******************************************************/
 
@@ -3446,7 +3446,7 @@ WEffectChainPresetButton QMenu QCheckBox,
 #fadeModeCombobox::item,
 WSearchLineEdit QAbstractScrollArea,
 WSearchLineEdit::item {
-  background-color: #f4f4f4;
+  background-color: #efefef;
 }
 /* hovered items */
 #MainMenu::item:selected,
@@ -3594,7 +3594,7 @@ QPlainTextEdit QMenu::item:disabled {
   }
   WTrackMenu QMenu QCheckBox::indicator:disabled:checked,
   WTrackMenu QMenu QCheckBox::indicator:disabled:unchecked {
-    border: 1px solid #f4f4f4;
+    border: 1px solid #efefef;
   }
 
 /* explicitly remove icons from unchecked items otherwise
@@ -3624,7 +3624,7 @@ WSearchLineEdit::indicator:unchecked:selected {
    The orange layers need a rounded border of their own, or Qt fills their square corners too. */
 WPushButton#PlayIndicator, WPushButton#PreviewIndicator[value="0"], WPushButton#Blank, WPushButton#FxExpand, WPushButton#SamplerExpand, WPushButton#BeatgridControlsToggle, WPushButton#StemControlsToggle { border: 1px solid transparent; border-radius: 4px; }
 #EQKillButtonBox WPushButton[displayValue="1"], #RecFeedback[displayValue="2"], QPushButton#pushButtonRecording:checked { color: #ffffff; }
-WBeatSpinBox, #spinBoxTransition, #spinBoxRecentDays { border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-image: none; border-radius: 4px; background-color: #f4f4f4; color: #1e1e1e; margin: 1px; padding: 0px 18px 0px 3px; font-weight: 600; }
+WBeatSpinBox, #spinBoxTransition, #spinBoxRecentDays { border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-image: none; border-radius: 4px; background-color: #efefef; color: #1e1e1e; margin: 1px; padding: 0px 18px 0px 3px; font-weight: 600; }
 #spinBoxTransition, #spinBoxRecentDays { height: 20px; }
 WBeatSpinBox:focus, #spinBoxTransition:focus, #spinBoxRecentDays:focus { border-image: none; border: 1px solid #1d4fa8; }
 WBeatSpinBox::up-button, #spinBoxTransition::up-button, #spinBoxRecentDays::up-button { subcontrol-origin: border; subcontrol-position: top right; width: 17px; height: 11px; margin: 1px 1px 0px 0px; border: none; background-color: transparent; }
@@ -3632,7 +3632,7 @@ WBeatSpinBox::down-button, #spinBoxTransition::down-button, #spinBoxRecentDays::
 WBeatSpinBox::up-button:pressed, WBeatSpinBox::down-button:pressed { background-color: #d9e1ee; }
 WBpmEditor QDoubleSpinBox::up-button { left: 39px; width: 39px; }
 WBpmEditor QDoubleSpinBox::down-button { right: 39px; width: 39px; }
-#DeckBadge1, #DeckBadge2, #DeckBadge3, #DeckBadge4 { color: #f4f4f4; font-size: 17px; font-weight: bold; border-radius: 7px; margin: 0 5px 0 3px; }
+#DeckBadge1, #DeckBadge2, #DeckBadge3, #DeckBadge4 { color: #efefef; font-size: 17px; font-weight: bold; border-radius: 7px; margin: 0 5px 0 3px; }
 #DeckBadge1 { background-color: #1d4fa8; } #DeckBadge2 { background-color: #b5281c; } #DeckBadge3 { background-color: #1f7a74; } #DeckBadge4 { background-color: #7a4fa8; }
 WTrackTableView, WLibraryTableView { gridline-color: #cecece; font-size: 14px; }
 QTableView::item { border-bottom: 1px solid #cecece; }
@@ -3651,7 +3651,7 @@ WSearchLineEdit { border: 1px solid rgba(0, 0, 0, 46); border-radius: 4px; }
 WSearchLineEdit:focus { padding: 2px; border: 1px solid #1d4fa8; border-radius: 4px; }
 
 /* Table headers share the button rule, but stay flat. */
-WTrackTableViewHeader, WTrackTableViewHeader::section { background-color: #f4f4f4; }
+WTrackTableViewHeader, WTrackTableViewHeader::section { background-color: #efefef; }
 #ToolBar WPushButton#GuiToggleButton { margin: 0px 1px; }
 #MixerContainer WEffectChainPresetSelector { background-color: transparent; }
 #DeckCompact1 #TitleText, #DeckCompact2 #TitleText, #DeckCompact3 #TitleText, #DeckCompact4 #TitleText { font-size: 17px; }
@@ -3665,16 +3665,16 @@ WTrackTableViewHeader, WTrackTableViewHeader::section { background-color: #f4f4f
 #DeckRateSeparator, #DeckRateSeparatorCompact, #MainMixerSeparator, #MainHeadphoneSeparator { border-color: transparent; }
 WStarRating, #OverviewBox, #OverviewBoxMini { background-color: #efefef; }
 #WaveformSplitter::handle { height: 7px; border: none; }
-#LibrarySingleton, #LibrarySplitter, #LibrarySplitter::handle, #SidebarCoverSplitter, #SidebarCoverSplitter::handle, #LibSidebarContainer, #SidebarBox, #SearchLineBox, #LibExpandBox, #PreviewDeck, #LibraryFeatureControls, WLibrary { background-color: #f4f4f4; border-color: #f4f4f4; }
+#LibrarySingleton, #LibrarySplitter, #LibrarySplitter::handle, #SidebarCoverSplitter, #SidebarCoverSplitter::handle, #LibSidebarContainer, #SidebarBox, #SearchLineBox, #LibExpandBox, #PreviewDeck, #LibraryFeatureControls, WLibrary { background-color: #efefef; border-color: #efefef; }
 #LibrarySingleton { margin-top: 5px; border-top: 1px solid rgba(0, 0, 0, 60); }
-WTrackTableView, WLibraryTextBrowser, WLibrarySidebar { background-color: #f4f4f4; alternate-background-color: #f4f4f4; border: 1px solid #f4f4f4; }
-WTrackTableViewHeader, WTrackTableViewHeader::section { background-color: #f4f4f4; }
+WTrackTableView, WLibraryTextBrowser, WLibrarySidebar { background-color: #efefef; alternate-background-color: #efefef; border: 1px solid #efefef; }
+WTrackTableViewHeader, WTrackTableViewHeader::section { background-color: #efefef; }
 WSearchLineEdit { background-color: #e3e3e3; }
 #SkinSettings, #SkinSettings WLabel { background-color: #efefef; }
 #MainMenu, #MainMenu::item { background-color: #dcdcdc; }
 #MixerContainer { padding: 0px 8px; }
 #VuMeterBox, #VuMeterBoxMain, #VuMeterBoxMainSingle, #LatencyMeterBox { background-color: #d6d6d6; }
-#LibraryContainer QScrollBar:vertical, #LibraryContainer QScrollBar:horizontal, #LibraryContainer QScrollBar::add-page, #LibraryContainer QScrollBar::sub-page { background-color: #f4f4f4; border: none; }
+#LibraryContainer QScrollBar:vertical, #LibraryContainer QScrollBar:horizontal, #LibraryContainer QScrollBar::add-page, #LibraryContainer QScrollBar::sub-page { background-color: #efefef; border: none; }
 #LibraryContainer QScrollBar:vertical { width: 11px; }
 #LibraryContainer QScrollBar:horizontal { height: 11px; }
 #LibraryContainer QScrollBar::handle:vertical, #LibraryContainer QScrollBar::handle:horizontal { background-color: #c6c6c6; border: none; border-radius: 3px; margin: 1px; }
@@ -3725,12 +3725,19 @@ WTrackTableViewHeader { background-color: #efefef; border: none; border-bottom: 
 WTrackTableViewHeader::section { background-color: #efefef; border-image: none; border: none; border-right: 1px solid #d6d6d6; padding: 3px 4px; }
 WTrackTableViewHeader::up-arrow, WTrackTableViewHeader::down-arrow { background-color: #efefef; }
 
-#LatencyBatteryContainer { background-color: #e4e4e4; border: 1px solid rgba(0, 0, 0, 20); border-radius: 5px; padding: 2px 6px 2px 4px; qproperty-layoutAlignment: 'AlignVCenter'; }
-#LatencyMeterBox, #LatencyMeterBox[highlight="0"], #LatencyMeterBox[highlight="1"] { background-color: #dde5d8; border: 1px solid #c3cebc; border-radius: 2px; }
-#LatencyLabel { color: #909090; font-weight: normal; }
-#LatencyLabel[highlight="1"] { color: #a8584e; }
-/* The padding keeps the square contents clear of the round corners. */
-WTrackTableView, WTrackTableView:focus { border: 1px solid #cacaca; border-radius: 7px; padding: 2px; }
-WTrackTableView:focus { border-color: #a8a8a8; }
-WTrackTableView { background-color: #f4f4f4; alternate-background-color: #ededed; }
+/* The digits sit above the middle of their line. */
+#ClockWidget { padding-top: 1px; }
+#LatencyBatteryContainer { qproperty-layoutAlignment: 'AlignVCenter'; qproperty-layoutSpacing: 0; }
+#LatencyMeterBox, #LatencyMeterBox[highlight="0"], #LatencyMeterBox[highlight="1"] { background-color: transparent; border: none; }
+#LatencyLabel { color: #8c8c8c; font-size: 10px; font-weight: bold; }
+/* No padding, so that header, rows and scrollbar touch the border. A radius of up to 3px
+   leaves their square corners inside of it. */
+WTrackTableView { border: 1px solid #d9d9d9; border-radius: 3px; padding: 0px; margin: 0px; }
+WTrackTableView:focus { border: 1px solid #c6c6c6; border-radius: 3px; padding: 0px; }
+/* The scrollbars continue the header around the rows. */
+#LibraryContainer WTrackTableView QScrollBar:vertical { background-color: #efefef; border: none; border-left: 1px solid #d9d9d9; width: 11px; }
+#LibraryContainer WTrackTableView QScrollBar:horizontal { background-color: #efefef; border: none; border-top: 1px solid #d9d9d9; height: 11px; }
+WTrackTableView::corner, WTrackTableView QAbstractScrollArea::corner { background-color: #efefef; border: none; }
+WTrackTableViewHeader { border-bottom: 1px solid #d0d0d0; margin: 0px; padding: 0px; }
+WTrackTableView { qproperty-extendedRowLineColor: #cecece; background-color: #f8f8f8; alternate-background-color: #f1f1f1; }
 WTrackTableViewHeader { border-radius: 0px; border-bottom-right-radius: 0px; qproperty-boldSortedColumn: true; }

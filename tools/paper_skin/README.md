@@ -25,6 +25,7 @@ Other skins opt in to these by setting the same elements, and look the same with
 - `<SegmentLength>` in `<VuMeter>` lights whole segments, given in pixels of the meter image.
 - `<PathForegroundPlaying>` in `<Spinny>` is the needle of a playing deck.
 - `WTrackTableViewHeader { qproperty-boldSortedColumn: true; }` shows the sorted column title in bold.
+- `WTrackTableView { qproperty-extendedRowLineColor: ...; }` continues the rows past the last column.
 
 Set Preferences > Waveforms > Waveform type to "Filtered" to see the bars.
 

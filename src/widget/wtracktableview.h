@@ -87,6 +87,10 @@ class WTrackTableView : public WLibraryTableView {
     // Color for the table items' focus border. Default: white
     // Used by table delegates.
     static constexpr QColor kDefaultFocusBorderColor = QColor(0xff, 0xff, 0xff);
+    // If set, the rows continue to the right edge when the columns are narrower than
+    // the view. The color is that of the line below each row, which skins set with
+    // QTableView::item { border-bottom: ...; }.
+    Q_PROPERTY(QColor extendedRowLineColor MEMBER m_extendedRowLineColor DESIGNABLE true)
     Q_PROPERTY(QColor focusBorderColor
                     MEMBER m_focusBorderColor
                             NOTIFY focusBorderColorChanged
@@ -171,6 +175,7 @@ class WTrackTableView : public WLibraryTableView {
     void dropEvent(QDropEvent* event) override;
 
     void paintEvent(QPaintEvent* e) override;
+    void paintExtendedRows();
 
     void enableCachedOnly();
     void selectionChanged(const QItemSelection &selected,
@@ -218,4 +223,5 @@ class WTrackTableView : public WLibraryTableView {
     ControlProxy* m_pSortOrder;
 
     int m_dropRow;
+    QColor m_extendedRowLineColor;
 };

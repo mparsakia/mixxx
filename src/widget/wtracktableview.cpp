@@ -2,6 +2,7 @@
 
 #include <QDrag>
 #include <QModelIndex>
+#include <QPainter>
 #include <QScrollBar>
 #include <QShortcut>
 #include <QStylePainter>
@@ -935,7 +936,31 @@ void WTrackTableView::dropEvent(QDropEvent * event) {
     update();
 }
 
+void WTrackTableView::paintExtendedRows() {
+    const int columnsEnd = horizontalHeader()->length() - horizontalHeader()->offset();
+    const int width = viewport()->width() - columnsEnd;
+    int row = rowAt(0);
+    if (!m_extendedRowLineColor.isValid() || width <= 0 || row < 0 || !selectionModel()) {
+        return;
+    }
+    QPainter painter(viewport());
+    for (; row < model()->rowCount(); ++row) {
+        const int top = rowViewportPosition(row);
+        if (top >= viewport()->height()) {
+            break;
+        }
+        QPalette::ColorRole role = row % 2 == 1 ? QPalette::AlternateBase : QPalette::Base;
+        if (selectionModel()->isRowSelected(row, QModelIndex())) {
+            role = QPalette::Highlight;
+        }
+        const int height = rowHeight(row);
+        painter.fillRect(columnsEnd, top, width, height, palette().color(role));
+        painter.fillRect(columnsEnd, top + height - 1, width, 1, m_extendedRowLineColor);
+    }
+}
+
 void WTrackTableView::paintEvent(QPaintEvent* e) {
+    paintExtendedRows();
     QTableView::paintEvent(e);
 
     if (m_dropRow < 0) {
