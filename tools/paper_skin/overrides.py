@@ -481,3 +481,22 @@ s += f"""
 #KeyControls WPushButton#KeyDown {{ margin: 1px 0px 0px 0px; }}
 """
 open(p, 'w').write(s)
+
+# Keyboard focus in the library: a soft gray outline that is round like the panels.
+s = open(p).read()
+s += """
+WTrackTableView:focus, WLibrarySidebar:focus, WLibraryTextBrowser:focus { border: 1px solid #c4c4c4; border-radius: 6px; }
+WTrackTableView, WTrackTableView QCheckBox:focus, WTrackTableView::item:!selected:focus { outline: 1px solid #9a9a9a; }
+WTrackTableView { qproperty-focusBorderColor: #9a9a9a; }
+"""
+open(p, 'w').write(s)
+
+# Table headers: the color of the panels, closed off by one line across the whole table.
+# The line belongs to the header itself, so that it continues past the last column.
+s = open(p).read()
+s += f"""
+WTrackTableViewHeader {{ background-color: {PANEL}; border: none; border-bottom: 1px solid #bcbcbc; }}
+WTrackTableViewHeader::section {{ background-color: {PANEL}; border-image: none; border: none; border-right: 1px solid #d6d6d6; padding: 3px 4px; }}
+WTrackTableViewHeader::up-arrow, WTrackTableViewHeader::down-arrow {{ background-color: {PANEL}; }}
+"""
+open(p, 'w').write(s)

@@ -3716,3 +3716,11 @@ WPushButton#PlayIndicator[displayValue="1"], WPushButton#PreviewIndicator[value=
 #SyncBox { margin: 2px 0px 1px 3px; }
 #KeyControls WPushButton#KeyUp { margin: 0px 0px 1px 0px; }
 #KeyControls WPushButton#KeyDown { margin: 1px 0px 0px 0px; }
+
+WTrackTableView:focus, WLibrarySidebar:focus, WLibraryTextBrowser:focus { border: 1px solid #c4c4c4; border-radius: 6px; }
+WTrackTableView, WTrackTableView QCheckBox:focus, WTrackTableView::item:!selected:focus { outline: 1px solid #9a9a9a; }
+WTrackTableView { qproperty-focusBorderColor: #9a9a9a; }
+
+WTrackTableViewHeader { background-color: #efefef; border: none; border-bottom: 1px solid #bcbcbc; }
+WTrackTableViewHeader::section { background-color: #efefef; border-image: none; border: none; border-right: 1px solid #d6d6d6; padding: 3px 4px; }
+WTrackTableViewHeader::up-arrow, WTrackTableViewHeader::down-arrow { background-color: #efefef; }

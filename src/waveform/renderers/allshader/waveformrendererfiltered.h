@@ -38,6 +38,9 @@ class allshader::WaveformRendererFiltered final
         double start;
         double length;
         bool onBeat;
+        // Highest and root mean square level of the loudest band.
+        float peak;
+        float sustained;
     };
     std::vector<Bar> m_bars;
     bool preprocessInner();
