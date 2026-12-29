@@ -51,7 +51,7 @@
       <WidgetGroup>
         <Layout>horizontal</Layout>
         <Children>
-          <Template src="skin:/mixer/vumeter_single.xml">
+          <Template src="skin:/mixer/vumeter_deck.xml">
             <SetVariable name="Group">[Channel1]</SetVariable>
           </Template>
         </Children>
@@ -65,7 +65,7 @@
       <WidgetGroup>
         <Layout>horizontal</Layout>
         <Children>
-          <Template src="skin:/mixer/vumeter_single.xml">
+          <Template src="skin:/mixer/vumeter_deck.xml">
             <SetVariable name="Group">[Channel2]</SetVariable>
           </Template>
         </Children>
@@ -79,7 +79,7 @@
       <WidgetGroup>
         <Layout>horizontal</Layout>
         <Children>
-          <Template src="skin:/mixer/vumeter_single.xml">
+          <Template src="skin:/mixer/vumeter_deck.xml">
             <SetVariable name="Group">[Channel3]</SetVariable>
           </Template>
         </Children>
@@ -93,7 +93,7 @@
       <WidgetGroup>
         <Layout>horizontal</Layout>
         <Children>
-          <Template src="skin:/mixer/vumeter_single.xml">
+          <Template src="skin:/mixer/vumeter_deck.xml">
             <SetVariable name="Group">[Channel4]</SetVariable>
           </Template>
         </Children>

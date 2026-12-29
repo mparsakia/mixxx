@@ -68,9 +68,10 @@ void WSpinny::draw() {
     if (m_pFgImage && !m_pFgImage->isNull()) {
         // Now rotate the image and draw it on the screen.
         p.rotate(m_fAngle);
-        p.drawImage(QPointF(-m_fgImageScaled.width() / scaleFactor / 2.0,
-                            -m_fgImageScaled.height() / scaleFactor / 2.0),
-                m_fgImageScaled);
+        const QImage& needle = showPlayingNeedle() ? m_fgPlayingImageScaled : m_fgImageScaled;
+        p.drawImage(QPointF(-needle.width() / scaleFactor / 2.0,
+                            -needle.height() / scaleFactor / 2.0),
+                needle);
     }
 }
 

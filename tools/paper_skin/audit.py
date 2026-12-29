@@ -42,6 +42,9 @@ def keys(start, roots):
 late = keys(f'{RES}/LateNight/skin.xml', RES); ours = keys(f'{RES}/Paper/skin.xml', RES)
 norm = lambda s: {re.sub(r'\[Channel[1-4]\]', '[ChannelN]', re.sub(r'Sampler\d+', 'SamplerN', re.sub(r'EffectUnit\d', 'EffectUnitN', re.sub(r'Effect\d\]', 'EffectN]', re.sub(r'(Microphone|Auxiliary)\d*', r'\1N', k))))) for k in s if ',' in k or k.startswith('widget')}
 L, P = norm(late), norm(ours)
+# A pair of left and right meters covers a mono meter.
+for key in ('vu_meter', 'peak_indicator'):
+    P |= {k[:-5] for k in P if k.endswith(f',{key}_left') and k[:-4] + 'right' in P}
 miss = sorted(k for k in L - P if '[LateNight]' not in k and '[Paper]' not in k)
 print(f'LateNight {len(L)} kinds of control, Paper {len(P)}, missing {len(miss)}')
 if '-v' in sys.argv: print('\n'.join(miss))

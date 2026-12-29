@@ -23,6 +23,7 @@ void WSpinnyGLSL::cleanupGL() {
     m_bgTexture.destroy();
     m_maskTexture.destroy();
     m_fgTextureScaled.destroy();
+    m_fgPlayingTextureScaled.destroy();
     m_ghostTextureScaled.destroy();
     m_loadedCoverTextureScaled.destroy();
     m_qTexture.destroy();
@@ -59,6 +60,7 @@ void WSpinnyGLSL::updateTextures() {
         m_maskTexture.setData(*m_pMaskImage);
     }
     m_fgTextureScaled.setData(m_fgImageScaled);
+    m_fgPlayingTextureScaled.setData(m_fgPlayingImageScaled);
     m_ghostTextureScaled.setData(m_ghostImageScaled);
     m_loadedCoverTextureScaled.setData(m_loadedCoverScaled);
 }
@@ -157,7 +159,9 @@ void WSpinnyGLSL::paintGL() {
         rotate.rotate(m_fAngle, 0, 0, -1);
         m_textureShader.setUniformValue(matrixLocation, rotate);
 
-        drawTexture(&m_fgTextureScaled);
+        const bool playing = showPlayingNeedle() &&
+                m_fgPlayingTextureScaled.isStorageAllocated();
+        drawTexture(playing ? &m_fgPlayingTextureScaled : &m_fgTextureScaled);
     }
 
     m_textureShader.release();

@@ -40,6 +40,7 @@ class WVuMeterBase : public WGLWidget, public WBaseWidget {
     void paintEvent(QPaintEvent* /*unused*/) override;
     void showEvent(QShowEvent* /*unused*/) override;
     void setPeak(double parameter);
+    double roundToSegment(double parameter) const;
     void renderQPainter();
 
   protected:
@@ -67,6 +68,10 @@ class WVuMeterBase : public WGLWidget, public WBaseWidget {
 
     // True if it's a horizontal vu meter
     bool m_bHorizontal;
+
+    // Length of one segment in pixels of the VU-meter pixmap, or 0 for a
+    // continuous meter. Segments are either fully lit or off.
+    int m_iSegmentLength;
 
     int m_iPeakHoldSize;
     int m_iPeakFallStep;

@@ -22,6 +22,8 @@ Other skins opt in to these by setting the same elements, and look the same with
   Bars follow the beatgrid: `<SignalLowColor>` is the bar on each beat, `<SignalMidColor>` the bars between.
 - The same elements in `<Overview>` draw the overview as bars.
 - `<IconDir>` in `<LibrarySidebar>` replaces the sidebar icons.
+- `<SegmentLength>` in `<VuMeter>` lights whole segments, given in pixels of the meter image.
+- `<PathForegroundPlaying>` in `<Spinny>` is the needle of a playing deck.
 
 Set Preferences > Waveforms > Waveform type to "Filtered" to see the bars.
 

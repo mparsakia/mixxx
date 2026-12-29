@@ -90,6 +90,10 @@ class WSpinnyBase : public WGLWidget,
 
     bool shouldDrawVinylQuality() const;
 
+    bool showPlayingNeedle() const {
+        return !m_fgPlayingImageScaled.isNull() && m_play.toBool();
+    }
+
   private:
     virtual void draw() = 0;
     virtual void coverChanged() = 0;
@@ -106,11 +110,15 @@ class WSpinnyBase : public WGLWidget,
     std::shared_ptr<QImage> m_pMaskImage;
     std::shared_ptr<QImage> m_pFgImage;
     QImage m_fgImageScaled;
+    // Optional needle for a playing deck, set in <PathForegroundPlaying>.
+    std::shared_ptr<QImage> m_pFgPlayingImage;
+    QImage m_fgPlayingImageScaled;
     std::shared_ptr<QImage> m_pGhostImage;
     QImage m_ghostImageScaled;
 
     QSharedPointer<VisualPlayPosition> m_pVisualPlayPos;
     PollingControlProxy m_pPlayPos;
+    PollingControlProxy m_play;
     PollingControlProxy m_pTrackSamples;
     PollingControlProxy m_pTrackSampleRate;
     PollingControlProxy m_pScratchToggle;

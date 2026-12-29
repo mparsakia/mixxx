@@ -547,7 +547,7 @@ WBpmEditor,
 #VuMeterBox,
 #VuMeterBoxMainSingle {
   /* gap in between clipping and Vu level */
-  qproperty-layoutSpacing: 2;
+  qproperty-layoutSpacing: 0;
 }
 #VuMeterBox,
 #VuMeterBoxMain {

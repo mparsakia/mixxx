@@ -48,7 +48,7 @@
                 </Children>
               </WidgetGroup>
 
-              <WidgetGroup><Size>1min,13f</Size></WidgetGroup>
+              <WidgetGroup><Size>1min,8f</Size></WidgetGroup>
 
               <WidgetGroup>
                 <ObjectName>VuMeterBoxFull</ObjectName>
@@ -58,11 +58,11 @@
                   <SingletonContainer>
                     <ObjectName>VuMeterChannel1</ObjectName>
                   </SingletonContainer>
-                  <WidgetGroup><Size>7f,0min</Size></WidgetGroup>
+                  <WidgetGroup><Size>10f,0min</Size></WidgetGroup>
                   <SingletonContainer>
                     <ObjectName>VuMeterMain_Dark</ObjectName>
                   </SingletonContainer>
-                  <WidgetGroup><Size>7f,0min</Size></WidgetGroup>
+                  <WidgetGroup><Size>10f,0min</Size></WidgetGroup>
                   <SingletonContainer>
                     <ObjectName>VuMeterChannel2</ObjectName>
                   </SingletonContainer>

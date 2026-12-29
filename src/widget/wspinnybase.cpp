@@ -32,6 +32,7 @@ WSpinnyBase::WSpinnyBase(
           m_pConfig(pConfig),
           m_pVisualPlayPos(VisualPlayPosition::getVisualPlayPosition(m_group)),
           m_pPlayPos(PollingControlProxy(m_group, QStringLiteral("playposition"))),
+          m_play(m_group, QStringLiteral("play")),
           m_pTrackSamples(PollingControlProxy(m_group, QStringLiteral("track_samples"))),
           m_pTrackSampleRate(PollingControlProxy(m_group, QStringLiteral("track_samplerate"))),
           m_pScratchToggle(PollingControlProxy(m_group, QStringLiteral("scratch_position_enable"))),
@@ -158,6 +159,13 @@ void WSpinnyBase::setup(const QDomNode& node,
             context.getPixmapSource(context.selectNode(node, "PathForeground")),
             context.getScaleFactor());
     m_fgImageScaled = scaleToSize(m_pFgImage);
+    const QDomElement fgPlayingElement = context.selectElement(node, "PathForegroundPlaying");
+    if (!fgPlayingElement.isNull()) {
+        m_pFgPlayingImage = WImageStore::getImage(
+                context.getPixmapSource(fgPlayingElement),
+                context.getScaleFactor());
+        m_fgPlayingImageScaled = scaleToSize(m_pFgPlayingImage);
+    }
     m_pGhostImage = WImageStore::getImage(
             context.getPixmapSource(context.selectNode(node, "PathGhost")),
             context.getScaleFactor());
@@ -360,6 +368,7 @@ QPixmap WSpinnyBase::scaleToSize(const QPixmap& pixmap) const {
 void WSpinnyBase::resizeEvent(QResizeEvent* pEvent) {
     m_loadedCoverScaled = scaleToSize(m_loadedCover);
     m_fgImageScaled = scaleToSize(m_pFgImage);
+    m_fgPlayingImageScaled = scaleToSize(m_pFgPlayingImage);
     m_ghostImageScaled = scaleToSize(m_pGhostImage);
 
     WGLWidget::resizeEvent(pEvent);

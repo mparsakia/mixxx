@@ -1,5 +1,7 @@
 #include "widget/wvumeterbase.h"
 
+#include <cmath>
+
 #include "skin/legacy/skincontext.h"
 #include "util/math.h"
 #include "util/timer.h"
@@ -24,6 +26,7 @@ WVuMeterBase::WVuMeterBase(QWidget* parent)
           m_dLastPeakParameter(0),
           m_iPixmapLength(0),
           m_bHorizontal(false),
+          m_iSegmentLength(0),
           m_iPeakHoldSize(0),
           m_iPeakFallStep(0),
           m_iPeakHoldTime(0),
@@ -57,6 +60,8 @@ void WVuMeterBase::setup(const QDomNode& node, const SkinContext& context) {
             bHorizontal,
             context.selectScaleMode(vuNode, Paintable::DrawMode::Fixed),
             context.getScaleFactor());
+
+    m_iSegmentLength = math_max(0, context.selectInt(node, "SegmentLength"));
 
     m_iPeakHoldSize = context.selectInt(node, "PeakHoldSize");
     if (m_iPeakHoldSize < 0 || m_iPeakHoldSize > 100) {
@@ -121,14 +126,22 @@ void WVuMeterBase::setPixmaps(const PixmapSource& source,
 }
 
 void WVuMeterBase::onConnectedControlChanged(double dParameter, double) {
-    m_dParameter = math_clamp(dParameter, 0.0, 1.0);
+    m_dParameter = roundToSegment(math_clamp(dParameter, 0.0, 1.0));
 
     if (dParameter > 0.0) {
-        setPeak(dParameter);
+        setPeak(m_iSegmentLength > 0 ? m_dParameter : dParameter);
     } else {
         // A 0.0 value is very unlikely except when the VU Meter is disabled
         m_dPeakParameter = 0;
     }
+}
+
+double WVuMeterBase::roundToSegment(double parameter) const {
+    if (m_iSegmentLength <= 0 || m_iPixmapLength < m_iSegmentLength) {
+        return parameter;
+    }
+    const int numSegments = m_iPixmapLength / m_iSegmentLength;
+    return std::round(parameter * numSegments) / numSegments;
 }
 
 void WVuMeterBase::setPeak(double parameter) {
@@ -146,6 +159,15 @@ void WVuMeterBase::updateState(mixxx::Duration elapsed) {
         return;
     } else {
         m_dPeakHoldCountdownMs = 0;
+    }
+
+    if (m_iSegmentLength > 0 && m_iPixmapLength >= m_iSegmentLength) {
+        // The peak drops one whole segment at a time.
+        constexpr double kSegmentFallTimeMs = 60;
+        const double segment = static_cast<double>(m_iSegmentLength) / m_iPixmapLength;
+        m_dPeakParameter = roundToSegment(math_max(0.0, m_dPeakParameter - segment));
+        m_dPeakHoldCountdownMs = kSegmentFallTimeMs;
+        return;
     }
 
     // Otherwise, decrement the peak position by the fall step size times the

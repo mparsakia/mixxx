@@ -22,7 +22,7 @@
                 <Group><Variable name="Group"/></Group>
                 <PathBackground scalemode="STRETCH_ASPECT">skin:/<Variable name="StyleScheme"/>/style/spinny_bg.svg</PathBackground>
                 <PathMask scalemode="STRETCH_ASPECT">skin:/<Variable name="StyleScheme"/>/style/spinny_mask_<Variable name="DeckGroup"/>.svg</PathMask>
-                <PathForeground>skin:/<Variable name="StyleScheme"/>/style/spinny_indicator.svg</PathForeground>
+                <PathForeground>skin:/<Variable name="StyleScheme"/>/style/spinny_indicator.svg</PathForeground><PathForegroundPlaying>skin:/<Variable name="StyleScheme"/>/style/spinny_indicator_playing.svg</PathForegroundPlaying>
                 <PathGhost>skin:/<Variable name="StyleScheme"/>/style/spinny_indicator_ghost.svg</PathGhost>
                 <ShowCoverControl>[Skin],show_coverart</ShowCoverControl>
               </Spinny>

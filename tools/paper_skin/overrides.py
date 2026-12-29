@@ -340,3 +340,88 @@ write('paper/sliders/slider_crossfader.svg', SVG.format(w=XF, h=40, b=ticks + gr
 edit('mixer/singletons.xml', (r'<Size>115f,40f</Size>', f'<Size>{XF}f,40f</Size>'))
 half = gap(0).replace('0min,0f', f'{(XF - 115) // 2}f,0min')
 edit('mixer/mixer_2decks.xml', (r'(<WidgetGroup><!-- Pfl \+ VU -->)', half + r'\1'), (r'(<Template src="skin:/mixer/channel_right.xml">)', half + r'\1'))
+
+# --- segmented meters -------------------------------------------------------------------
+# Every segment is SEG_ON pixels of light and SEG - SEG_ON pixels of gap. The peak light is
+# the top segment, so a deck meter has 19 + 1 segments. Mixxx reads the pitch from
+# <SegmentLength>; without that support the meter still draws, but lights partial segments.
+SEG, SEG_ON = 5, 3
+METERS = {'deck': (8, 19, PANEL), 'preview': (6, 9, SHEET), 'micaux': (6, 9, PANEL), 'sampler': (6, 10, PANEL)}
+RED, AMBER, LIT, UNLIT = '#c11f12', '#eda020', '#4c4c4c', '#d3d3d3'
+def segments(colors, width, ground):
+    im = Image.new('RGBA', (width, SEG * len(colors)), rgb(ground))
+    for i, c in enumerate(colors):
+        for y in range(SEG_ON):
+            for x in range(width):
+                corner = x in (0, width - 1) and y in (0, SEG_ON - 1)
+                im.putpixel((x, i * SEG + y), rgb(mix(c, ground, .45) if corner else c))
+    return im
+def rgb(c):
+    return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+for size, (width, count, ground) in METERS.items():
+    hot, warm = max(1, round(count * .11)), max(2, round(count * .21))
+    lit = [RED] * hot + [AMBER] * warm + [LIT] * (count - hot - warm)
+    for f in os.listdir(f'{OUT}/paper/style'):
+        if f.startswith(f'vu_{size}_'):
+            on = 'active' in f
+            colors = (lit if on else [UNLIT] * count) if '_level_' in f else [RED if on else UNLIT]
+            segments(colors, width, ground).save(f'{OUT}/paper/style/{f}')
+for f in ('mixer/vumeter_single.xml', 'mixer/vumeter_main.xml'):
+    edit(f, (r'<PeakHoldSize>\d+</PeakHoldSize>', f'<PeakHoldSize>{SEG}</PeakHoldSize><SegmentLength>{SEG}</SegmentLength>'))
+
+# The deck meters show left and right, like the main meter.
+s = open(f'{OUT}/mixer/vumeter_main.xml').read()
+s = s.replace('A stereo meter for the Main VU level', 'A stereo meter for the VU level of a deck')
+s = s.replace('[Main],', '<Variable name="Group"/>,').replace('>main_VuMeterL<', '>channel_VuMeter<').replace('>main_VuMeterR<', '>channel_VuMeter<')
+s = re.sub(r'>main_peak_indicator_(?:left|right)<', '>channel_peak_indicator<', s)
+write('mixer/vumeter_deck.xml', s)
+for f in ('mixer/singletons.xml', 'mixer/vumeters_compact.xml'):
+    edit(f, (r'skin:/mixer/vumeter_single\.xml', 'skin:/mixer/vumeter_deck.xml'))
+edit('mixer/mixer_2decks.xml', (r'(<WidgetGroup><Size>)7f(,0min</Size></WidgetGroup>)', r'\g<1>10f\2'), (r'(<WidgetGroup><Size>1min,)13f', r'\g<1>8f'))
+edit('style.qss', (r"(gap in between clipping and Vu level \*/\s*qproperty-layoutSpacing: )2", r'\g<1>0'))
+
+# --- vinyl ------------------------------------------------------------------------------
+DISC, GROOVE, PLAY = '#dedede', '#d0d0d0', '#1f9d4d'
+rings = ''.join(f'<circle cx="50" cy="50" r="{r}" fill="none" stroke="{GROOVE}" stroke-width=".8"/>' for r in (41, 35.5, 30, 24.5))
+write('paper/style/spinny_bg.svg', SVG.format(w=100, h=100, b=f'<rect width="100" height="100" fill="{PANEL}"/><circle cx="50" cy="50" r="46.5" fill="{DISC}" stroke="#bdbdbd" stroke-width="1"/>{rings}<circle cx="50" cy="50" r="16" fill="#f7f7f7" stroke="#c6c6c6" stroke-width="1"/>'))
+for f in ('spinny_mask_12.svg', 'spinny_mask_34.svg'):
+    write(f'paper/style/{f}', SVG.format(w=100, h=100, b=f'<path fill-rule="evenodd" fill="{PANEL}" d="M0 0H100V100H0ZM50 3A47 47 0 1 0 50 97A47 47 0 1 0 50 3Z"/><circle cx="50" cy="50" r="2.6" fill="#8a8a8a"/>'))
+def needle(c):
+    return SVG.format(w=110, h=110, b=f'<rect x="50.7" y="5.7" width="8.6" height="34.6" rx="4.3" fill="{PANEL}"/><rect x="51.7" y="6.7" width="6.6" height="32.6" rx="3.3" fill="{c}"/>')
+write('paper/style/spinny_indicator.svg', needle(INK))
+write('paper/style/spinny_indicator_playing.svg', needle(PLAY))
+write('paper/style/spinny_indicator_ghost.svg', needle('#e39a2e'))
+for root, _, files in os.walk(OUT):
+    for f in files:
+        if f.endswith('.xml'):
+            q = os.path.relpath(os.path.join(root, f), OUT)
+            s = open(f'{OUT}/{q}').read()
+            t = re.sub(r'(<PathForeground>)([^\n]*?)spinny_indicator\.svg</PathForeground>', r'\g<0><PathForegroundPlaying>\2spinny_indicator_playing.svg</PathForegroundPlaying>', s)
+            if t != s: write(q, t)
+
+# --- one gap between all panels, and one kind of scrollbar --------------------------------
+# Panels have half of the gap as margin, and the window adds the other half at its edges.
+s = open(p).read()
+bars = '#LibraryContainer QScrollBar', 'WEffectSelector QAbstractScrollArea QScrollBar', 'WEffectChainPresetSelector QAbstractScrollArea QScrollBar', 'WEffectChainPresetButton QMenu QAbstractScrollArea QScrollBar', 'WSearchLineEdit QAbstractScrollArea QScrollBar', 'QScrollBar'
+each = lambda *parts: ', '.join(b + part for b in bars for part in parts)
+s += f"""
+#SkinContainer {{ padding: 0px 3px 3px 3px; }}
+{panels}, #LibrarySingleton {{ margin: 3px; }}
+#WaveformsContainer {{ margin: 3px 3px 0px 3px; }}
+#WaveformSplitter::handle {{ height: 3px; image: none; }}
+#LibrarySingleton {{ padding: 6px; border: 1px solid rgba(0, 0, 0, 30); border-radius: 10px; }}
+/* The container and the library inside it have the same name. */
+#LibrarySingleton #LibrarySingleton {{ margin: 0px; padding: 0px; border: none; }}
+WLibrary, #LibrarySplitter::handle, #SidebarBox {{ border: none; }}
+#VuMeterBox, #VuMeterBoxMain, #VuMeterBoxMainSingle {{ background-color: transparent; padding: 0px; }}
+#VuMeterBoxMain {{ qproperty-layoutSpacing: 2; }}
+{meters} {{ background-color: {PANEL}; border: 1px solid rgba(0, 0, 0, 30); border-radius: 10px; margin: 3px; padding: 4px 6px; }}
+{each(':vertical', ':horizontal')} {{ background: transparent; border: none; padding: 0px; margin: 0px; }}
+{each(':vertical')} {{ width: 10px; }}
+{each(':horizontal')} {{ height: 10px; }}
+{each('::add-page', '::sub-page')} {{ background: transparent; border: none; }}
+{each('::handle:vertical')} {{ background-color: #bdbdbd; border: none; border-radius: 3px; margin: 2px; min-height: 28px; }}
+{each('::handle:horizontal')} {{ background-color: #bdbdbd; border: none; border-radius: 3px; margin: 2px; min-width: 28px; }}
+{each('::handle:hover', '::handle:pressed')} {{ background-color: #8f8f8f; }}
+"""
+open(p, 'w').write(s)

@@ -36,7 +36,7 @@
             <PathBack>skin:/<Variable name="StyleScheme"/>/style/vu_deck_level_bg_<Variable name="VuColor"/>.png</PathBack>
             <PathVu>skin:/<Variable name="StyleScheme"/>/style/vu_deck_level_active.png</PathVu>
             <Horizontal>false</Horizontal>
-            <PeakHoldSize>5</PeakHoldSize>
+            <PeakHoldSize>5</PeakHoldSize><SegmentLength>5</SegmentLength>
             <PeakHoldTime>500</PeakHoldTime>
             <PeakFallTime>50</PeakFallTime>
             <PeakFallStep>2</PeakFallStep>
@@ -65,7 +65,7 @@
             <PathBack>skin:/<Variable name="StyleScheme"/>/style/vu_deck_level_bg_<Variable name="VuColor"/>.png</PathBack>
             <PathVu>skin:/<Variable name="StyleScheme"/>/style/vu_deck_level_active.png</PathVu>
             <Horizontal>false</Horizontal>
-            <PeakHoldSize>5</PeakHoldSize>
+            <PeakHoldSize>5</PeakHoldSize><SegmentLength>5</SegmentLength>
             <PeakHoldTime>500</PeakHoldTime>
             <PeakFallTime>50</PeakFallTime>
             <PeakFallStep>2</PeakFallStep>

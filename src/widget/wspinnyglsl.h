@@ -40,6 +40,7 @@ class WSpinnyGLSL : public WSpinnyBase, private QOpenGLFunctions {
     OpenGLTexture2D m_bgTexture;
     OpenGLTexture2D m_maskTexture;
     OpenGLTexture2D m_fgTextureScaled;
+    OpenGLTexture2D m_fgPlayingTextureScaled;
     OpenGLTexture2D m_ghostTextureScaled;
     OpenGLTexture2D m_loadedCoverTextureScaled;
     OpenGLTexture2D m_qTexture;
