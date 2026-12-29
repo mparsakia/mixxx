@@ -484,8 +484,9 @@ open(p, 'w').write(s)
 s = open(p).read()
 s += """
 WTrackTableView:focus, WLibrarySidebar:focus, WLibraryTextBrowser:focus { border: 1px solid #c4c4c4; border-radius: 6px; }
-WTrackTableView, WTrackTableView QCheckBox:focus, WTrackTableView::item:!selected:focus { outline: 1px solid #9a9a9a; }
-WTrackTableView { qproperty-focusBorderColor: #9a9a9a; }
+/* The focused cell: the blue of pressed buttons, translucent, so that it tints any row. */
+WTrackTableView, WTrackTableView QCheckBox:focus, WTrackTableView::item:!selected:focus { outline: 1px solid rgba(45, 95, 180, 110); }
+WTrackTableView { qproperty-focusBorderColor: rgba(45, 95, 180, 110); }
 """
 open(p, 'w').write(s)
 
@@ -686,9 +687,9 @@ edit('fx/assign_buttons.xml',
      (r'(<SetVariable name="FxUnit">[2-4]</SetVariable>\s*<SetVariable name="Width">29</SetVariable>)(?=\s*</Template>)', r'\1<SetVariable name="Text">&#8202;FX</SetVariable>'))
 
 # --- mixer: the effect menu looks like a menu, and the crossfader side has a label of its own ---
-# The crossfader side of a deck is rarely changed, so the switch is hidden. It shows when it is
-# enabled in the skin settings, and for every deck that is not on its usual side: otherwise a deck
-# could ignore the crossfader without a visible reason.
+# The crossfader side of each deck is visible, because many controllers have a switch for it and
+# the screen has to show its position. A skin setting hides it. Even then it shows for every deck
+# that is not on its usual side: otherwise a deck could ignore the crossfader without a visible reason.
 SIDES = '[Skin],show_xfader_sides'
 LABELED = box('XfaderSide', 'vertical', 'min,min', '<Label><ObjectName>XfaderLabel</ObjectName><Size>60f,11f</Size><Alignment>center</Alignment><Text>CROSSFADER</Text></Label><Template src="skin:/controls/button_xfader_deck.xml"/>', extra='%s')
 moved = '<Connection><ConfigKey><Variable name="Group"/>,orientation</ConfigKey><Transform><IsEqual><Variable name="HomeSide"/></IsEqual><Not/></Transform><BindProperty>visible</BindProperty></Connection>'
@@ -701,7 +702,7 @@ for f in ('mixer/mixer_2decks.xml', 'mixer/mixer_4decks.xml'):
 # Both effect menus stay below their knobs.
 edit('mixer/mixer_2decks.xml', (r'(<!-- xfader switch -->\s*<WidgetGroup>\s*<Layout>horizontal</Layout>\s*<SizePolicy>)min,min', r'\1min,me'))
 edit('mixer/channel_4decks.xml', (r'skin:/controls/button_xfader_deck\.xml', 'skin:/controls/xfader_side.xml'))
-edit('skin.xml', (r'(<attribute persist="true" config_key="\[Skin\],show_xfader">1</attribute>)', rf'\1\n      <attribute persist="true" config_key="{SIDES}">0</attribute>'))
+edit('skin.xml', (r'(<attribute persist="true" config_key="\[Skin\],show_xfader">1</attribute>)', rf'\1\n      <attribute persist="true" config_key="{SIDES}">1</attribute>'))
 edit('skin_settings.xml', (r'(<Template src="skin:/helpers/skin_settings_button_2state.xml">\s*<SetVariable name="Text">)Crossfader(</SetVariable>\s*<SetVariable name="Setting">)\[Skin\],show_xfader(</SetVariable>\s*</Template>)',
     lambda m: m[0] + f'{m[1]}Crossfader Side of Each Deck{m[2]}{SIDES}{m[3]}'))
 s = open(p).read()

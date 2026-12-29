@@ -77,7 +77,7 @@
       <attribute persist="true" config_key="[Skin],show_eq_knobs">1</attribute>
       <attribute persist="true" config_key="[Skin],show_eq_kill_buttons">1</attribute>
       <attribute persist="true" config_key="[Skin],show_xfader">1</attribute>
-      <attribute persist="true" config_key="[Skin],show_xfader_sides">0</attribute>
+      <attribute persist="true" config_key="[Skin],show_xfader_sides">1</attribute>
       <attribute persist="true" config_key="[Paper],show_vumeters_compact">1</attribute>
     <!-- Effects -->
       <attribute persist="true" config_key="[Skin],show_effectrack">0</attribute>

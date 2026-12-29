@@ -3718,8 +3718,9 @@ WPushButton#PlayIndicator[displayValue="1"], WPushButton#PreviewIndicator[value=
 #KeyControls WPushButton#KeyDown { margin: 1px 0px 0px 0px; }
 
 WTrackTableView:focus, WLibrarySidebar:focus, WLibraryTextBrowser:focus { border: 1px solid #c4c4c4; border-radius: 6px; }
-WTrackTableView, WTrackTableView QCheckBox:focus, WTrackTableView::item:!selected:focus { outline: 1px solid #9a9a9a; }
-WTrackTableView { qproperty-focusBorderColor: #9a9a9a; }
+/* The focused cell: the blue of pressed buttons, translucent, so that it tints any row. */
+WTrackTableView, WTrackTableView QCheckBox:focus, WTrackTableView::item:!selected:focus { outline: 1px solid rgba(45, 95, 180, 110); }
+WTrackTableView { qproperty-focusBorderColor: rgba(45, 95, 180, 110); }
 
 WTrackTableViewHeader { background-color: #efefef; border: none; border-bottom: 1px solid #bcbcbc; }
 WTrackTableViewHeader::section { background-color: #efefef; border-image: none; border: none; border-right: 1px solid #d6d6d6; padding: 3px 4px; }
