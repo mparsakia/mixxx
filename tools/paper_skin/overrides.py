@@ -31,12 +31,20 @@ put('skin.xml', [(r'<SplitSizes>100,550</SplitSizes>', '<SplitSizes>230,600</Spl
 BANDS = lambda c: ''.join(f'<Signal{k}Color>{v}</Signal{k}Color>' for k, v in (('High', INK), ('Mid', c), ('Low', c), ('RGBHigh', INK), ('RGBMid', c), ('RGBLow', c)))
 DECK = '<Variable name="DeckColor"/>'
 empty = r'(<Signal(?:RGB)?(?:High|Mid|Low)Color></Signal(?:RGB)?(?:High|Mid|Low)Color>\s*)+'
-put('waveform.xml', [(empty, BANDS(DECK) + '<BarPitch>12.5</BarPitch><BarWidth>7</BarWidth>'), (r'<SignalColor><Variable name="SignalColor"/></SignalColor>', f'<SignalColor>{LINE}</SignalColor>'),
+# In bar mode the low color marks the bar on each beat, and the mid color the bars between.
+mix = lambda c, bg, k: '#' + ''.join(f'{round(int(c[i:i + 2], 16) * k + int(bg[i:i + 2], 16) * (1 - k)):02x}' for i in (1, 3, 5))
+WAVE = {k: (v, mix(v, '#efefef', .66)) for k, v in {A: '#1246b5', B: '#c11f12', C: '#0f7d76', D: '#7a3fb5'}.items()}
+LANE = BANDS(DECK)
+for k in ('Low', 'RGBLow'):
+    LANE = LANE.replace(f'<Signal{k}Color>{DECK}', f'<Signal{k}Color><Variable name="BeatBarColor"/>')
+for k in ('Mid', 'RGBMid'):
+    LANE = LANE.replace(f'<Signal{k}Color>{DECK}', f'<Signal{k}Color><Variable name="OffBeatBarColor"/>')
+put('waveform.xml', [(empty, LANE + '<BarPitch>12.5</BarPitch><BarWidth>7</BarWidth>'), (r'<SignalColor><Variable name="SignalColor"/></SignalColor>', f'<SignalColor>{LINE}</SignalColor>'),
     (r'skin:/classic/style/mark_\w+\.svg', ''),
     (r'(<ObjectName>WaveformBox<Variable name="ChanNum"/></ObjectName>.*?<Children>)', r'\1<Label><ObjectName>DeckBadge<Variable name="ChanNum"/></ObjectName><Size>30f,28f</Size><Text><Variable name="DeckLetter"/></Text><Alignment>center</Alignment></Label>')])
 s = open(f'{OUT}/waveforms_container.xml').read()
 for n, c, l in ((1, A, 'A'), (2, B, 'B'), (3, C, 'C'), (4, D, 'D')):
-    s = s.replace(f'<SetVariable name="ChanNum">{n}</SetVariable>', f'<SetVariable name="ChanNum">{n}</SetVariable><SetVariable name="DeckColor">{c}</SetVariable><SetVariable name="DeckLetter">{l}</SetVariable>')
+    s = s.replace(f'<SetVariable name="ChanNum">{n}</SetVariable>', f'<SetVariable name="ChanNum">{n}</SetVariable><SetVariable name="DeckColor">{c}</SetVariable><SetVariable name="DeckLetter">{l}</SetVariable><SetVariable name="BeatBarColor">{WAVE[c][0]}</SetVariable><SetVariable name="OffBeatBarColor">{WAVE[c][1]}</SetVariable>')
 open(f'{OUT}/waveforms_container.xml', 'w').write(s)
 s = open(f'{OUT}/skin.xml').read()
 for n, c in ((1, A), (2, B), (3, C), (4, D)):
@@ -210,26 +218,19 @@ for root, _, files in os.walk(OUT):
             if '<Overview>' in s and '<AxesColor>' not in s:
                 open(q, 'w').write(s.replace('<Overview>', '<Overview>\n<AxesColor>#b4b4b4</AxesColor>'))
 
-# --- glass: shallow lift, lit from above ------------------------------------------------
-def grad(*stops):
-    n = len(stops) - 1
-    return 'qlineargradient(x1:0, y1:0, x2:0, y2:1, ' + ', '.join(f'stop:{i / n:g} {c}' for i, c in enumerate(stops)) + ')'
-
-GLASS = grad('rgba(255, 255, 255, 235)', 'rgba(255, 255, 255, 120)', 'rgba(255, 255, 255, 60)')
-FIELD = grad('#e9e9e9', '#f6f6f6', '#fafafa')  # inset: shaded at the top edge
-PRESSED = grad('#bdbdbd', '#cbcbcb', '#d2d2d2')
+# --- flat fills: a control stands out by its tone and rim, never by a gradient ----------
+KEY = '#fbfbfb'      # raised: buttons
+FIELD = '#e3e3e3'    # recessed: number and text fields
+PRESSED = '#cdcdcd'
 RIM = 'border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72);'
-TINT = {'#e39a2e': ('#f3b85a', '#e39a2e'), '#f2c230': ('#fad763', '#f0bd28'), '#b5281c': ('#cf4a3d', '#b5281c')}
 
 p = f'{OUT}/style_paper.qss'
 s = open(p).read()
 i = s.index('button background colors')
 j = s.index('/*****', i)  # the next section
 fills = s[i:j]
-fills = re.sub(r'background-color: #e[7-9ab][0-9a-f]{4};', f'background-color: {GLASS};', fills, flags=re.I)
+fills = re.sub(r'background-color: #e[7-9ab][0-9a-f]{4};', f'background-color: {KEY};', fills, flags=re.I)
 fills = re.sub(r'background-color: #(?:bdbdbd|cfcfcf|868686|9d9d9d);', f'background-color: {PRESSED};', fills)
-for c, stops in TINT.items():
-    fills = fills.replace(f'background-color: {c};', f'background-color: {grad(*stops)};')
 s = s[:i] + fills + s[j:]
 s = s.replace(f'border: 1px solid {EDGE}; border-image: none; border-radius: 4px;', f'{RIM} border-image: none; border-radius: 4px;')
 s = s.replace('background-color: #f1f1f1; color', f'background-color: {FIELD}; color')
@@ -240,13 +241,55 @@ WTrackTableViewHeader, WTrackTableViewHeader::section {{ background-color: #eaea
 #MixerContainer WEffectChainPresetSelector {{ background-color: transparent; }}
 {', '.join(f'#DeckCompact{n} #TitleText' for n in range(1, 5))} {{ font-size: 17px; }}
 '''
-PANEL = grad('#f1f1f1', '#ebebeb', '#e4e4e4')
-decks = ', '.join(f'#Deck{k}{n}' for k in ('', 'Compact', 'Mini') for n in range(1, 5))
+open(p, 'w').write(s)
+
+# --- surfaces ---------------------------------------------------------------------------
+# There are three: the canvas, the panels on it, and the library sheet below them.
+CANVAS, PANEL, SHEET = '#dcdcdc', '#efefef', '#f4f4f4'
+s = open(p).read()
+i = s.index('container background colors & borders')
+j = s.index('/************** Mixer ***', i)
+# Nested containers used to have a fill and four edge colors each. They keep their sizes only.
+box = s[i:j]
+box = re.sub(r'(border(?:-(?:top|right|bottom|left))?:\s*1px solid) #[0-9a-f]{6}', r'\1 transparent', box, flags=re.I)
+box = re.sub(r'background-color: #[de][0-9a-f]{5};', 'background-color: transparent;', box, flags=re.I)
+s = s[:i] + box + s[j:]
+i = s.index('/************** Library ***')
+s = s[:i] + re.sub(r'#(?:e[3-9a-f][0-9a-f]{4})', SHEET, s[i:], flags=re.I)
+decks = [f'#Deck{k}{n}' for k in ('', 'Compact', 'Mini') for n in range(1, 5)]
+meters = ', '.join([f'#VuMeterDeck{n}_Compact' for n in range(1, 5)] + ['#VuMeterMain_Compact'])
+fx = [f'#FxUnit{n}' for n in range(1, 5)]
+panels = ', '.join(decks + fx + ['#MixerContainer', '#WaveformsContainer', '#Sampler', '#SamplerMini', '#MicAuxUnit', '#MicAuxAddFrame', '#MicDuckingContainer'])
 s += f"""
-{decks}, #MixerDecks, #MainControls, #HeadphoneControls {{ background-color: {PANEL}; }}
-{decks}, #MixerDecks {{ border-top: 1px solid #fafafa; }}
+#SkinContainer, #ToolBar, #WaveformSplitter, #WaveformSplitter::handle, #DecksMixerContainer {{ background-color: {CANVAS}; }}
+{panels} {{ background-color: {PANEL}; border: 1px solid rgba(0, 0, 0, 30); border-radius: 10px; margin: 2px; }}
+{', '.join(decks)} {{ padding: 3px 5px 4px 5px; }}
+{', '.join(fx)} {{ padding: 1px 5px; }}
+#WaveformsContainer {{ padding: 4px; margin: 2px 2px 0px 2px; }}
+#MixerDecks, #MainControls, #HeadphoneControls, {meters} {{ background-color: transparent; border: none; }}
+#DeckRateSeparator, #DeckRateSeparatorCompact, #MainMixerSeparator, #MainHeadphoneSeparator {{ border-color: transparent; }}
+WStarRating, #OverviewBox, #OverviewBoxMini {{ background-color: {PANEL}; }}
+#WaveformSplitter::handle {{ height: 7px; border: none; }}
+#LibrarySingleton, #LibrarySplitter, #LibrarySplitter::handle, #SidebarCoverSplitter, #SidebarCoverSplitter::handle, #LibSidebarContainer, #SidebarBox, #SearchLineBox, #LibExpandBox, #PreviewDeck, #LibraryFeatureControls, WLibrary {{ background-color: {SHEET}; border-color: {SHEET}; }}
+#LibrarySingleton {{ margin-top: 5px; border-top: 1px solid rgba(0, 0, 0, 60); }}
+WTrackTableView, WLibraryTextBrowser, WLibrarySidebar {{ background-color: {SHEET}; alternate-background-color: {SHEET}; border: 1px solid {SHEET}; }}
+WTrackTableViewHeader, WTrackTableViewHeader::section {{ background-color: {SHEET}; }}
+WSearchLineEdit {{ background-color: {FIELD}; }}
+#SkinSettings, #SkinSettings WLabel {{ background-color: {PANEL}; }}
+#MainMenu, #MainMenu::item {{ background-color: {CANVAS}; }}
+#MixerContainer {{ padding: 0px 8px; }}
+#VuMeterBox, #VuMeterBoxMain, #VuMeterBoxMainSingle, #LatencyMeterBox {{ background-color: #d6d6d6; }}
+#LibraryContainer QScrollBar:vertical, #LibraryContainer QScrollBar:horizontal, #LibraryContainer QScrollBar::add-page, #LibraryContainer QScrollBar::sub-page {{ background-color: {SHEET}; border: none; }}
+#LibraryContainer QScrollBar:vertical {{ width: 11px; }}
+#LibraryContainer QScrollBar:horizontal {{ height: 11px; }}
+#LibraryContainer QScrollBar::handle:vertical, #LibraryContainer QScrollBar::handle:horizontal {{ background-color: #c6c6c6; border: none; border-radius: 3px; margin: 1px; }}
 """
 open(p, 'w').write(s)
+# The waveforms are painted straight on their panel.
+s = open(f'{OUT}/skin.xml').read()
+s = re.sub(r'(<SetVariable name="BgColor(?:Waveform|Overview)?(?:_\d+)?">)#[0-9a-fA-F]{6}', rf'\g<1>{PANEL}', s)
+s = re.sub(r'(name="PlayedOverlayColor">#a8)[0-9a-f]{6}', rf'\g<1>{PANEL[1:]}', s)
+write('skin.xml', s)
 
 # --- one grid for controls that belong together -----------------------------------------
 def edit(f, *subs):
@@ -275,6 +318,25 @@ def gap(h):
 def spacer(lo, hi):
     return rf'<WidgetGroup>\s*<MinimumSize>0,{lo}</MinimumSize>\s*<MaximumSize>,{hi}</MaximumSize>\s*<SizePolicy>min,me</SizePolicy>\s*</WidgetGroup>'
 TOP = r'<WidgetGroup>\s*<MinimumSize>0,0</MinimumSize>\s*<!-- <MaximumSize>,20</MaximumSize> -->\s*<SizePolicy>min,me</SizePolicy>\s*</WidgetGroup>'
-edit('mixer/mixer_main.xml', (TOP, gap(44)), (spacer(0, 2), gap(4)), (spacer(2, 20), gap(30)))
-edit('mixer/mixer_headphone.xml', (TOP, gap(44)), (spacer(0, 5), gap(6)), (spacer(2, 5), gap(6)))
+edit('mixer/mixer_main.xml', (TOP, gap(30)), (spacer(0, 2), gap(4)), (spacer(2, 20), gap(30)))
+edit('mixer/mixer_headphone.xml', (TOP, gap(30)), (spacer(0, 5), gap(6)), (spacer(2, 5), gap(6)))
 edit('style.qss', (r"(#MainControls,\s*#HeadphoneControls \{\s*qproperty-layoutAlignment: 'AlignHCenter \| )AlignVCenter", r'\g<1>AlignTop'))
+
+# The effect buttons of the main and headphone outputs form a 2 x 2 block.
+s = open(f'{OUT}/fx/assign_buttons_main.xml').read()
+a = s.index('<WidgetGroup>', s.index('<ObjectName>AlignLeft<')); b = s.index('</WidgetGroup>', a) + len('</WidgetGroup>')
+row = s[a:b]
+units = re.findall(r'<Template src="skin:/fx/assign_button.xml">.*?</Template>', row, flags=re.S)
+assert len(units) == 4
+head, tail = row[:row.index(units[0])], row[row.index(units[3]) + len(units[3]):]
+write('fx/assign_buttons_main.xml', s[:a] + head + units[0] + units[1] + tail + '<WidgetGroup><Size>0min,2f</Size></WidgetGroup>' + head + units[2] + units[3] + tail + s[b:])
+
+# The space this frees goes to a longer crossfader. The channel strips move apart by the
+# same amount, so the filter menus stay under their knobs.
+XF = 164
+ticks = ''.join(f'<rect x="{x - .5:g}" y="{20 - h}" width="1" height="{2 * h}" fill="#a6a6a6"/>' for x, h in ((9.5, 11), (XF * .29, 7), (XF / 2, 11), (XF * .71, 7), (XF - 9.5, 11)))
+groove = f'<rect x="7" y="17.5" width="{XF - 14}" height="4" rx="2" fill="{PANEL}"/><rect x="7" y="18" width="{XF - 14}" height="3" rx="1.5" fill="#bdbdbd"/>'
+write('paper/sliders/slider_crossfader.svg', SVG.format(w=XF, h=40, b=ticks + groove))
+edit('mixer/singletons.xml', (r'<Size>115f,40f</Size>', f'<Size>{XF}f,40f</Size>'))
+half = gap(0).replace('0min,0f', f'{(XF - 115) // 2}f,0min')
+edit('mixer/mixer_2decks.xml', (r'(<WidgetGroup><!-- Pfl \+ VU -->)', half + r'\1'), (r'(<Template src="skin:/mixer/channel_right.xml">)', half + r'\1'))

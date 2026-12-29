@@ -19,6 +19,7 @@ Do not edit `res/skins/Paper` by hand, because the next run replaces it.
 Other skins opt in to these by setting the same elements, and look the same without them.
 
 - `<BarPitch>` and `<BarWidth>` in `<Visual>` draw the "Filtered" waveform as solid bars.
+  Bars follow the beatgrid: `<SignalLowColor>` is the bar on each beat, `<SignalMidColor>` the bars between.
 - The same elements in `<Overview>` draw the overview as bars.
 - `<IconDir>` in `<LibrarySidebar>` replaces the sidebar icons.
 

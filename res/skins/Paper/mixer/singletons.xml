@@ -8,13 +8,13 @@
     <ObjectName>CrossfaderSingleton</ObjectName>
     <Children>
       <WidgetGroup>
-        <Size>115f,40f</Size>
+        <Size>164f,40f</Size>
         <Children>
           <!-- WidgetGroup around slider to draw a style border
           around it when AutoDJ is enabled. Note that it doesn't
           work without the extra outer WidgetGroup -->
           <WidgetGroup>
-            <Size>115f,40f</Size>
+            <Size>164f,40f</Size>
             <ObjectName>CrossfaderContainer</ObjectName>
             <Connection>
               <ConfigKey>[AutoDJ],enabled</ConfigKey>
@@ -23,7 +23,7 @@
             <Children>
               <SliderComposed>
                 <TooltipId>crossfader</TooltipId>
-                <Size>115f,40f</Size>
+                <Size>164f,40f</Size>
                 <Handle scalemode="STRETCH_ASPECT">skin:/<Variable name="SliderScheme"/>/sliders/knob_crossfader.svg</Handle>
                 <Slider visible="false" scalemode="STRETCH_ASPECT">skin:/<Variable name="SliderScheme"/>/sliders/slider_crossfader.svg</Slider>
                 <Horizontal>true</Horizontal>

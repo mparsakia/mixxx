@@ -29,7 +29,7 @@
             <Layout>vertical</Layout>
             <Children>
 
-              <WidgetGroup><Size>0min,44f</Size></WidgetGroup>
+              <WidgetGroup><Size>0min,30f</Size></WidgetGroup>
 
               <WidgetGroup><!-- Headphone knobs -->
                 <Layout>horizontal</Layout>

@@ -173,11 +173,11 @@
       <!-- Waveform & Overview colors -->
       <!-- This is a hack to have a grey background in empty decks.
           When a track is loaded the bg gets darker for better contrast -->
-      <SetVariable name="BgColorOverview_12">#e7e7e7</SetVariable>
-      <SetVariable name="BgColorOverview_34">#e7e7e7</SetVariable>
+      <SetVariable name="BgColorOverview_12">#efefef</SetVariable>
+      <SetVariable name="BgColorOverview_34">#efefef</SetVariable>
       <SetVariable name="BgColorOverview_SamPre">#e7e7e7</SetVariable>
-      <SetVariable name="BgColorWaveform_12">#dfdfdf</SetVariable>
-      <SetVariable name="BgColorWaveform_34">#dfdfdf</SetVariable>
+      <SetVariable name="BgColorWaveform_12">#efefef</SetVariable>
+      <SetVariable name="BgColorWaveform_34">#efefef</SetVariable>
       <SetVariable name="SignalColor_12">#1d4fa8</SetVariable>
       <SetVariable name="SignalColor_34">#1f7a74</SetVariable>
 
@@ -201,7 +201,7 @@
       <SetVariable name="CueColor">#1e1e1e</SetVariable>
       <SetVariable name="LoopColor">#f2c230</SetVariable>
       <SetVariable name="IntroOutroColor">#8a8a8a</SetVariable>
-      <SetVariable name="PlayedOverlayColor">#a8e7e7e7</SetVariable>
+      <SetVariable name="PlayedOverlayColor">#a8efefef</SetVariable>
       <SetVariable name="EndOfTrackColor">#e39a2e</SetVariable>
       <SetVariable name="SlipBorderOutlineColor">#e39a2e</SetVariable>
       <SetVariable name="PassthroughLabelColor">#e39a2e</SetVariable>

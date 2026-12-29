@@ -2,7 +2,6 @@
 
 #include <QDomNode>
 #include <algorithm>
-#include <array>
 #include <cmath>
 
 #include "rendergraph/material/rgbmaterial.h"
@@ -132,7 +131,9 @@ bool WaveformRendererFiltered::preprocessInner() {
                 halfBreadth,
                 heightFactor,
                 bandGain,
-                rgb);
+                rgb[0],
+                rgb[1],
+                pTrack->getBeats());
         return true;
     }
 
@@ -224,7 +225,12 @@ bool WaveformRendererFiltered::preprocessInner() {
     return true;
 }
 
-// Draws one solid bar per fixed slice of the track, instead of one line per pixel.
+// Draws one solid bar per slice of the track, instead of one line per pixel.
+//
+// Every beat is cut into the same number of slices, so a bar starts exactly on each
+// beat. That bar gets beatColor and the bars up to the next beat get offBeatColor.
+// Decks that are in sync therefore show their beat bars in the same column.
+// Without a beatgrid the slices have a fixed length and all bars get beatColor.
 void WaveformRendererFiltered::addBars(const WaveformData* data,
         int visualFramesSize,
         double firstVisualFrame,
@@ -232,61 +238,104 @@ void WaveformRendererFiltered::addBars(const WaveformData* data,
         float halfBreadth,
         float heightFactor,
         const float (&bandGain)[3],
-        const QVector3D (&rgb)[3]) {
-    // The slices are whole numbers of visual frames counted from the start of the
-    // track, so a bar keeps its height while it scrolls. Rounding the slice to
-    // quarter-octave steps keeps the grid stable while the tempo is nudged.
+        const QVector3D& beatColor,
+        const QVector3D& offBeatColor,
+        const mixxx::BeatsPointer& pBeats) {
     const double targetFrames = math_max(1.0, m_barPitch * visualFramesPerPixel);
-    const int framesPerBar = math_max(1,
-            static_cast<int>(std::lround(
-                    std::exp2(std::round(std::log2(targetFrames) * 4.0) / 4.0))));
-    const double pixelsPerBar = framesPerBar / visualFramesPerPixel;
-    const float barWidth = static_cast<float>(pixelsPerBar * m_barWidth / m_barPitch);
+    const double lastVisualFrame =
+            firstVisualFrame + m_pWaveformRenderer->getLength() * visualFramesPerPixel;
+    const double trackSamples = m_pWaveformRenderer->getTrackSamples();
 
-    const double length = m_pWaveformRenderer->getLength();
-    const int firstBar = math_max(0, static_cast<int>(std::floor(firstVisualFrame / framesPerBar)));
-    const int lastBar = math_min((visualFramesSize - 1) / framesPerBar,
-            static_cast<int>(std::ceil(
-                    (firstVisualFrame + length * visualFramesPerPixel) / framesPerBar)));
-    const int numBars = math_max(0, lastBar - firstBar + 1);
+    m_bars.clear();
+    const auto addSlices = [&](double start, double end, int count, bool startsOnBeat) {
+        const double sliceLength = (end - start) / count;
+        for (int i = 0; i < count; ++i) {
+            const double sliceStart = start + i * sliceLength;
+            if (sliceStart + sliceLength > math_max(0.0, firstVisualFrame) &&
+                    sliceStart < math_min(lastVisualFrame,
+                                         static_cast<double>(visualFramesSize))) {
+                m_bars.push_back({sliceStart, sliceLength, startsOnBeat && i == 0});
+            }
+        }
+    };
+
+    if (pBeats && trackSamples > 0.0) {
+        const double samplesPerVisualFrame = trackSamples / visualFramesSize;
+        auto it = pBeats->iteratorFrom(mixxx::audio::FramePos::fromEngineSamplePos(
+                math_max(0.0, firstVisualFrame) * samplesPerVisualFrame));
+        if (it != pBeats->cbegin() && it != pBeats->cend()) {
+            --it; // the beat that the left edge is in
+        }
+        while (it != pBeats->cend()) {
+            const double start = it->toEngineSamplePos() / samplesPerVisualFrame;
+            ++it;
+            if (it == pBeats->cend() || start >= lastVisualFrame || start >= visualFramesSize) {
+                break;
+            }
+            const double end = it->toEngineSamplePos() / samplesPerVisualFrame;
+            if (end <= start) {
+                break;
+            }
+            // Halving steps only, so that bars also fall on the half and quarter beats.
+            // The bias keeps the switch between two steps away from common tempos at the
+            // default zoom, where decks a few BPM apart would get different bar widths.
+            constexpr int kMaxHalvings = 5;
+            constexpr double kBias = 0.25;
+            const int halvings = math_clamp(
+                    static_cast<int>(std::lround(
+                            std::log2((end - start) / targetFrames) - kBias)),
+                    0,
+                    kMaxHalvings);
+            addSlices(start, end, 1 << halvings, true);
+        }
+    } else {
+        // Whole numbers of visual frames counted from the start of the track, so that a
+        // bar keeps its height while it scrolls. Quarter-octave steps keep the slices
+        // stable while the tempo is nudged.
+        const double framesPerBar = math_max(1.0,
+                std::round(std::exp2(std::round(std::log2(targetFrames) * 4.0) / 4.0)));
+        const double firstStart = math_max(0.0, std::floor(firstVisualFrame / framesPerBar)) *
+                framesPerBar;
+        const double end = math_min(lastVisualFrame, static_cast<double>(visualFramesSize));
+        for (double start = firstStart; start < end; start += framesPerBar) {
+            addSlices(start, start + framesPerBar, 1, true);
+        }
+    }
 
     constexpr int kNumVerticesPerRectangle = 6;
     constexpr float kMinHalfHeight = 1.5f;
     geometry().setDrawingMode(Geometry::DrawingMode::Triangles);
-    geometry().allocate(kNumVerticesPerRectangle * numBars * 3);
+    geometry().allocate(kNumVerticesPerRectangle * static_cast<int>(m_bars.size()));
     markDirtyGeometry();
     RGBVertexUpdater vertexUpdater{geometry().vertexDataAs<Geometry::RGBColoredPoint2D>()};
 
     const double devicePixelRatio = m_pWaveformRenderer->getDevicePixelRatio();
-    for (int bar = firstBar; bar <= lastBar; ++bar) {
-        std::array<float, 3> peak{};
-        const int stop = math_min((bar + 1) * framesPerBar, visualFramesSize) * 2;
-        for (int i = bar * framesPerBar * 2; i < stop; ++i) {
+    for (const Bar& bar : m_bars) {
+        float peak[3]{};
+        const int first = math_max(0, static_cast<int>(std::lround(bar.start)));
+        const int stop = math_min(visualFramesSize,
+                math_max(first + 1, static_cast<int>(std::lround(bar.start + bar.length))));
+        for (int i = first * 2; i < stop * 2; ++i) {
             peak[0] = math_max(peak[0], static_cast<float>(data[i].filtered.low));
             peak[1] = math_max(peak[1], static_cast<float>(data[i].filtered.mid));
             peak[2] = math_max(peak[2], static_cast<float>(data[i].filtered.high));
         }
+        float height = kMinHalfHeight;
         for (int band = 0; band < 3; ++band) {
-            peak[band] = math_max(kMinHalfHeight, heightFactor * peak[band] * bandGain[band]);
+            height = math_max(height, heightFactor * peak[band] * bandGain[band]);
         }
-
-        // Tallest band first, so that a shorter band is never hidden behind it.
-        std::array<int, 3> order{0, 1, 2};
-        std::stable_sort(order.begin(), order.end(), [&peak](int a, int b) {
-            return peak[a] > peak[b];
-        });
 
         // Snap to device pixels, so that all bars are equally wide and sharp.
-        const double x = static_cast<double>(bar) * framesPerBar - firstVisualFrame;
+        const double x = (bar.start - firstVisualFrame) / visualFramesPerPixel;
+        const double barWidth =
+                bar.length / visualFramesPerPixel * m_barWidth / m_barPitch;
         const float left = static_cast<float>(
-                std::round(x / visualFramesPerPixel * devicePixelRatio) / devicePixelRatio);
+                std::round(x * devicePixelRatio) / devicePixelRatio);
         const float width = static_cast<float>(
                 math_max(1.0, std::round(barWidth * devicePixelRatio)) / devicePixelRatio);
-        for (const int band : order) {
-            vertexUpdater.addRectangle({left, halfBreadth - peak[band]},
-                    {left + width, halfBreadth + peak[band]},
-                    rgb[band]);
-        }
+        vertexUpdater.addRectangle({left, halfBreadth - height},
+                {left + width, halfBreadth + height},
+                bar.onBeat ? beatColor : offBeatColor);
     }
 
     markDirtyMaterial();

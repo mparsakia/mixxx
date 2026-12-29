@@ -1,8 +1,10 @@
 #pragma once
 
 #include <QVector3D>
+#include <vector>
 
 #include "rendergraph/geometrynode.h"
+#include "track/beats.h"
 #include "util/class.h"
 #include "waveform/renderers/allshader/waveformrenderersignalbase.h"
 
@@ -31,6 +33,13 @@ class allshader::WaveformRendererFiltered final
     // Bar mode, enabled by a skin that sets <BarPitch>. Both are in logical pixels.
     float m_barPitch{0.f};
     float m_barWidth{0.f};
+    // Positions are in visual frames.
+    struct Bar {
+        double start;
+        double length;
+        bool onBeat;
+    };
+    std::vector<Bar> m_bars;
     bool preprocessInner();
     void addBars(const WaveformData* data,
             int visualFramesSize,
@@ -39,7 +48,9 @@ class allshader::WaveformRendererFiltered final
             float halfBreadth,
             float heightFactor,
             const float (&bandGain)[3],
-            const QVector3D (&rgb)[3]);
+            const QVector3D& beatColor,
+            const QVector3D& offBeatColor,
+            const mixxx::BeatsPointer& pBeats);
 
     DISALLOW_COPY_AND_ASSIGN(WaveformRendererFiltered);
 };

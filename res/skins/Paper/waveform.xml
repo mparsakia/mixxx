@@ -181,7 +181,7 @@
             <BgColor><Variable name="BgColorWaveform"/></BgColor>
             <SignalColor>#cecece</SignalColor>
             <!-- Default colors are used for high/mid/low: blue/green/red -->
-            <SignalHighColor>#1e1e1e</SignalHighColor><SignalMidColor><Variable name="DeckColor"/></SignalMidColor><SignalLowColor><Variable name="DeckColor"/></SignalLowColor><SignalRGBHighColor>#1e1e1e</SignalRGBHighColor><SignalRGBMidColor><Variable name="DeckColor"/></SignalRGBMidColor><SignalRGBLowColor><Variable name="DeckColor"/></SignalRGBLowColor><BarPitch>12.5</BarPitch><BarWidth>7</BarWidth><BeatColor><Variable name="BeatColor"/></BeatColor>
+            <SignalHighColor>#1e1e1e</SignalHighColor><SignalMidColor><Variable name="OffBeatBarColor"/></SignalMidColor><SignalLowColor><Variable name="BeatBarColor"/></SignalLowColor><SignalRGBHighColor>#1e1e1e</SignalRGBHighColor><SignalRGBMidColor><Variable name="OffBeatBarColor"/></SignalRGBMidColor><SignalRGBLowColor><Variable name="BeatBarColor"/></SignalRGBLowColor><BarPitch>12.5</BarPitch><BarWidth>7</BarWidth><BeatColor><Variable name="BeatColor"/></BeatColor>
             <AxesColor><Variable name="AxesColor"/></AxesColor>
             <BeatHighlightColor></BeatHighlightColor>
             <PlayPosColor><Variable name="PlayPosColor"/></PlayPosColor>
