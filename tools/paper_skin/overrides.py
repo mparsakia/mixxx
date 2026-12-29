@@ -173,8 +173,9 @@ for old, new in (('#868686', '#666666'), ('#858585', '#666666'), ('#7c7c7c', '#6
 s += f'''
 /* ---- Paper overrides ---- */
 #SplitCue {{ {frame} }}
-/* The play button is three stacked widgets, so only one of them draws the border. */
-WPushButton#PlayIndicator, WPushButton#PreviewIndicator[value="0"], WPushButton#Blank, WPushButton#FxExpand, WPushButton#SamplerExpand, WPushButton#BeatgridControlsToggle, WPushButton#StemControlsToggle {{ border: none; }}
+/* The play button is three stacked widgets, so only one of them shows a border.
+   The orange layers need a rounded border of their own, or Qt fills their square corners too. */
+WPushButton#PlayIndicator, WPushButton#PreviewIndicator[value="0"], WPushButton#Blank, WPushButton#FxExpand, WPushButton#SamplerExpand, WPushButton#BeatgridControlsToggle, WPushButton#StemControlsToggle {{ border: 1px solid transparent; border-radius: 4px; }}
 #EQKillButtonBox WPushButton[displayValue="1"], #RecFeedback[displayValue="2"], QPushButton#pushButtonRecording:checked {{ color: #ffffff; }}
 WBeatSpinBox, #spinBoxTransition, #spinBoxRecentDays {{ {frame} background-color: #f1f1f1; color: {INK}; margin: 1px; padding: 0px 18px 0px 3px; font-weight: 600; }}
 #spinBoxTransition, #spinBoxRecentDays {{ height: 20px; }}
@@ -262,7 +263,7 @@ fx = [f'#FxUnit{n}' for n in range(1, 5)]
 panels = ', '.join(decks + fx + ['#MixerContainer', '#WaveformsContainer', '#Sampler', '#SamplerMini', '#MicAuxUnit', '#MicAuxAddFrame', '#MicDuckingContainer'])
 s += f"""
 #SkinContainer, #ToolBar, #WaveformSplitter, #WaveformSplitter::handle, #DecksMixerContainer {{ background-color: {CANVAS}; }}
-{panels} {{ background-color: {PANEL}; border: 1px solid rgba(0, 0, 0, 30); border-radius: 10px; margin: 2px; }}
+{panels} {{ background-color: {PANEL}; border: 1px solid rgba(0, 0, 0, 30); border-radius: 8px; margin: 2px; }}
 {', '.join(decks)} {{ padding: 3px 5px 4px 5px; }}
 {', '.join(fx)} {{ padding: 1px 5px; }}
 #WaveformsContainer {{ padding: 4px; margin: 2px 2px 0px 2px; }}
@@ -338,7 +339,7 @@ ticks = ''.join(f'<rect x="{x - .5:g}" y="{20 - h}" width="1" height="{2 * h}" f
 groove = f'<rect x="7" y="17.5" width="{XF - 14}" height="4" rx="2" fill="{PANEL}"/><rect x="7" y="18" width="{XF - 14}" height="3" rx="1.5" fill="#bdbdbd"/>'
 write('paper/sliders/slider_crossfader.svg', SVG.format(w=XF, h=40, b=ticks + groove))
 edit('mixer/singletons.xml', (r'<Size>115f,40f</Size>', f'<Size>{XF}f,40f</Size>'))
-half = gap(0).replace('0min,0f', f'{(XF - 115) // 2}f,0min')
+half = gap(0).replace('0min,0f', f'{(XF - 115) // 2 - 9}f,0min')
 edit('mixer/mixer_2decks.xml', (r'(<WidgetGroup><!-- Pfl \+ VU -->)', half + r'\1'), (r'(<Template src="skin:/mixer/channel_right.xml">)', half + r'\1'))
 
 # --- segmented meters -------------------------------------------------------------------
@@ -354,7 +355,7 @@ def segments(colors, width, ground):
         for y in range(SEG_ON):
             for x in range(width):
                 corner = x in (0, width - 1) and y in (0, SEG_ON - 1)
-                im.putpixel((x, i * SEG + y), rgb(mix(c, ground, .45) if corner else c))
+                im.putpixel((x, i * SEG + y), rgb(mix(c, ground, .2) if corner else c))
     return im
 def rgb(c):
     return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
@@ -369,6 +370,7 @@ for size, (width, count, ground) in METERS.items():
 for f in ('mixer/vumeter_single.xml', 'mixer/vumeter_main.xml'):
     edit(f, (r'<PeakHoldSize>\d+</PeakHoldSize>', f'<PeakHoldSize>{SEG}</PeakHoldSize><SegmentLength>{SEG}</SegmentLength>'))
 
+# Left and right touch. The round ends of their segments leave a notch between them.
 # The deck meters show left and right, like the main meter.
 s = open(f'{OUT}/mixer/vumeter_main.xml').read()
 s = s.replace('A stereo meter for the Main VU level', 'A stereo meter for the VU level of a deck')
@@ -377,7 +379,10 @@ s = re.sub(r'>main_peak_indicator_(?:left|right)<', '>channel_peak_indicator<', 
 write('mixer/vumeter_deck.xml', s)
 for f in ('mixer/singletons.xml', 'mixer/vumeters_compact.xml'):
     edit(f, (r'skin:/mixer/vumeter_single\.xml', 'skin:/mixer/vumeter_deck.xml'))
-edit('mixer/mixer_2decks.xml', (r'(<WidgetGroup><Size>)7f(,0min</Size></WidgetGroup>)', r'\g<1>10f\2'), (r'(<WidgetGroup><Size>1min,)13f', r'\g<1>8f'))
+edit('mixer/mixer_2decks.xml', (r'(<WidgetGroup><Size>)7f(,0min</Size></WidgetGroup>)', r'\g<1>15f\2'))
+# Names above the three meters. Each label is as wide as the distance between two meters.
+name = lambda t: f'<Label><ObjectName>MeterLabel</ObjectName><Size>31f,12f</Size><Alignment>center</Alignment><Text>{t}</Text></Label>'
+edit('mixer/mixer_2decks.xml', (r'<WidgetGroup><Size>1min,13f</Size></WidgetGroup>', f'<WidgetGroup><ObjectName>AlignHCenter</ObjectName><Layout>horizontal</Layout><Size>93f,12f</Size><Children>{name("A")}{name("MAIN")}{name("B")}</Children></WidgetGroup>'))
 edit('style.qss', (r"(gap in between clipping and Vu level \*/\s*qproperty-layoutSpacing: )2", r'\g<1>0'))
 
 # --- vinyl ------------------------------------------------------------------------------
@@ -400,22 +405,28 @@ for root, _, files in os.walk(OUT):
             if t != s: write(q, t)
 
 # --- one gap between all panels, and one kind of scrollbar --------------------------------
-# Panels have half of the gap as margin, and the window adds the other half at its edges.
+# The gap is 3px. Margins meet as 1 + 2, and the window padding completes the outer edges.
+MARGIN = '1px 2px 2px 1px'
 s = open(p).read()
 bars = '#LibraryContainer QScrollBar', 'WEffectSelector QAbstractScrollArea QScrollBar', 'WEffectChainPresetSelector QAbstractScrollArea QScrollBar', 'WEffectChainPresetButton QMenu QAbstractScrollArea QScrollBar', 'WSearchLineEdit QAbstractScrollArea QScrollBar', 'QScrollBar'
 each = lambda *parts: ', '.join(b + part for b in bars for part in parts)
 s += f"""
-#SkinContainer {{ padding: 0px 3px 3px 3px; }}
-{panels}, #LibrarySingleton {{ margin: 3px; }}
-#WaveformsContainer {{ margin: 3px 3px 0px 3px; }}
-#WaveformSplitter::handle {{ height: 3px; image: none; }}
-#LibrarySingleton {{ padding: 6px; border: 1px solid rgba(0, 0, 0, 30); border-radius: 10px; }}
+#SkinContainer {{ padding: 0px 1px 1px 2px; }}
+{panels}, #LibrarySingleton, #SkinSettings {{ margin: {MARGIN}; }}
+#SamplerRow, #MicRack, #AuxRack {{ qproperty-layoutSpacing: 0; margin: 0px; }}
+#SkinSettingsContainer {{ margin: 0px; }}
+#SkinSettings {{ border: 1px solid rgba(0, 0, 0, 30); border-radius: 8px; padding: 3px 5px; }}
+/* Qt widens the grab area of a splitter handle only if it is 1px thin. */
+#WaveformsContainer {{ margin: 1px 2px 1px 1px; }}
+#WaveformSplitter::handle {{ height: 1px; image: none; }}
+#LibrarySingleton {{ padding: 6px; border: 1px solid rgba(0, 0, 0, 30); border-radius: 8px; }}
 /* The container and the library inside it have the same name. */
 #LibrarySingleton #LibrarySingleton {{ margin: 0px; padding: 0px; border: none; }}
 WLibrary, #LibrarySplitter::handle, #SidebarBox {{ border: none; }}
 #VuMeterBox, #VuMeterBoxMain, #VuMeterBoxMainSingle {{ background-color: transparent; padding: 0px; }}
-#VuMeterBoxMain {{ qproperty-layoutSpacing: 2; }}
-{meters} {{ background-color: {PANEL}; border: 1px solid rgba(0, 0, 0, 30); border-radius: 10px; margin: 3px; padding: 4px 6px; }}
+#VuMeterBoxMain {{ qproperty-layoutSpacing: 0; }}
+#MeterLabel {{ font-size: 9px; font-weight: bold; color: #6c6c6c; }}
+{meters} {{ background-color: {PANEL}; border: 1px solid rgba(0, 0, 0, 30); border-radius: 8px; margin: {MARGIN}; padding: 4px 6px; }}
 {each(':vertical', ':horizontal')} {{ background: transparent; border: none; padding: 0px; margin: 0px; }}
 {each(':vertical')} {{ width: 10px; }}
 {each(':horizontal')} {{ height: 10px; }}
@@ -425,3 +436,31 @@ WLibrary, #LibrarySplitter::handle, #SidebarBox {{ border: none; }}
 {each('::handle:hover', '::handle:pressed')} {{ background-color: #8f8f8f; }}
 """
 open(p, 'w').write(s)
+edit('skin_settings.xml', (r'<Size>240f,1me</Size>', '<Size>248f,1me</Size>'))
+
+# An active kill button keeps its letter, in white. All active effect units look the same.
+s = open(p).read()
+for band in ('High', 'Mid', 'Low'):
+    m = re.search(rf'#EQKillButton_{band}\[displayValue="0"\] \{{\s*image: url\(skin:/([^)]+)\)', s); assert m, band
+    icon = m[1]
+    t = open(f'{OUT}/{icon}').read()
+    t, n = re.subn(r'#[0-9a-fA-F]{6}', '#ffffff', t); assert n, icon
+    on = icon.replace('.svg', '_on.svg')
+    write(on, t)
+    s += f'#EQKillButton_{band}[displayValue="1"] {{ image: url(skin:/{on}) no-repeat center center; }}\n'
+s += f'#FxAssignButton3[displayValue="1"], #FxAssignButton4[displayValue="1"] {{ background-color: {ON}; }}\n'
+open(p, 'w').write(s)
+
+# The orange layers of the play button stay inside its outline.
+s = open(p).read()
+s += """
+WPushButton#PlayIndicator[displayValue="1"], WPushButton#PreviewIndicator[value="1"], WPushButton#PlayDeck[displayValue="1"], WPushButton#PlayDeckMini[displayValue="1"] {
+  border: 1px solid #cf8c2a; border-bottom-color: #b0761f; border-radius: 4px;
+}
+"""
+open(p, 'w').write(s)
+# Saved loops: dark icon, like the numbers on the other active hotcues.
+for n in range(1, 9):
+    for f in (f'btn__{n}_loop.svg', f'btn__{n}_loop_dark.svg'):
+        t = open(f'{BTN}/{f}').read()
+        write(f'paper/buttons/{f}', re.sub(r'#[0-9a-fA-F]{6}', INK, t))

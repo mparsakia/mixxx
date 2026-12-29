@@ -22,7 +22,7 @@ Description:
       <WidgetGroup>
         <ObjectName>SkinSettings</ObjectName>
         <Layout>vertical</Layout>
-        <Size>240f,1me</Size>
+        <Size>248f,1me</Size>
         <Children>
 
           <!-- Decks -->
