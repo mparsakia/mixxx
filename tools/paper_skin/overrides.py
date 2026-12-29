@@ -31,20 +31,21 @@ put('skin.xml', [(r'<SplitSizes>100,550</SplitSizes>', '<SplitSizes>230,600</Spl
 BANDS = lambda c: ''.join(f'<Signal{k}Color>{v}</Signal{k}Color>' for k, v in (('High', INK), ('Mid', c), ('Low', c), ('RGBHigh', INK), ('RGBMid', c), ('RGBLow', c)))
 empty = r'(<Signal(?:RGB)?(?:High|Mid|Low)Color></Signal(?:RGB)?(?:High|Mid|Low)Color>\s*)+'
 mix = lambda c, bg, k: '#' + ''.join(f'{round(int(c[i:i + 2], 16) * k + int(bg[i:i + 2], 16) * (1 - k)):02x}' for i in (1, 3, 5))
-# The big waveforms are split bars: low hangs down, mid stands up, high is on top. The colors
+# The big waveforms are stacked bars: left goes up and right goes down, each with low at the
+# center, then mid, then high. The colors
 # are the same on every deck, because the position already tells which deck a waveform is.
 LOW, MID, HIGH, BADGE = '#2456c4', '#f0973a', '#2fb0a8', '#3a3f4a'
 LANE = ''.join(f'<Signal{p}{k}Color>{c}</Signal{p}{k}Color>' for p in ('', 'RGB') for k, c in (('High', HIGH), ('Mid', MID), ('Low', LOW)))
-put('waveform.xml', [(empty, LANE + '<BarPitch>12.5</BarPitch><BarWidth>7</BarWidth><BarSplitBackground>#efefef</BarSplitBackground>'), (r'<SignalColor><Variable name="SignalColor"/></SignalColor>', f'<SignalColor>{LINE}</SignalColor>'),
+put('waveform.xml', [(empty, LANE + '<BarPitch>12.5</BarPitch><BarWidth>7</BarWidth><BarStackBackground>#efefef</BarStackBackground>'), (r'<SignalColor><Variable name="SignalColor"/></SignalColor>', f'<SignalColor>{LINE}</SignalColor>'),
     (r'skin:/classic/style/mark_\w+\.svg', ''),
     (r'(<ObjectName>WaveformBox<Variable name="ChanNum"/></ObjectName>.*?<Children>)', r'\1<Label><ObjectName>DeckBadge<Variable name="ChanNum"/></ObjectName><Size>30f,28f</Size><Text><Variable name="DeckLetter"/></Text><Alignment>center</Alignment></Label>')])
 s = open(f'{OUT}/waveforms_container.xml').read()
 for n, l in enumerate('ABCD', 1):
     s = s.replace(f'<SetVariable name="ChanNum">{n}</SetVariable>', f'<SetVariable name="ChanNum">{n}</SetVariable><SetVariable name="DeckLetter">{l}</SetVariable>')
 open(f'{OUT}/waveforms_container.xml', 'w').write(s)
-# The overviews of the decks, the preview deck and the samplers are split in the same way.
+# The overviews of the decks, the preview deck and the samplers are stacked in the same way.
 for f in ('decks/overview.xml', 'samplers/overview.xml'):
-    s = open(f'{OUT}/{f}').read(); s = re.sub(empty, LANE + '<BarPitch>4</BarPitch><BarWidth>3</BarWidth><BarSplit>true</BarSplit>', s); open(f'{OUT}/{f}', 'w').write(s)
+    s = open(f'{OUT}/{f}').read(); s = re.sub(empty, LANE + '<BarPitch>4</BarPitch><BarWidth>3</BarWidth><BarStack>true</BarStack>', s); open(f'{OUT}/{f}', 'w').write(s)
 
 # --- buttons ------------------------------------------------------------------
 # LateNight draws button frames as pictures that stretch with the button, which makes
@@ -588,8 +589,8 @@ def assign(active, slots, w):
     for i, k in enumerate(slots):
         lit = k == active
         if lit:
-            b += f'<rect x="{i * sw + 2}" y="4" width="{sw - 4}" height="22" rx="5" fill="{"#8c8c8c" if k == "-" else LIT}"/>'
-        b += f'<path transform="translate({i * sw + sw / 2} 15) scale(1.05)" d="{glyph[k]}" fill="none" stroke="{"#ffffff" if lit else "#8c8c8c"}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+            b += f'<rect x="{i * sw + 2}" y="4" width="{sw - 4}" height="22" rx="5" fill="{ON}"/>'
+        b += f'<path transform="translate({i * sw + sw / 2} 15) scale(1.05)" d="{glyph[k]}" fill="none" stroke="{INK if lit else "#8c8c8c"}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
     return SVG.format(w=w, h=h, b=b)
 for side, k in (('left', 'L'), ('mid', '-'), ('right', 'R')):
     for kind in ('default', 'warning'):

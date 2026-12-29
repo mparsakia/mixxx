@@ -20,9 +20,10 @@ Other skins opt in to these by setting the same elements, and look the same with
 
 - `<BarPitch>` and `<BarWidth>` in `<Visual>` draw the "Filtered" waveform as solid bars.
   Bars follow the beatgrid: `<SignalLowColor>` is the bar on each beat, `<SignalMidColor>` the bars between.
-- `<BarSplitBackground>` in `<Visual>` splits these bars into bands: low hangs down, mid stands up, high is
-  on top of it, each in its `<Signal...Color>`. The value is the color that bars between the beats fade to.
-- `<BarPitch>` and `<BarWidth>` in `<Overview>` draw the overview as bars. `<BarSplit>` splits them in the same way.
+- `<BarStackBackground>` in `<Visual>` stacks the bands in these bars. Left goes up and right goes down, each with
+  low at the center, then mid, then high, in the `<Signal...Color>` of the band. The value is the color that bars
+  between the beats fade to.
+- `<BarPitch>` and `<BarWidth>` in `<Overview>` draw the overview as bars. `<BarStack>` stacks them in the same way.
 - `<IconDir>` in `<LibrarySidebar>` replaces the sidebar icons.
 - `<SegmentLength>` in `<VuMeter>` lights whole segments, given in pixels of the meter image.
 - `<PathForegroundPlaying>` in `<Spinny>` is the needle of a playing deck.

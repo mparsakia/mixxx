@@ -229,10 +229,10 @@ class WOverview : public WWidget, public TrackDropTarget {
     double m_barPitch{0.0};
     double m_barWidth{0.0};
     QImage drawAsBars(const QImage& source, const QSize& size) const;
-    // Splits these bars into bands if the skin sets <BarSplit>, like the scrolling waveform:
-    // low hangs down, mid stands up and high is on top of mid.
-    bool m_barSplit{false};
-    QImage drawAsSplitBars(const QSize& size) const;
+    // Stacks the bands in these bars if the skin sets <BarStack>, like the scrolling waveform:
+    // left goes up and right goes down, each with low at the center, then mid, then high.
+    bool m_barStack{false};
+    QImage drawAsStackedBars(const QSize& size) const;
     QColor m_playPosColor;
     QColor m_endOfTrackColor;
     QColor m_passthroughOverlayColor;

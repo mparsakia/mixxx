@@ -33,10 +33,10 @@ class allshader::WaveformRendererFiltered final
     // Bar mode, enabled by a skin that sets <BarPitch>. Both are in logical pixels.
     float m_barPitch{0.f};
     float m_barWidth{0.f};
-    // Split bars, enabled by a skin that sets <BarSplitBackground>. The bars between the
+    // Stacked bars, enabled by a skin that sets <BarStackBackground>. The bars between the
     // beats are blended with this color.
-    bool m_splitBars{false};
-    QVector3D m_splitBackground;
+    bool m_stackBars{false};
+    QVector3D m_stackBackground;
     // Positions are in visual frames.
     struct Bar {
         double start;
@@ -45,9 +45,13 @@ class allshader::WaveformRendererFiltered final
         // Highest and root mean square level of the loudest band.
         float peak;
         float sustained;
-        // The same per band, without the EQ. Only for split bars.
+        // The same per band. Without the EQ for stacked bars, which apply it when drawing.
         float bandPeak[3]{};
         float bandSustained[3]{};
+        // Level of the left and the right channel, relative to bandSustained.
+        float channel[2][3]{};
+        // Height of the bands in a stacked bar. The unit is arbitrary.
+        float extent[3]{};
     };
     std::vector<Bar> m_bars;
     bool preprocessInner();

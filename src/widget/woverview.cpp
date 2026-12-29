@@ -153,7 +153,7 @@ void WOverview::setup(const QDomNode& node, const SkinContext& context) {
     m_axesColor = m_signalColors.getAxesColor();
     m_barPitch = context.selectDouble(node, QStringLiteral("BarPitch"));
     m_barWidth = context.selectDouble(node, QStringLiteral("BarWidth"));
-    m_barSplit = context.selectBool(node, QStringLiteral("BarSplit"), false);
+    m_barStack = context.selectBool(node, QStringLiteral("BarStack"), false);
     if (m_barPitch < 2.0) {
         m_barPitch = 0.0;
     } else if (m_barWidth <= 0.0 || m_barWidth > m_barPitch) {
@@ -843,7 +843,7 @@ QImage WOverview::drawAsBars(const QImage& source, const QSize& size) const {
     return bars;
 }
 
-QImage WOverview::drawAsSplitBars(const QSize& size) const {
+QImage WOverview::drawAsStackedBars(const QSize& size) const {
     const int pitch = math_max(2, static_cast<int>(std::lround(m_barPitch * m_devicePixelRatio)));
     const int barWidth = math_clamp(
             static_cast<int>(std::lround(m_barWidth * m_devicePixelRatio)), 1, pitch);
@@ -859,36 +859,41 @@ QImage WOverview::drawAsSplitBars(const QSize& size) const {
         return bars;
     }
 
-    // Average level of each band in the slice of the track that a bar covers.
+    // Average level of each channel and band in the slice of the track that a bar covers.
     const int numBars = math_max(1, size.width() / pitch);
-    std::vector<double> levels[3];
-    for (auto& band : levels) {
-        band.assign(numBars, 0.0);
-    }
-    for (int bar = 0; bar < numBars; ++bar) {
-        const int first = static_cast<int>(static_cast<qint64>(bar) * numFrames / numBars);
-        const int stop = math_min(numAnalyzed,
-                math_max(first + 1,
-                        static_cast<int>(static_cast<qint64>(bar + 1) * numFrames / numBars)));
-        for (int i = first; i < stop; ++i) {
-            levels[0][bar] += math_max(pWaveform->getLow(2 * i), pWaveform->getLow(2 * i + 1));
-            levels[1][bar] += math_max(pWaveform->getMid(2 * i), pWaveform->getMid(2 * i + 1));
-            levels[2][bar] += math_max(pWaveform->getHigh(2 * i), pWaveform->getHigh(2 * i + 1));
+    std::vector<double> levels[2][3];
+    for (int channel = 0; channel < 2; ++channel) {
+        for (auto& band : levels[channel]) {
+            band.assign(numBars, 0.0);
         }
-        for (auto& band : levels) {
-            band[bar] /= math_max(1, stop - first);
+        for (int bar = 0; bar < numBars; ++bar) {
+            const int first = static_cast<int>(static_cast<qint64>(bar) * numFrames / numBars);
+            const int stop = math_min(numAnalyzed,
+                    math_max(first + 1,
+                            static_cast<int>(
+                                    static_cast<qint64>(bar + 1) * numFrames / numBars)));
+            for (int i = first; i < stop; ++i) {
+                levels[channel][0][bar] += pWaveform->getLow(2 * i + channel);
+                levels[channel][1][bar] += pWaveform->getMid(2 * i + channel);
+                levels[channel][2][bar] += pWaveform->getHigh(2 * i + channel);
+            }
+            for (auto& band : levels[channel]) {
+                band[bar] /= math_max(1, stop - first);
+            }
         }
     }
 
+    // Both channels share one scale per band, or their balance would be lost.
     double loudest[3];
     double floors[3];
     for (int band = 0; band < 3; ++band) {
-        std::vector<double> sorted = levels[band];
+        std::vector<double> sorted = levels[0][band];
+        sorted.insert(sorted.end(), levels[1][band].begin(), levels[1][band].end());
         std::sort(sorted.begin(), sorted.end());
         loudest[band] = sorted.back();
         // See drawAsBars() for why the range is stretched.
         constexpr double kMaxFloor = 0.85;
-        floors[band] = math_min(sorted[numBars / 10], kMaxFloor * loudest[band]);
+        floors[band] = math_min(sorted[sorted.size() / 10], kMaxFloor * loudest[band]);
     }
     const double loudestBand = math_max3(loudest[0], loudest[1], loudest[2]);
     if (loudestBand <= 0.0) {
@@ -896,8 +901,8 @@ QImage WOverview::drawAsSplitBars(const QSize& size) const {
     }
 
     // The same proportions as in WaveformRendererFiltered::addBars().
-    constexpr double kBoost[3]{1.0, 1.6, 3.0};
-    constexpr double kExtent[3]{0.94, 0.62, 0.34};
+    constexpr double kBoost[3]{1.0, 2.0, 4.0};
+    constexpr double kExtent[3]{0.42, 0.34, 0.2};
     constexpr double kFloorHeight = 0.2;
     QColor colors[3]{m_signalColors.getLowColor(),
             m_signalColors.getMidColor(),
@@ -905,27 +910,47 @@ QImage WOverview::drawAsSplitBars(const QSize& size) const {
     for (QColor& color : colors) {
         color.setAlpha(255);
     }
+    double highestStack = 0.0;
+    for (auto& channel : levels) {
+        for (int bar = 0; bar < numBars; ++bar) {
+            double stack = 0.0;
+            for (int band = 0; band < 3; ++band) {
+                double& level = channel[band][bar];
+                if (level <= 0.0) {
+                    continue;
+                }
+                const double floor = floors[band];
+                const double height = level < floor
+                        ? kFloorHeight * level / floor
+                        : kFloorHeight +
+                                (1.0 - kFloorHeight) * (level - floor) / (loudest[band] - floor);
+                // From here on this is the height of the band.
+                level = height * kExtent[band] *
+                        math_min(1.0, loudest[band] / loudestBand * kBoost[band]);
+                stack += level;
+            }
+            highestStack = math_max(highestStack, stack);
+        }
+    }
+
+    constexpr double kFullHeight = 0.94;
     const int middle = size.height() / 2;
+    const double scale = kFullHeight * middle / highestStack;
     QPainter painter(&bars);
     for (int bar = 0; bar < numBars; ++bar) {
-        int reach[3]{};
-        for (int band = 0; band < 3; ++band) {
-            const double level = levels[band][bar];
-            if (level <= 0.0) {
-                continue;
+        for (int channel = 0; channel < 2; ++channel) {
+            double stack = 0.0;
+            for (int band = 0; band < 3; ++band) {
+                const int from = static_cast<int>(std::lround(stack));
+                stack += levels[channel][band][bar] * scale;
+                const int reach = static_cast<int>(std::lround(stack)) - from;
+                painter.fillRect(bar * pitch,
+                        channel == 0 ? middle - from - reach : middle + from,
+                        barWidth,
+                        reach,
+                        colors[band]);
             }
-            const double floor = floors[band];
-            const double height = level < floor
-                    ? kFloorHeight * level / floor
-                    : kFloorHeight +
-                            (1.0 - kFloorHeight) * (level - floor) / (loudest[band] - floor);
-            reach[band] = static_cast<int>(std::lround(height * kExtent[band] *
-                    math_min(1.0, loudest[band] / loudestBand * kBoost[band]) * middle));
         }
-        const int x = bar * pitch;
-        painter.fillRect(x, middle, barWidth, reach[0], colors[0]);
-        painter.fillRect(x, middle - reach[1], barWidth, reach[1], colors[1]);
-        painter.fillRect(x, middle - reach[1] - reach[2], barWidth, reach[2], colors[2]);
     }
     return bars;
 }
@@ -976,8 +1001,8 @@ void WOverview::drawWaveformPixmap(QPainter* pPainter) {
         }
         const QSize targetSize = size() * m_devicePixelRatio;
         if (m_barPitch > 0.0 && m_orientation == Qt::Horizontal) {
-            m_waveformImageScaled = m_barSplit
-                    ? drawAsSplitBars(targetSize)
+            m_waveformImageScaled = m_barStack
+                    ? drawAsStackedBars(targetSize)
                     : drawAsBars(croppedImage, targetSize);
         } else {
             m_waveformImageScaled = croppedImage.scaled(targetSize,

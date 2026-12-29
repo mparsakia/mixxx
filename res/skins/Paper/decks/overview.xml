@@ -10,7 +10,7 @@
     <BgColor><Variable name="BgColor"/></BgColor>
     <SignalColor><Variable name="SignalColor"/></SignalColor>
     <!-- Default colors are used for high/mid/low: blue/green/red -->
-    <SignalHighColor>#2fb0a8</SignalHighColor><SignalMidColor>#f0973a</SignalMidColor><SignalLowColor>#2456c4</SignalLowColor><SignalRGBHighColor>#2fb0a8</SignalRGBHighColor><SignalRGBMidColor>#f0973a</SignalRGBMidColor><SignalRGBLowColor>#2456c4</SignalRGBLowColor><BarPitch>4</BarPitch><BarWidth>3</BarWidth><BarSplit>true</BarSplit><PlayedOverlayColor><Variable name="PlayedOverlayColor"/></PlayedOverlayColor>
+    <SignalHighColor>#2fb0a8</SignalHighColor><SignalMidColor>#f0973a</SignalMidColor><SignalLowColor>#2456c4</SignalLowColor><SignalRGBHighColor>#2fb0a8</SignalRGBHighColor><SignalRGBMidColor>#f0973a</SignalRGBMidColor><SignalRGBLowColor>#2456c4</SignalRGBLowColor><BarPitch>4</BarPitch><BarWidth>3</BarWidth><BarStack>true</BarStack><PlayedOverlayColor><Variable name="PlayedOverlayColor"/></PlayedOverlayColor>
     <PlayPosColor><Variable name="PlayPosColor"/></PlayPosColor>
     <EndOfTrackColor><Variable name="EndOfTrackColor"/></EndOfTrackColor>
     <SlipBorderOutlineColor><Variable name="SlipBorderOutlineColor"/></SlipBorderOutlineColor>
