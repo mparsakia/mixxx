@@ -32,28 +32,21 @@
                 <MinimumSize>100,</MinimumSize>
                 <Children>
 
-                  <WidgetGroup>
-                    <ObjectName>PreviewBlock</ObjectName>
-                    <Layout>horizontal</Layout>
-                    <SizePolicy>me,max</SizePolicy>
-                    <Children>
-                      <WidgetGroup>
-                        <ObjectName>CoverBox</ObjectName>
-                        <Layout>vertical</Layout>
-                        <SizePolicy>f,f</SizePolicy>
-                        <Children>
-                          <CoverArt>
-                            <Size>56f,56f</Size>
-                          </CoverArt>
-                        </Children>
-                        <Connection>
-                          <ConfigKey persist="true">[Skin],show_library_coverart</ConfigKey>
-                          <BindProperty>visible</BindProperty>
-                        </Connection>
-                      </WidgetGroup>
-                      <Template src="skin:/decks/preview_deck.xml"/>
-                    </Children>
-                  </WidgetGroup><!-- PreviewBlock -->
+                  <Splitter>
+<ObjectName>SidebarCoverSplitter</ObjectName><Size>me,me</Size>
+<SplitSizes>340,180</SplitSizes><SplitSizesConfigKey>[Skin],coverArt_splitsize</SplitSizesConfigKey>
+<Orientation>vertical</Orientation><Collapsible>0,0</Collapsible>
+<Children>
+<WidgetGroup><Layout>vertical</Layout><SizePolicy>me,me</SizePolicy><Children><Template src="skin:/decks/preview_deck_large.xml"/></Children><Connection><ConfigKey>[Skin],expand_preview</ConfigKey><BindProperty>visible</BindProperty></Connection></WidgetGroup>
+<WidgetGroup><ObjectName>SidebarLower</ObjectName><Layout>vertical</Layout><SizePolicy>me,me</SizePolicy><Children><WidgetGroup><ObjectName>PreviewBlock</ObjectName><Layout>horizontal</Layout><SizePolicy>me,max</SizePolicy><Children>
+<WidgetGroup><ObjectName>CoverBox</ObjectName><Size>56f,56f</Size><Children>
+<CoverArt><Pos>0,0</Pos><Size>56f,56f</Size><Connection><ConfigKey>[PreviewDeck1],track_loaded</ConfigKey><Transform><Not/></Transform><BindProperty>visible</BindProperty></Connection></CoverArt>
+<CoverArt><Group>[PreviewDeck1]</Group><Pos>0,0</Pos><Size>56f,56f</Size><Connection><ConfigKey>[PreviewDeck1],track_loaded</ConfigKey><BindProperty>visible</BindProperty></Connection></CoverArt>
+<PushButton><Tooltip>Expand or collapse the preview player</Tooltip><ObjectName>PreviewExpand</ObjectName><Pos>36,2</Pos><Size>18f,18f</Size>
+<NumberStates>2</NumberStates><State><Number>0</Number></State><State><Number>1</Number></State><Connection><ConfigKey persist="true">[Skin],expand_preview</ConfigKey><ButtonState>LeftButton</ButtonState></Connection></PushButton>
+</Children><Connection><ConfigKey persist="true">[Skin],show_library_coverart</ConfigKey><BindProperty>visible</BindProperty></Connection></WidgetGroup>
+<Template src="skin:/decks/preview_deck.xml"/>
+</Children><Connection><ConfigKey>[Skin],expand_preview</ConfigKey><Transform><Not/></Transform><BindProperty>visible</BindProperty></Connection></WidgetGroup><!-- PreviewBlock -->
 
                   <WidgetGroup><!--SearchBox + Library expand toggle -->
                     <Layout>horizontal</Layout>
@@ -96,7 +89,8 @@
                         <Children>
                           <LibrarySidebar><IconDir>skin:/paper/icons</IconDir></LibrarySidebar>
                         </Children>
-                      </WidgetGroup>
+                      </WidgetGroup></Children></WidgetGroup>
+</Children></Splitter><!-- SidebarCoverSplitter -->
 
                 </Children>
               </WidgetGroup><!-- LibSidebarContainer -->

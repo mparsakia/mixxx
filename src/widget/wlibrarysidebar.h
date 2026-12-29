@@ -45,6 +45,7 @@ class WLibrarySidebar : public QTreeView, public WBaseWidget {
 
   protected:
     bool event(QEvent* pEvent) override;
+    void resizeEvent(QResizeEvent* pEvent) override;
 
   private:
     void focusSelectedIndex();

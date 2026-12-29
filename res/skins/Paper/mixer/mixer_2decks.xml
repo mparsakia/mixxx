@@ -138,7 +138,7 @@
                     <Layout>vertical</Layout>
                     <SizePolicy>min,min</SizePolicy>
                     <Children>
-                      <WidgetGroup><Size>min,2f</Size></WidgetGroup>
+                      <WidgetGroup><Size>min,3f</Size></WidgetGroup><Label><ObjectName>XfaderLabel</ObjectName><Size>40f,11f</Size><Alignment>center</Alignment><Text>X-FADE</Text></Label>
                       <Template src="skin:/controls/button_xfader_deck.xml">
                         <SetVariable name="Group">[Channel1]</SetVariable>
                         <SetVariable name="DeckGroup">Deck</SetVariable>
@@ -251,7 +251,7 @@
                     <Layout>vertical</Layout>
                     <SizePolicy>min,min</SizePolicy>
                     <Children>
-                      <WidgetGroup><Size>min,2f</Size></WidgetGroup>
+                      <WidgetGroup><Size>min,3f</Size></WidgetGroup><Label><ObjectName>XfaderLabel</ObjectName><Size>40f,11f</Size><Alignment>center</Alignment><Text>X-FADE</Text></Label>
                       <Template src="skin:/controls/button_xfader_deck.xml">
                         <SetVariable name="Group">[Channel2]</SetVariable>
                         <SetVariable name="DeckGroup">Deck</SetVariable>

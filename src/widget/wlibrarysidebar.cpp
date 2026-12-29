@@ -488,6 +488,14 @@ bool WLibrarySidebar::event(QEvent* pEvent) {
     return QTreeView::event(pEvent);
 }
 
+void WLibrarySidebar::resizeEvent(QResizeEvent* pEvent) {
+    QTreeView::resizeEvent(pEvent);
+    // The viewport also shrinks when the vertical scrollbar appears. event() does
+    // not see that, and the items would stay too wide.
+    header()->setMinimumSectionSize(viewport()->width() - 1);
+    header()->resizeSections(QHeaderView::ResizeToContents);
+}
+
 void WLibrarySidebar::slotSetFont(const QFont& font) {
     setFont(font);
     // Resize the feature icons to be a bit taller than the label's capital
