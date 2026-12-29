@@ -16,7 +16,7 @@
    xmlns:dc="http://purl.org/dc/elements/1.1/">
   <sodipodi:namedview
      pagecolor="#1a1a1a"
-     bordercolor="#868686"
+     bordercolor="#1e1e1e"
      borderopacity="1"
      objecttolerance="10"
      gridtolerance="10"
@@ -62,7 +62,7 @@
       <path
          transform="scale(0.3) translate(-2.3,0)"
          d="M 8.7185878,4.0337352 L -2.2072895,0.016013256 L 8.7185884,-4.0017078 C 6.9730900,-1.6296469 6.9831476,1.6157441 8.7185878,4.0337352 z "
-         style="fill-rule:evenodd;stroke-width:0.625;stroke-linejoin:round;stroke:#cccccc;stroke-opacity:1;fill:#cccccc;fill-opacity:1"
+         style="fill-rule:evenodd;stroke-width:0.625;stroke-linejoin:round;stroke:#1e1e1e;stroke-opacity:1;fill:#1e1e1e;fill-opacity:1"
          id="path1310" />
     </marker>
     <marker
@@ -76,7 +76,7 @@
       <path
          transform="scale(0.3) translate(-2.3,0)"
          d="M 8.7185878,4.0337352 L -2.2072895,0.016013256 L 8.7185884,-4.0017078 C 6.9730900,-1.6296469 6.9831476,1.6157441 8.7185878,4.0337352 z "
-         style="fill-rule:evenodd;stroke-width:0.625;stroke-linejoin:round;stroke:#cccccc;stroke-opacity:1;fill:#cccccc;fill-opacity:1"
+         style="fill-rule:evenodd;stroke-width:0.625;stroke-linejoin:round;stroke:#1e1e1e;stroke-opacity:1;fill:#1e1e1e;fill-opacity:1"
          id="path886" />
     </marker>
     <marker
@@ -89,7 +89,7 @@
        inkscape:isstock="true">
       <path
          transform="scale(0.2) translate(6,0)"
-         style="fill-rule:evenodd;stroke:#cccccc;stroke-width:1pt;stroke-opacity:1;fill:#cccccc;fill-opacity:1"
+         style="fill-rule:evenodd;stroke:#1e1e1e;stroke-width:1pt;stroke-opacity:1;fill:#1e1e1e;fill-opacity:1"
          d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
          id="path868" />
     </marker>
@@ -104,32 +104,32 @@
       <path
          transform="scale(1.1) translate(1,0)"
          d="M 8.7185878,4.0337352 L -2.2072895,0.016013256 L 8.7185884,-4.0017078 C 6.9730900,-1.6296469 6.9831476,1.6157441 8.7185878,4.0337352 z "
-         style="fill-rule:evenodd;stroke-width:0.625;stroke-linejoin:round;stroke:#cccccc;stroke-opacity:1;fill:#cccccc;fill-opacity:1"
+         style="fill-rule:evenodd;stroke-width:0.625;stroke-linejoin:round;stroke:#1e1e1e;stroke-opacity:1;fill:#1e1e1e;fill-opacity:1"
          id="path874" />
     </marker>
   </defs>
   <text
      xml:space="preserve"
-     style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#cccccc;fill-opacity:1;stroke:none"
+     style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#1e1e1e;fill-opacity:1;stroke:none"
      x="5.8255696"
      y="17.235025"
      id="text836-5"><tspan
        id="tspan834-8"
        x="5.8255696"
        y="17.235025"
-       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:14.6667px;font-family:'Open Sans';-inkscape-font-specification:'Open Sans Bold';fill:#cccccc;fill-opacity:1">7</tspan></text>
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:14.6667px;font-family:'Open Sans';-inkscape-font-specification:'Open Sans Bold';fill:#1e1e1e;fill-opacity:1">7</tspan></text>
   <g
      id="g1717">
     <path
        d="m 3.2356014,7.8051264 h 1.924406 l 0.01286,-3.05652 H 16.619648 l -3.67e-4,7.4901196 h 1.924393 l 3.67e-4,-7.7615996 c 3.4e-5,-0.707602 -0.784641,-1.23828 -1.630641,-1.23828 H 4.8790494 c -0.845996,0 -1.627913,0.530683 -1.630641,1.23828 z"
-       color="#cccccc"
+       color="#1e1e1e"
        color-rendering="auto"
        dominant-baseline="auto"
        image-rendering="auto"
        shape-rendering="auto"
-       solid-color="#cccccc"
-       stop-color="#cccccc"
-       style="font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-variant-east-asian:normal;font-feature-settings:normal;font-variation-settings:normal;text-indent:0;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#cccccc;text-transform:none;text-orientation:mixed;white-space:normal;shape-padding:0;shape-margin:0;inline-size:0;isolation:auto;mix-blend-mode:normal;stroke-width:1.12877;stroke-miterlimit:4;stroke-dasharray:none"
+       solid-color="#1e1e1e"
+       stop-color="#1e1e1e"
+       style="font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-variant-east-asian:normal;font-feature-settings:normal;font-variation-settings:normal;text-indent:0;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#1e1e1e;text-transform:none;text-orientation:mixed;white-space:normal;shape-padding:0;shape-margin:0;inline-size:0;isolation:auto;mix-blend-mode:normal;stroke-width:1.12877;stroke-miterlimit:4;stroke-dasharray:none"
        id="path2" />
     <path
        d="M 4.2697164,11.175133 1.2916104,7.2387264 h 5.956212 z"

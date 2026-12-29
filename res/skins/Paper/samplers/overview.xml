@@ -1,5 +1,6 @@
 <Template>
   <Overview>
+<AxesColor>#b4b4b4</AxesColor>
     <TooltipId>waveform_overview</TooltipId>
     <Size>145me,20me</Size>
     <Group><Variable name="Group"/></Group>
@@ -13,10 +14,12 @@
     <PlayPosColor><Variable name="PlayPosColor"/></PlayPosColor>
     <EndOfTrackColor><Variable name="EndOfTrackColor"/></EndOfTrackColor>
     <LabelFontSize><Variable name="OverviewFontSizeSampler"/></LabelFontSize>
+    <LabelBackgroundColor>#1e1e1e</LabelBackgroundColor>
+    <LabelTextColor>#ffffff</LabelTextColor>
     <DefaultMark>
       <Align>bottom|right</Align>
       <Color>#FF0000</Color>
-      <TextColor>#FFFFFF</TextColor>
+      <TextColor>#1e1e1e</TextColor>
       <Text> %1 </Text>
     </DefaultMark>
     <!-- Cue -->
@@ -25,7 +28,7 @@
       <Text>C</Text>
       <Align>top|right</Align>
       <Color><Variable name="CueColor"/></Color>
-      <TextColor>#FFFFFF</TextColor>
+      <TextColor>#1e1e1e</TextColor>
     </Mark>
     <!-- Loop
     <MarkRange>
@@ -33,19 +36,19 @@
       <EndControl>loop_end_position</EndControl>
       <EnabledControl>loop_enabled</EnabledControl>
       <Color><Variable name="LoopColor"/></Color>
-      <DisabledColor>#FFFFFF</DisabledColor>
+      <DisabledColor>#a0a0a0</DisabledColor>
     </MarkRange>
     <Mark>
       <Control>loop_start_position</Control>
       <Align>bottom|right</Align>
       <Color><Variable name="LoopColor"/></Color>
-      <TextColor>#FFFFFF</TextColor>
+      <TextColor>#1e1e1e</TextColor>
     </Mark>
     <Mark>
       <Control>loop_end_position</Control>
       <Align>bottom|right</Align>
       <Color><Variable name="LoopColor"/></Color>
-      <TextColor>#FFFFFF</TextColor>
+      <TextColor>#1e1e1e</TextColor>
       <VisibilityControl><Variable name="Group"/>,loop_enabled</VisibilityControl>
     </Mark> -->
     <!-- Intro -->
@@ -54,7 +57,7 @@
       <EndControl>intro_end_position</EndControl>
       <Color><Variable name="IntroOutroColor"/></Color>
       <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
-      <DurationTextColor>#ffffff</DurationTextColor>
+      <DurationTextColor>#1e1e1e</DurationTextColor>
       <DurationTextLocation>after</DurationTextLocation>
     </MarkRange>
     <!-- Outro -->
@@ -63,7 +66,7 @@
       <EndControl>outro_end_position</EndControl>
       <Color><Variable name="IntroOutroColor"/></Color>
       <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
-      <DurationTextColor>#ffffff</DurationTextColor>
+      <DurationTextColor>#1e1e1e</DurationTextColor>
       <DurationTextLocation>before</DurationTextLocation>
     </MarkRange>
     <!-- Don't show intro/outro markers in samplers -->

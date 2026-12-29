@@ -1,5 +1,6 @@
 <Template>
   <Overview>
+<AxesColor>#b4b4b4</AxesColor>
     <TooltipId>waveform_overview</TooltipId>
     <Size>-1me,20me</Size>
     <Group><Variable name="Group"/></Group>
@@ -21,10 +22,12 @@
     <LabelBackgroundColor>0,0,0,255</LabelBackgroundColor>
     <LabelBackgroundColor>#aa000000</LabelBackgroundColor>
     <LabelBackgroundColor>0,0,0,255</LabelBackgroundColor-->
+    <LabelBackgroundColor>#1e1e1e</LabelBackgroundColor>
+    <LabelTextColor>#ffffff</LabelTextColor>
     <DefaultMark>
       <Align>bottom|right</Align>
       <Color>#FF0000</Color>
-      <TextColor>#FFFFFF</TextColor>
+      <TextColor>#1e1e1e</TextColor>
       <Text> %1 </Text>
     </DefaultMark>
     <!-- Cue -->
@@ -33,7 +36,7 @@
       <Text>C</Text>
       <Align>top|right</Align>
       <Color><Variable name="CueColor"/></Color>
-      <TextColor>#FFFFFF</TextColor>
+      <TextColor>#1e1e1e</TextColor>
     </Mark>
     <!-- Loop -->
     <MarkRange>
@@ -42,7 +45,7 @@
       <EnabledControl>loop_enabled</EnabledControl>
       <Color><Variable name="LoopColor"/></Color>
       <Opacity>0.7</Opacity>
-      <DisabledColor>#FFFFFF</DisabledColor>
+      <DisabledColor>#a0a0a0</DisabledColor>
       <DisabledOpacity>0.6</DisabledOpacity>
     </MarkRange>
     <Mark>
@@ -50,7 +53,7 @@
       <Text>&#8635;</Text>
       <Align>top|left</Align>
       <Color><Variable name="LoopColor"/></Color>
-      <TextColor>#FFFFFF</TextColor>
+      <TextColor>#1e1e1e</TextColor>
     </Mark>
     <Mark>
       <Control>loop_end_position</Control>
@@ -58,7 +61,7 @@
       <!--Text>OUT</Text-->
       <Align>bottom|right</Align>
       <Color><Variable name="LoopColor"/></Color>
-      <TextColor>#FFFFFF</TextColor>
+      <TextColor>#1e1e1e</TextColor>
       <VisibilityControl><Variable name="Group"/>,loop_enabled</VisibilityControl>
     </Mark>
     <!-- Intro -->
@@ -68,7 +71,7 @@
       <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
       <Color><Variable name="IntroOutroColor"/></Color>
       <Opacity>0.6</Opacity>
-      <DurationTextColor>#ffffff</DurationTextColor>
+      <DurationTextColor>#1e1e1e</DurationTextColor>
       <DurationTextLocation>after</DurationTextLocation>
     </MarkRange>
     <Mark>
@@ -76,7 +79,7 @@
       <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
       <Align>top|right</Align>
       <Color><Variable name="IntroOutroColor"/></Color>
-      <TextColor>#FFFFFF</TextColor>
+      <TextColor>#1e1e1e</TextColor>
     </Mark>
     <Mark>
       <Control>intro_end_position</Control>
@@ -84,7 +87,7 @@
       <Text>&#9698;</Text>
       <Align>top|left</Align>
       <Color><Variable name="IntroOutroColor"/></Color>
-      <TextColor>#FFFFFF</TextColor>
+      <TextColor>#1e1e1e</TextColor>
     </Mark>
     <!-- Outro -->
     <MarkRange>
@@ -93,7 +96,7 @@
       <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
       <Color><Variable name="IntroOutroColor"/></Color>
       <Opacity>0.6</Opacity>
-      <DurationTextColor>#ffffff</DurationTextColor>
+      <DurationTextColor>#1e1e1e</DurationTextColor>
       <DurationTextLocation>before</DurationTextLocation>
     </MarkRange>
     <Mark>
@@ -102,14 +105,14 @@
       <Text>&#9699;</Text>
       <Align>top|right</Align>
       <Color><Variable name="IntroOutroColor"/></Color>
-      <TextColor>#FFFFFF</TextColor>
+      <TextColor>#1e1e1e</TextColor>
     </Mark>
     <Mark>
       <Control>outro_end_position</Control>
       <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
       <Align>top|left</Align>
       <Color><Variable name="IntroOutroColor"/></Color>
-      <TextColor>#FFFFFF</TextColor>
+      <TextColor>#1e1e1e</TextColor>
     </Mark>
   </Overview>
 </Template>

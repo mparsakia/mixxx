@@ -1373,7 +1373,7 @@ WEffectChainPresetSelector:!editable:on,
   /* dim² ivory */
   #SamplerBpm, #SamplerBpmMini,
   WTrackTableViewHeader {
-    color: #7c7c7c;
+    color: #666666;
   }
 
   WBeatSpinBox,
@@ -1408,17 +1408,17 @@ WEffectChainPresetSelector:!editable:on,
   #DeckMini4 #ArtistTextSmall,
   #DeckMini4 #BpmTextSmall,
   #DeckMini4 #KeyTextSmall {
-  color: #1d4fa8;
+  color: #1e1e1e;
   }
   #Deck3 WStarRating, #DeckCompact3 WStarRating,
   #Deck4 WStarRating, #DeckCompact4 WStarRating {
-    color: #1d4fa8;
+    color: #1e1e1e;
   }
 
 /* Grey for FxUnit labels */
 #FxUnitLabel,
 #MicAuxLabelUnconfigured {
-  color: #858585;
+  color: #666666;
   }
 
 /* When the Fx unit is currently focused = accessible from the controller
@@ -1463,7 +1463,7 @@ WEffectChainPresetSelector QAbstractScrollArea,
 #BroadcastButton[displayValue="0"],
 #SkinSettingsToggle[displayValue="0"],
 #LibraryFeatureControls QLabel {
-  color: #717171;
+  color: #606060;
 }
 
 /* Darker grey for knob labels & inactive decks/units */
@@ -1475,13 +1475,13 @@ WPushButton#VinylStatus[displayValue="0"],
 #VinylModeButton,
 #PassthroughButton[displayValue="0"],
 #FxAssignButtons WPushButton[displayValue="0"] {
-  color: #868686;
+  color: #666666;
   }
 
 /* Even darker grey for knob labels in main/headphone mixer */
 #MixerMainHeadphone #KnobLabel,
 #MixerMainHeadphone #FxAssignButtons WPushButton[displayValue="0"] {
-  color: #9d9d9d;
+  color: #6c6c6c;
 }
 
 #LatencyLabel {
@@ -1543,8 +1543,7 @@ QPushButton#pushButtonRecording:checked {
 #SyncLeader[value="0"],
 #FxAssignButtons WPushButton[displayValue="0"] {
   outline: none;
-  border-width: 2px 2px 2px 1px;
-  border-image: url(skin:/paper/buttons/btn_embedded_grid.svg) 2 2 2 1;
+  border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-image: none; border-radius: 4px;
   }
   /* Active */
   #VinylCueButton[displayValue="1"],
@@ -1554,8 +1553,7 @@ QPushButton#pushButtonRecording:checked {
   #SyncLeader[value="2"],
   #FxAssignButtons WPushButton[displayValue="1"] {
     outline: none;
-    border-width: 2px 2px 2px 1px;
-    border-image: url(skin:/paper/buttons/btn_embedded_grid_active.svg) 2 2 2 1;
+    border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-image: none; border-radius: 4px;
   }
 
 #GuiToggleButton[displayValue="0"],
@@ -1574,8 +1572,7 @@ WEffectSelector:!editable,
 #CueSavedLoopButton,
 #CueSavedJumpButton {
   outline: none;
-  border-width: 2px;
-  border-image: url(skin:/paper/buttons/btn_embedded_library.svg) 2 2 2 2;
+  border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-image: none; border-radius: 4px;
   }
   WPushButton#VinylStatus[displayValue="1"],
   WPushButton#VinylStatus[displayValue="2"],
@@ -1606,31 +1603,25 @@ WEffectSelector:!editable,
   #CueSavedLoopButton:checked,
   #CueSavedJumpButton[pressed="true"],
   #CueSavedJumpButton:checked {
-    border-width: 2px;
-    border-image: url(skin:/paper/buttons/btn_embedded_library_active.svg) 2 2 2 2;
+    border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-image: none; border-radius: 4px;
   }
 
   #LibraryFeatureControls QPushButton:!enabled {
     outline: none;
-    border-width: 2px;
-    border-image: url(skin:/paper/buttons/btn_embedded_library_disabled.svg) 2 2 2 2;
+    border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-image: none; border-radius: 4px;
   }
 
 #KeyUp {
-  border-width: 1px 2px 0px 2px;
-  border-image: url(skin:/paper/buttons/btn_embedded_library.svg) 1 2 12 2;
+  border-image: none; border: 1px solid rgba(0, 0, 0, 46); border-bottom: none; border-top-left-radius: 4px; border-top-right-radius: 4px;
   }
   #KeyUp[pressed="true"] {
-    border-width: 1px 2px 0px 2px;
-    border-image: url(skin:/paper/buttons/btn_embedded_library_active.svg) 1 2 12 2;
+    border-image: none; border: 1px solid rgba(0, 0, 0, 46); border-bottom: none; border-top-left-radius: 4px; border-top-right-radius: 4px;
   }
 #KeyDown {
-  border-width: 0px 2px 1px 2px;
-  border-image: url(skin:/paper/buttons/btn_embedded_library.svg) 12 2 1 2;
+  border-image: none; border: 1px solid rgba(0, 0, 0, 46); border-top: none; border-bottom-left-radius: 4px; border-bottom-right-radius: 4px;
   }
   #KeyDown[pressed="true"] {
-    border-width: 0px 2px 1px 2px;
-    border-image: url(skin:/paper/buttons/btn_embedded_library_active.svg) 12 2 1 2;
+    border-image: none; border: 1px solid rgba(0, 0, 0, 46); border-top: none; border-bottom-left-radius: 4px; border-bottom-right-radius: 4px;
   }
 
 #BeatgridControls WPushButton, WPushButton#BeatgridControlsToggle,
@@ -1654,7 +1645,7 @@ WPushButton#PlayPreview {
   /* Limit background-color area to button area designed in SVG backpath. */
   margin: 1px;
   /* just to be sure the colored background doesn't overlap the rounded SVG border */
-  border-radius: 2px;
+  border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-image: none; border-radius: 4px;
 }
 
 WPushButton#FxExpand,
@@ -1669,8 +1660,7 @@ WPushButton#SyncLeader,
 WPushButton#CrossfaderButton,
 #LibExpand,
 #ToolBar WPushButton {
-  margin: 0px;
-  border-radius: 0px;
+  margin: 0px; border-radius: 4px;
 }
 
 
@@ -1694,7 +1684,7 @@ WBeatSpinBox,
 WBeatSpinBox::up-button,
 WBeatSpinBox::down-button,
 WBpmEditor QDoubleSpinBox {
-  background-color: #e8e8e8;
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255, 255, 255, 235), stop:0.5 rgba(255, 255, 255, 120), stop:1 rgba(255, 255, 255, 60));
   }
   /* dim buttons in top-level containers */
   #LoopControls WPushButton[displayValue="0"],
@@ -1707,7 +1697,7 @@ WBpmEditor QDoubleSpinBox {
   WPushButton#LoopActivate[displayValue="0"], /* in compact deck */
   WTrackTableViewHeader,
   WTrackTableViewHeader::section {
-    background-color: #eaeaea;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255, 255, 255, 235), stop:0.5 rgba(255, 255, 255, 120), stop:1 rgba(255, 255, 255, 60));
   }
   /* make Fx parameter buttons brighter so they stand out in 'fx focus' mode
     (parameters row of focused effect is marked = dark bg, colored border) */
@@ -1735,7 +1725,7 @@ WBpmEditor QDoubleSpinBox {
   #SamplerContainer WPushButton#PflButton[displayValue="0"],
   #MicAuxUnit WPushButton#PflButton[displayValue="0"],
   WPushButton#MicAuxAdd {
-    background-color: #ebebeb;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255, 255, 255, 235), stop:0.5 rgba(255, 255, 255, 120), stop:1 rgba(255, 255, 255, 60));
   }
   /* bright buttons in dimmed containers
   #BeatgridControls WPushButton[displayValue="0"], */
@@ -1752,12 +1742,12 @@ WBpmEditor QDoubleSpinBox {
   #spinBoxRecentDays::down-button,
   QPushButton#pushButtonAutoDJ:enabled:!checked,
   #LibraryFeatureControls QPushButton:enabled {
-    background-color: #e7e7e7;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255, 255, 255, 235), stop:0.5 rgba(255, 255, 255, 120), stop:1 rgba(255, 255, 255, 60));
   }
   /* dark buttons in toolbar */
   #ToolBar WPushButton[displayValue="0"],
   #MixerMainHeadphone #FxAssignButtons WPushButton[displayValue="0"] {
-    background-color: #e9e9e9;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255, 255, 255, 235), stop:0.5 rgba(255, 255, 255, 120), stop:1 rgba(255, 255, 255, 60));
   }
 
 /* Orange for 'active' status */
@@ -1782,7 +1772,7 @@ WPushButton#StemMuteButton,
 #BroadcastButton[displayValue="4"], /* warning */
 QPushButton#pushButtonAutoDJ:checked,
 QPushButton#pushButtonAnalyze:checked {
-  background-color: #e39a2e;
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f3b85a, stop:1 #e39a2e);
   }
   /* Orange border for Play buttons when previewing from
     Cue or Hotcue */
@@ -1806,14 +1796,14 @@ WPushButton#LoopAnchor[pressed="true"],
 #CueSavedLoopButton:checked,
 #CueSavedJumpButton[pressed="true"],
 #CueSavedJumpButton:checked*/ {
-  background-color: #e39a2e;
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f3b85a, stop:1 #e39a2e);
   }
 
 /* Red */
 #EQKillButtonBox WPushButton[displayValue="1"],
 QPushButton#pushButtonRecording:checked,
 #RecFeedback[displayValue="2"] {
-  background-color: #b5281c;
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #cf4a3d, stop:1 #b5281c);
 }
 
 /* Green for Fx toggles, QuickEffect + Fx12 */
@@ -1821,13 +1811,13 @@ QPushButton#pushButtonRecording:checked,
 #FxUnit2 #FxToggleButton[displayValue="1"],
 WPushButton#VinylStatus[displayValue="1"], /* enabled, OK */
 #BroadcastButton[displayValue="2"] {
-  background-color: #f2c230;
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #fad763, stop:1 #f0bd28);
   }
   /* Dim green for assign buttons Fx12 */
   WPushButton#QuickEffectButton[displayValue="1"],
   #FxAssignButton1[displayValue="1"],
   #FxAssignButton2[displayValue="1"] {
-    background-color: #f2c230;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #fad763, stop:1 #f0bd28);
   }
 /* Blue for Fx buttons 3/4 */
 #FxUnit3 #FxToggleButton[displayValue="1"],
@@ -1840,12 +1830,12 @@ WBeatSpinBox::down-button:pressed,
 #spinBoxTransition::down-button:pressed,
 #spinBoxRecentDays::up-button:pressed,
 #spinBoxRecentDays::down-button:pressed {
-  background-color: #bdbdbd;
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #bdbdbd, stop:0.5 #cbcbcb, stop:1 #d2d2d2);
   }
   /* Dim blue for assign buttons Fx34 */
   #FxAssignButton3[displayValue="1"],
   #FxAssignButton4[displayValue="1"] {
-    background-color: #bdbdbd;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #bdbdbd, stop:0.5 #cbcbcb, stop:1 #d2d2d2);
   }
 
 WPushButton#FxSuperLinkButton[value="0"],
@@ -1853,13 +1843,13 @@ WPushButton#FxSuperLinkInvertButton[displayValue="0"] {
   background-color: #d6d6d6;
   }
   #FxSuperLinkInvertButton[displayValue="1"] {
-    background-color: #b5281c;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #cf4a3d, stop:1 #b5281c);
     }
 
 /* Green for Fx1 / Fx2 */
 #FxUnit1 #FxSuperLinkButton[value="1"],
 #FxUnit2 #FxSuperLinkButton[value="1"] {
-  background-color: #f2c230;
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #fad763, stop:1 #f0bd28);
   }
 #FxUnit1 #FxSuperLinkButton[value="2"],
 #FxUnit2 #FxSuperLinkButton[value="2"] {
@@ -1892,14 +1882,14 @@ WPushButton#FxSuperLinkInvertButton[displayValue="0"] {
 /* Blue for Fx3 / Fx4 */
 #FxUnit3 #FxSuperLinkButton[value="1"],
 #FxUnit4 #FxSuperLinkButton[value="1"] {
-  background-color: #bdbdbd;
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #bdbdbd, stop:0.5 #cbcbcb, stop:1 #d2d2d2);
   }
 #FxUnit3 #FxSuperLinkButton[value="2"],
 #FxUnit4 #FxSuperLinkButton[value="2"] {  /*
   a simple way to achieve a partitioning in thirds  */
   background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
-    stop: 0 #1d4fa8,
-    stop: 0.33 #1d4fa8,
+    stop: 0 #bdbdbd,
+    stop: 0.33 #bdbdbd,
     stop: 0.34 #d6d6d6,
     stop: 1 #d6d6d6);
   }
@@ -1908,29 +1898,29 @@ WPushButton#FxSuperLinkInvertButton[displayValue="0"] {
   background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
     stop: 0 #d6d6d6,
     stop: 0.66 #d6d6d6,
-    stop: 0.67 #1d4fa8,
-    stop: 1 #1d4fa8);
+    stop: 0.67 #bdbdbd,
+    stop: 1 #bdbdbd);
   }
 #FxUnit3 #FxSuperLinkButton[value="4"],
 #FxUnit4 #FxSuperLinkButton[value="4"] {
   background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
-    stop: 0 #1d4fa8,
-    stop: 0.330000 #1d4fa8,
+    stop: 0 #bdbdbd,
+    stop: 0.330000 #bdbdbd,
     stop: 0.340000 #d6d6d6,
     stop: 0.660000 #d6d6d6,
-    stop: 0.670000 #1d4fa8,
-    stop: 1 #1d4fa8);
+    stop: 0.670000 #bdbdbd,
+    stop: 1 #bdbdbd);
   }
 
 /* Yellow */
 #RecFeedback[displayValue="1"],     /* initialize recording */
 #BroadcastButton[displayValue="1"], /* connecting */
 WPushButton#VinylStatus[displayValue="2"] {  /* blinks when the needle reaches the end of the record */
-  background-color: #e39a2e;
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f3b85a, stop:1 #e39a2e);
 }
 
 #SpecialCueButton[value="1"] {
-  background-color: #bdbdbd;
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #bdbdbd, stop:0.5 #cbcbcb, stop:1 #d2d2d2);
 }
 
 /* pink for error / failure / warning */
@@ -1943,7 +1933,7 @@ WPushButton#VinylStatus[displayValue="3"] { /* needle skip detected */
 /* Grey for GUI toggles */
 #GuiToggleButton[displayValue="1"],
 #SkinSettingsToggle[displayValue="1"] {
-  background-color: #cfcfcf;
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #bdbdbd, stop:0.5 #cbcbcb, stop:1 #d2d2d2);
 }
 
 /* Grey */
@@ -1952,12 +1942,12 @@ WPushButton#VinylStatus[displayValue="3"] { /* needle skip detected */
 #PflButton[value="1"],
 #FxParameterButton[displayValue="1"],
 QPushButton#pushButtonRepeatPlaylist:checked {
-  background-color: #868686;
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #bdbdbd, stop:0.5 #cbcbcb, stop:1 #d2d2d2);
 }
 
 /* Darker grey */
 #SplitCue[value="1"] {
-  background-color: #9d9d9d;
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #bdbdbd, stop:0.5 #cbcbcb, stop:1 #d2d2d2);
 }
 
 /* Special flat/invisible buttons */
@@ -3629,7 +3619,18 @@ WSearchLineEdit::indicator:unchecked:selected {
 *************** QSpinBox, QMenu, QToolTip *************************************/
 
 /* ---- Paper overrides ---- */
-WPushButton, WHotcueButton, WEffectPushButton, WCueButton { border-radius: 5px; }
+#SplitCue { border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-image: none; border-radius: 4px; }
+/* The play button is three stacked widgets, so only one of them draws the border. */
+WPushButton#PlayIndicator, WPushButton#PreviewIndicator[value="0"], WPushButton#Blank, WPushButton#FxExpand, WPushButton#SamplerExpand, WPushButton#BeatgridControlsToggle, WPushButton#StemControlsToggle { border: none; }
+#EQKillButtonBox WPushButton[displayValue="1"], #RecFeedback[displayValue="2"], QPushButton#pushButtonRecording:checked { color: #ffffff; }
+WBeatSpinBox, #spinBoxTransition, #spinBoxRecentDays { border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-image: none; border-radius: 4px; background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #e9e9e9, stop:0.5 #f6f6f6, stop:1 #fafafa); color: #1e1e1e; margin: 1px; padding: 0px 18px 0px 3px; font-weight: 600; }
+#spinBoxTransition, #spinBoxRecentDays { height: 20px; }
+WBeatSpinBox:focus, #spinBoxTransition:focus, #spinBoxRecentDays:focus { border-image: none; border: 1px solid #1d4fa8; }
+WBeatSpinBox::up-button, #spinBoxTransition::up-button, #spinBoxRecentDays::up-button { subcontrol-origin: border; subcontrol-position: top right; width: 17px; height: 11px; margin: 1px 1px 0px 0px; border: none; background-color: transparent; }
+WBeatSpinBox::down-button, #spinBoxTransition::down-button, #spinBoxRecentDays::down-button { subcontrol-origin: border; subcontrol-position: bottom right; width: 17px; height: 11px; margin: 0px 1px 1px 0px; border: none; background-color: transparent; }
+WBeatSpinBox::up-button:pressed, WBeatSpinBox::down-button:pressed { background-color: #cecece; }
+WBpmEditor QDoubleSpinBox::up-button { left: 39px; width: 39px; }
+WBpmEditor QDoubleSpinBox::down-button { right: 39px; width: 39px; }
 #DeckBadge1, #DeckBadge2, #DeckBadge3, #DeckBadge4 { color: #e7e7e7; font-size: 17px; font-weight: bold; border-radius: 7px; margin: 0 5px 0 3px; }
 #DeckBadge1 { background-color: #1d4fa8; } #DeckBadge2 { background-color: #b5281c; } #DeckBadge3 { background-color: #1f7a74; } #DeckBadge4 { background-color: #7a4fa8; }
 WTrackTableView, WLibraryTableView { gridline-color: #cecece; font-size: 14px; }
@@ -3641,6 +3642,18 @@ WLibrarySidebar::item { padding: 6px 2px; }
 WLibrarySidebar::item:selected { background-color: #cecece; color: #1e1e1e; }
 WSearchLineEdit { border-radius: 8px; }
 #GuiToggleButton, #SkinSettingsToggle, #FxAssignButtons WPushButton, #GuiToggleButton[displayValue="1"], #FxAssignButtons WPushButton[displayValue="1"] { color: #1e1e1e; }
-#TitleText { font-size: 21px; font-weight: bold; color: #1e1e1e; }
+#TitleText { font-size: 19px; font-weight: bold; color: #1e1e1e; }
 #ArtistText { font-size: 16px; color: #585858; }
-#BpmText { font-size: 20px; font-weight: bold; color: #1e1e1e; }
+#BpmText { padding: 0px 4px; font-size: 18px; font-weight: bold; color: #1e1e1e; }
+
+WSearchLineEdit { border: 1px solid rgba(0, 0, 0, 46); border-radius: 4px; }
+WSearchLineEdit:focus { padding: 2px; border: 1px solid #1d4fa8; border-radius: 4px; }
+
+/* Table headers share the button rule, but stay flat. */
+WTrackTableViewHeader, WTrackTableViewHeader::section { background-color: #eaeaea; }
+#ToolBar WPushButton#GuiToggleButton { margin: 0px 1px; }
+#MixerContainer WEffectChainPresetSelector { background-color: transparent; }
+#DeckCompact1 #TitleText, #DeckCompact2 #TitleText, #DeckCompact3 #TitleText, #DeckCompact4 #TitleText { font-size: 17px; }
+
+#Deck1, #Deck2, #Deck3, #Deck4, #DeckCompact1, #DeckCompact2, #DeckCompact3, #DeckCompact4, #DeckMini1, #DeckMini2, #DeckMini3, #DeckMini4, #MixerDecks, #MainControls, #HeadphoneControls { background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f1f1f1, stop:0.5 #ebebeb, stop:1 #e4e4e4); }
+#Deck1, #Deck2, #Deck3, #Deck4, #DeckCompact1, #DeckCompact2, #DeckCompact3, #DeckCompact4, #DeckMini1, #DeckMini2, #DeckMini3, #DeckMini4, #MixerDecks { border-top: 1px solid #fafafa; }

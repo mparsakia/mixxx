@@ -13,6 +13,7 @@
         <Layout>horizontal</Layout>
         <Children>
 
+          <Template src="skin:/mixer/mixer_main.xml"/>
           <WidgetGroup>
             <ObjectName>MixerDecks</ObjectName>
             <SizePolicy>max,min</SizePolicy>
@@ -27,7 +28,7 @@
             </Connection>
           </WidgetGroup>
 
-          <Template src="skin:/mixer/mixer_main_headphone.xml"/>
+          <Template src="skin:/mixer/mixer_headphone.xml"/>
 
         </Children>
       </WidgetGroup><!-- MixerContainer -->

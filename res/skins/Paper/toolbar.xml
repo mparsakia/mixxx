@@ -8,7 +8,7 @@
       <Template src="skin:/controls/button_2state.xml">
         <SetVariable name="TooltipId">maximize_library</SetVariable>
         <SetVariable name="ObjectName">GuiToggleButton</SetVariable>
-        <SetVariable name="Size">80f,20f</SetVariable>
+        <SetVariable name="Size">84f,20f</SetVariable>
         <SetVariable name="state_0_text">BIG LIBRARY</SetVariable>
         <SetVariable name="state_1_text">BIG LIBRARY</SetVariable>
         <SetVariable name="ConfigKey">[Skin],show_maximized_library</SetVariable>
@@ -28,7 +28,7 @@
           <Template src="skin:/controls/button_2state.xml">
             <SetVariable name="TooltipId">show_waveforms</SetVariable>
             <SetVariable name="ObjectName">GuiToggleButton</SetVariable>
-            <SetVariable name="Size">80f,20f</SetVariable>
+            <SetVariable name="Size">84f,20f</SetVariable>
             <SetVariable name="state_0_text">WAVEFORMS</SetVariable>
             <SetVariable name="state_1_text">WAVEFORMS</SetVariable>
             <SetVariable name="ConfigKey">[Skin],show_waveforms</SetVariable>
@@ -37,7 +37,7 @@
           <Template src="skin:/controls/button_2state_persist.xml">
             <SetVariable name="TooltipId">toggle_4decks</SetVariable>
             <SetVariable name="ObjectName">GuiToggleButton</SetVariable>
-            <SetVariable name="Size">52f,20f</SetVariable>
+            <SetVariable name="Size">84f,20f</SetVariable>
             <SetVariable name="state_0_text">4 DECKS</SetVariable>
             <SetVariable name="state_1_text">4 DECKS</SetVariable>
             <SetVariable name="ConfigKey">[Skin],show_4decks</SetVariable>
@@ -46,7 +46,7 @@
           <Template src="skin:/controls/button_2state_persist.xml">
             <SetVariable name="TooltipId">show_mixer</SetVariable>
             <SetVariable name="ObjectName">GuiToggleButton</SetVariable>
-            <SetVariable name="Size">48f,20f</SetVariable>
+            <SetVariable name="Size">84f,20f</SetVariable>
             <SetVariable name="state_0_text">MIXER</SetVariable>
             <SetVariable name="state_1_text">MIXER</SetVariable>
             <SetVariable name="ConfigKey">[Skin],show_mixer</SetVariable>
@@ -55,7 +55,7 @@
           <Template src="skin:/controls/button_2state_persist.xml">
             <SetVariable name="TooltipId">show_effects</SetVariable>
             <SetVariable name="ObjectName">GuiToggleButton</SetVariable>
-            <SetVariable name="Size">59f,20f</SetVariable>
+            <SetVariable name="Size">84f,20f</SetVariable>
             <SetVariable name="state_0_text">EFFECTS</SetVariable>
             <SetVariable name="state_1_text">EFFECTS</SetVariable>
             <SetVariable name="ConfigKey">[Skin],show_effectrack</SetVariable>
@@ -64,7 +64,7 @@
           <Template src="skin:/controls/button_2state_persist.xml">
             <SetVariable name="TooltipId">show_samplers</SetVariable>
             <SetVariable name="ObjectName">GuiToggleButton</SetVariable>
-            <SetVariable name="Size">71f,20f</SetVariable>
+            <SetVariable name="Size">84f,20f</SetVariable>
             <SetVariable name="state_0_text">SAMPLERS</SetVariable>
             <SetVariable name="state_1_text">SAMPLERS</SetVariable>
             <SetVariable name="ConfigKey">[Skin],show_samplers</SetVariable>
@@ -73,7 +73,7 @@
           <Template src="skin:/controls/button_2state_persist.xml">
             <SetVariable name="TooltipId">show_microphone</SetVariable>
             <SetVariable name="ObjectName">GuiToggleButton</SetVariable>
-            <SetVariable name="Size">61f,20f</SetVariable>
+            <SetVariable name="Size">84f,20f</SetVariable>
             <SetVariable name="state_0_text">MIC/AUX</SetVariable>
             <SetVariable name="state_1_text">MIC/AUX</SetVariable>
             <SetVariable name="ConfigKey">[Skin],show_microphones</SetVariable>
@@ -96,7 +96,7 @@
           <Template src="skin:/controls/button_2state.xml">
             <SetVariable name="TooltipId">show_waveforms</SetVariable>
             <SetVariable name="ObjectName">GuiToggleButton</SetVariable>
-            <SetVariable name="Size">80f,20f</SetVariable>
+            <SetVariable name="Size">84f,20f</SetVariable>
             <SetVariable name="state_0_text">DECKS</SetVariable>
             <SetVariable name="state_1_text">DECKS</SetVariable>
             <SetVariable name="ConfigKey">[Paper],max_lib_show_decks</SetVariable>
@@ -105,7 +105,7 @@
           <Template src="skin:/controls/button_2state_persist.xml">
             <SetVariable name="TooltipId">toggle_4decks</SetVariable>
             <SetVariable name="ObjectName">GuiToggleButton</SetVariable>
-            <SetVariable name="Size">52f,20f</SetVariable>
+            <SetVariable name="Size">84f,20f</SetVariable>
             <SetVariable name="state_0_text">4 DECKS</SetVariable>
             <SetVariable name="state_1_text">4 DECKS</SetVariable>
             <SetVariable name="ConfigKey">[Skin],show_4decks</SetVariable>

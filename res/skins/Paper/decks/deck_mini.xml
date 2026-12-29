@@ -212,7 +212,7 @@
                       <NumberBpm>
                         <ObjectName>BpmTextSmall</ObjectName>
                         <TooltipId>visual_bpm</TooltipId>
-                        <Size>60f,23f</Size>
+                        <Size>76f,23f</Size>
                         <Alignment>right</Alignment>
                         <Channel><Variable name="ChanNum" /></Channel>
                         <NumberOfDigits>2</NumberOfDigits>

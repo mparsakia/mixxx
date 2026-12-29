@@ -587,7 +587,7 @@ WBpmEditor,
   }
   #MainControls,
   #HeadphoneControls {
-    qproperty-layoutAlignment: 'AlignHCenter | AlignVCenter';
+    qproperty-layoutAlignment: 'AlignHCenter | AlignTop';
     }
     #BoothLabelBox {
       qproperty-layoutAlignment: 'AlignLeft | AlignBottom';

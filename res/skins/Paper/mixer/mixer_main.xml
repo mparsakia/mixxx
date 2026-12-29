@@ -29,11 +29,7 @@
             <Layout>vertical</Layout>
             <Children>
 
-              <WidgetGroup>
-                <MinimumSize>0,0</MinimumSize>
-                <!-- <MaximumSize>,20</MaximumSize> -->
-                <SizePolicy>min,me</SizePolicy>
-              </WidgetGroup>
+              <WidgetGroup><Size>0min,44f</Size></WidgetGroup>
 
               <!-- Main knobs
                   Labels are separate so knobs are spaced equally -->
@@ -74,11 +70,7 @@
                 </Children>
               </WidgetGroup>
 
-              <WidgetGroup>
-                <MinimumSize>0,0</MinimumSize>
-                <MaximumSize>,2</MaximumSize>
-                <SizePolicy>min,me</SizePolicy>
-              </WidgetGroup>
+              <WidgetGroup><Size>0min,4f</Size></WidgetGroup>
 
               <WidgetGroup>
                 <ObjectName>BoothKnobBox</ObjectName>
@@ -114,11 +106,7 @@
                 </Connection>
               </WidgetGroup><!-- BoothKnobBox -->
 
-              <WidgetGroup>
-                <MinimumSize>0,2</MinimumSize>
-                <MaximumSize>,20</MaximumSize>
-                <SizePolicy>min,me</SizePolicy>
-              </WidgetGroup>
+              <WidgetGroup><Size>0min,30f</Size></WidgetGroup>
 
               <WidgetGroup>
                 <ObjectName>AlignCenter</ObjectName>
@@ -166,120 +154,8 @@
                 </Connection>
               </WidgetGroup><!-- /MainVuMeter4ch -->
 
-            </Children>
+            <WidgetGroup><SizePolicy>min,me</SizePolicy></WidgetGroup></Children>
           </WidgetGroup><!-- MainControls -->
-
-          <WidgetGroup><!-- sized and styled in css -->
-            <ObjectName>MainHeadphoneSeparator</ObjectName>
-            <Layout>horizontal</Layout>
-            <Children/>
-          </WidgetGroup>
-
-          <WidgetGroup>
-            <ObjectName>HeadphoneControls</ObjectName>
-            <SizePolicy>min,min</SizePolicy>
-            <Layout>vertical</Layout>
-            <Children>
-
-              <WidgetGroup>
-                <MinimumSize>0,0</MinimumSize>
-                <!-- <MaximumSize>,20</MaximumSize> -->
-                <SizePolicy>min,me</SizePolicy>
-              </WidgetGroup>
-
-              <WidgetGroup><!-- Headphone knobs -->
-                <Layout>horizontal</Layout>
-                <SizePolicy>min,min</SizePolicy>
-                <Children>
-                  <WidgetGroup>
-                    <Layout>horizontal</Layout>
-                    <SizePolicy>me,min</SizePolicy>
-                    <Children>
-                      <Template src="skin:/controls/knob_with_label.xml">
-                        <SetVariable name="TooltipId">headphone_gain</SetVariable>
-                        <SetVariable name="Size">35f,30f</SetVariable>
-                        <SetVariable name="KnobColor">orange</SetVariable>
-                        <SetVariable name="ArcColor"><Variable name="ArcColorGainLow"/></SetVariable>
-                        <SetVariable name="ArcUnipolar">true</SetVariable>
-                        <SetVariable name="Control">headGain</SetVariable>
-                        <SetVariable name="Label">Head</SetVariable>
-                      </Template>
-                    </Children>
-                  </WidgetGroup>
-
-                  <WidgetGroup>
-                    <Layout>horizontal</Layout>
-                    <SizePolicy>me,min</SizePolicy>
-                    <Children>
-                      <Template src="skin:/controls/knob_with_label.xml">
-                        <SetVariable name="TooltipId">headMix</SetVariable>
-                        <SetVariable name="Size">35f,30f</SetVariable>
-                        <SetVariable name="KnobColor">red</SetVariable>
-                        <SetVariable name="ArcColor"><Variable name="ArcColorMstBal"/></SetVariable>
-                        <SetVariable name="Control">headMix</SetVariable>
-                        <SetVariable name="Label">Mix</SetVariable>
-                      </Template>
-                    </Children>
-                  </WidgetGroup>
-                </Children>
-              </WidgetGroup>
-
-              <WidgetGroup>
-                <MinimumSize>0,0</MinimumSize>
-                <MaximumSize>,5</MaximumSize>
-                <SizePolicy>min,me</SizePolicy>
-              </WidgetGroup>
-
-              <WidgetGroup><!-- HeadSplit button -->
-                <Layout>horizontal</Layout>
-                <SizePolicy>me,min</SizePolicy>
-                <Children>
-                  <PushButton>
-                    <TooltipId>headSplit</TooltipId>
-                    <ObjectName>SplitCue</ObjectName>
-                    <Size>48f,22f</Size>
-                    <NumberStates>2</NumberStates>
-                    <RightClickIsPushButton>false</RightClickIsPushButton>
-                    <State>
-                      <Number>0</Number>
-                      <Unpressed scalemode="STRETCH">skin:/<Variable name="BtnScheme"/>/buttons/btn_<Variable name="BtnType"/>_headsplit.svg</Unpressed>
-                      <Pressed scalemode="STRETCH">skin:/<Variable name="BtnScheme"/>/buttons/btn_<Variable name="BtnType"/>_headsplit.svg</Pressed>
-                    </State>
-                    <State>
-                      <Number>1</Number>
-                      <Unpressed scalemode="STRETCH">skin:/<Variable name="BtnScheme"/>/buttons/btn_<Variable name="BtnType"/>_headsplit_active.svg</Unpressed>
-                      <Pressed scalemode="STRETCH">skin:/<Variable name="BtnScheme"/>/buttons/btn_<Variable name="BtnType"/>_headsplit_active.svg</Pressed>
-                    </State>
-                    <Connection>
-                      <ConfigKey>[Master],headSplit</ConfigKey>
-                      <ButtonState>LeftButton</ButtonState>
-                    </Connection>
-                  </PushButton>
-                </Children>
-              </WidgetGroup>
-
-              <WidgetGroup>
-                <MinimumSize>0,2</MinimumSize>
-                <MaximumSize>,5</MaximumSize>
-                <SizePolicy>min,me</SizePolicy>
-              </WidgetGroup>
-
-              <WidgetGroup>
-                <ObjectName>AlignCenter</ObjectName>
-                <Layout>vertical</Layout>
-                <SizePolicy>min,min</SizePolicy>
-                <Children>
-                  <Template src="skin:/fx/assign_buttons_main.xml">
-                    <SetVariable name="Group">[Headphone]</SetVariable>
-                    <SetVariable name="Type">headphones</SetVariable>
-                  </Template>
-                </Children>
-              </WidgetGroup>
-
-              <WidgetGroup><Size>0min,0me</Size></WidgetGroup>
-
-            </Children>
-          </WidgetGroup><!-- HeadphoneControls -->
 
         </Children>
       </WidgetGroup><!-- MixerMainHeadphone -->
