@@ -26,10 +26,10 @@
             <Children>
 
               <WidgetGroup>
-                <ObjectName></ObjectName>
+                <ObjectName>AlignHCenter</ObjectName>
                 <Layout>horizontal</Layout>
-                <Size>0min,26f</Size>
-                <Children>
+                <Size>93f,26f</Size>
+                <Children><WidgetGroup><Size>2f,0min</Size></WidgetGroup>
                   <Template src="skin:/controls/button_2state.xml">
                     <SetVariable name="TooltipId">pfl</SetVariable>
                     <SetVariable name="ObjectName">PflButton</SetVariable>
@@ -37,7 +37,7 @@
                     <SetVariable name="BtnSize">square</SetVariable>
                     <SetVariable name="ConfigKey">[Channel1],pfl</SetVariable>
                   </Template>
-                  <WidgetGroup><Size>3f,0min</Size></WidgetGroup>
+                  <WidgetGroup><Size>36f,0min</Size></WidgetGroup>
                   <Template src="skin:/controls/button_2state.xml">
                     <SetVariable name="TooltipId">pfl</SetVariable>
                     <SetVariable name="ObjectName">PflButton</SetVariable>

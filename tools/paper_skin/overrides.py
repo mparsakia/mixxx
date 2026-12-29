@@ -380,6 +380,9 @@ write('mixer/vumeter_deck.xml', s)
 for f in ('mixer/singletons.xml', 'mixer/vumeters_compact.xml'):
     edit(f, (r'skin:/mixer/vumeter_single\.xml', 'skin:/mixer/vumeter_deck.xml'))
 edit('mixer/mixer_2decks.xml', (r'(<WidgetGroup><Size>)7f(,0min</Size></WidgetGroup>)', r'\g<1>15f\2'))
+# Each headphone button sits above the meter of its deck: the meters are 31px apart, so the
+# buttons are 62px apart. MAIN has none.
+edit('mixer/mixer_2decks.xml', (r'<ObjectName></ObjectName>(\s*<Layout>horizontal</Layout>\s*<Size>)0min,26f', r'<ObjectName>AlignHCenter</ObjectName>\g<1>93f,26f'), (r'<WidgetGroup><Size>3f,0min</Size></WidgetGroup>', gap(0).replace('0min,0f', '36f,0min')), (r'(93f,26f</Size>\s*<Children>)', r'\g<1>' + gap(0).replace('0min,0f', '2f,0min')))
 # Names above the three meters. Each label is as wide as the distance between two meters.
 name = lambda t: f'<Label><ObjectName>MeterLabel</ObjectName><Size>31f,12f</Size><Alignment>center</Alignment><Text>{t}</Text></Label>'
 edit('mixer/mixer_2decks.xml', (r'<WidgetGroup><Size>1min,13f</Size></WidgetGroup>', f'<WidgetGroup><ObjectName>AlignHCenter</ObjectName><Layout>horizontal</Layout><Size>93f,12f</Size><Children>{name("A")}{name("MAIN")}{name("B")}</Children></WidgetGroup>'))
