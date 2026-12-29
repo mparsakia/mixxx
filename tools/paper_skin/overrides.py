@@ -733,7 +733,7 @@ s = open(p).read()
 s += f"""
 /* The overlay takes the clicks and lies above the label, so the frame belongs to the label's box. */
 WPushButton#FxExpandOverlay {{ background-color: transparent; border: none; }}
-#FxUnitHeader {{ background-color: {KEY}; {RIM} border-radius: 4px; margin: 1px; }}
+#FxUnitHeader {{ background-color: {KEY}; {RIM} border-radius: 4px; padding: 0px; margin: 4px 1px 6px 1px; min-height: 22px; max-height: 22px; }}
 WPushButton#FxExpand, WPushButton#FxExpand[value="0"], WPushButton#FxExpand[value="1"] {{ background-color: transparent; border: none; margin: 0px 3px 1px 0px; }}
 #FxExpand[value="0"] {{ image: url(skin:/paper/buttons/btn__fx_expand_0.svg) no-repeat center center; }}
 #FxExpand[value="1"] {{ image: url(skin:/paper/buttons/btn__fx_expand_1.svg) no-repeat center center; }}
