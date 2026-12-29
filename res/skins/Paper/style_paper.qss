@@ -3739,7 +3739,7 @@ WTrackTableView:focus { border: 1px solid #c6c6c6; border-radius: 3px; padding: 
 #LibraryContainer WTrackTableView QScrollBar:horizontal { background-color: #efefef; border: none; border-top: 1px solid #d9d9d9; height: 11px; }
 WTrackTableView::corner, WTrackTableView QAbstractScrollArea::corner { background-color: #efefef; border: none; }
 WTrackTableViewHeader { border-bottom: 1px solid #d0d0d0; margin: 0px; padding: 0px; }
-WTrackTableView { qproperty-extendedRowLineColor: #cecece; background-color: #f8f8f8; alternate-background-color: #f1f1f1; }
+WTrackTableView { qproperty-extendedRowLineColor: #e6e6e6; background-color: #f8f8f8; alternate-background-color: #f5f5f5; }
 WTrackTableViewHeader { border-radius: 0px; border-bottom-right-radius: 0px; qproperty-boldSortedColumn: true; }
 
 #LatencyLabel { font-size: 9px; margin: 0px; padding: 0px; }
@@ -3767,3 +3767,15 @@ WEffectChainPresetSelector#QuickEffectSelectorLeft::down-arrow, WEffectChainPres
 #XfaderSides, #XfaderSide { background-color: transparent; border: none; margin: 0px; padding: 0px; qproperty-layoutAlignment: 'AlignHCenter'; }
 #PreviewTitle { font-weight: bold; }
 #PreviewArtist, #PreviewKey { color: #6c6c6c; padding-left: 1px; }
+
+/* The overlay takes the clicks and lies above the label, so the frame belongs to the label's box. */
+WPushButton#FxExpandOverlay { background-color: transparent; border: none; }
+#FxUnitHeader { background-color: #fbfbfb; border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-radius: 4px; margin: 1px; }
+WPushButton#FxExpand, WPushButton#FxExpand[value="0"], WPushButton#FxExpand[value="1"] { background-color: transparent; border: none; margin: 0px 3px 1px 0px; }
+#FxExpand[value="0"] { image: url(skin:/paper/buttons/btn__fx_expand_0.svg) no-repeat center center; }
+#FxExpand[value="1"] { image: url(skin:/paper/buttons/btn__fx_expand_1.svg) no-repeat center center; }
+WLabel#FxUnitLabel { font-size: 13px; font-weight: bold; color: #585858; margin-right: 2px; }
+#FxSlotsExpanded, #FxUnitControlsExpanded, #FxParametersContainer { background-color: transparent; }
+
+WTrackTableView, WLibraryTableView { gridline-color: #e6e6e6; }
+QTableView::item { border-bottom: 1px solid #e6e6e6; }

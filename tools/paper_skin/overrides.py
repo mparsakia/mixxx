@@ -561,7 +561,8 @@ s = open(p).read()
 # Gray on gray looks disabled, so "on" is a tinted pane in the color of selected rows.
 ON_PANE = 'background-color: #cddaf0; border: 1px solid #8ba5cf; border-top-color: #7590bd;'
 s = s.replace(f'background-color: {PRESSED};', ON_PANE)
-ROW, ROW_ALT, ROW_ON = '#f8f8f8', '#f1f1f1', '#d9e1ee'
+ROW, ROW_ALT, ROW_ON = '#f8f8f8', '#f5f5f5', '#d9e1ee'
+ROW_LINE = '#e6e6e6'
 s = s.replace('background-color: #cecece;', f'background-color: {ROW_ON};')
 s += f"""
 /* The digits sit above the middle of their line. */
@@ -578,7 +579,7 @@ WTrackTableView:focus {{ border: 1px solid #c6c6c6; border-radius: 3px; padding:
 #LibraryContainer WTrackTableView QScrollBar:horizontal {{ background-color: {PANEL}; border: none; border-top: 1px solid #d9d9d9; height: 11px; }}
 WTrackTableView::corner, WTrackTableView QAbstractScrollArea::corner {{ background-color: {PANEL}; border: none; }}
 WTrackTableViewHeader {{ border-bottom: 1px solid #d0d0d0; margin: 0px; padding: 0px; }}
-WTrackTableView {{ qproperty-extendedRowLineColor: #cecece; background-color: {ROW}; alternate-background-color: {ROW_ALT}; }}
+WTrackTableView {{ qproperty-extendedRowLineColor: {ROW_LINE}; background-color: {ROW}; alternate-background-color: {ROW_ALT}; }}
 WTrackTableViewHeader {{ border-radius: 0px; border-bottom-right-radius: 0px; qproperty-boldSortedColumn: true; }}
 """
 open(p, 'w').write(s)
@@ -720,5 +721,31 @@ s += f"""
 #XfaderSides, #XfaderSide {{ background-color: transparent; border: none; margin: 0px; padding: 0px; qproperty-layoutAlignment: 'AlignHCenter'; }}
 #PreviewTitle {{ font-weight: bold; }}
 #PreviewArtist, #PreviewKey {{ color: #6c6c6c; padding-left: 1px; }}
+"""
+open(p, 'w').write(s)
+
+# --- effect units: the FX1 box is a button like its neighbors ----------------------------------
+for n, d in ((0, 'M4 7.5L8 11.5L12 7.5'), (1, 'M4 10.5L8 6.5L12 10.5')):
+    write(f'paper/buttons/btn__fx_expand_{n}.svg', SVG.format(w=16, h=18, b=f'<path d="{d}" fill="none" stroke="#585858" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'))
+# Two even chevrons between the three effects. The originals are lit from one side.
+write('paper/style/fx_flow_vertical.svg', SVG.format(w=90, h=154, b=''.join(f'<path d="M33 {y}L45 {y + 6}L57 {y}" fill="none" stroke="#bdbdbd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' for y in (47, 99))))
+s = open(p).read()
+s += f"""
+/* The overlay takes the clicks and lies above the label, so the frame belongs to the label's box. */
+WPushButton#FxExpandOverlay {{ background-color: transparent; border: none; }}
+#FxUnitHeader {{ background-color: {KEY}; {RIM} border-radius: 4px; margin: 1px; }}
+WPushButton#FxExpand, WPushButton#FxExpand[value="0"], WPushButton#FxExpand[value="1"] {{ background-color: transparent; border: none; margin: 0px 3px 1px 0px; }}
+#FxExpand[value="0"] {{ image: url(skin:/paper/buttons/btn__fx_expand_0.svg) no-repeat center center; }}
+#FxExpand[value="1"] {{ image: url(skin:/paper/buttons/btn__fx_expand_1.svg) no-repeat center center; }}
+WLabel#FxUnitLabel {{ font-size: 13px; font-weight: bold; color: #585858; margin-right: 2px; }}
+#FxSlotsExpanded, #FxUnitControlsExpanded, #FxParametersContainer {{ background-color: transparent; }}
+"""
+open(p, 'w').write(s)
+
+# The rows of the track table are separated by a hint of a line and a hint of a tone.
+s = open(p).read()
+s += f"""
+WTrackTableView, WLibraryTableView {{ gridline-color: {ROW_LINE}; }}
+QTableView::item {{ border-bottom: 1px solid {ROW_LINE}; }}
 """
 open(p, 'w').write(s)
