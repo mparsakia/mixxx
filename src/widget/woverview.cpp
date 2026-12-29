@@ -8,6 +8,9 @@
 #include <QPainter>
 #include <QPen>
 #include <QVBoxLayout>
+#include <algorithm>
+#include <cmath>
+#include <vector>
 
 #include "analyzer/analyzerprogress.h"
 #include "control/controlproxy.h"
@@ -139,8 +142,7 @@ WOverview::WOverview(
 
     setMouseTracking(true);
 
-    connect(pPlayerManager, &PlayerManager::trackAnalyzerProgress,
-            this, &WOverview::onTrackAnalyzerProgress);
+    connect(pPlayerManager, &PlayerManager::trackAnalyzerProgress, this, &WOverview::onTrackAnalyzerProgress);
 }
 
 void WOverview::setup(const QDomNode& node, const SkinContext& context) {
@@ -336,7 +338,7 @@ void WOverview::onConnectedControlChanged(double dParameter, double) {
 }
 
 void WOverview::slotWaveformSummaryUpdated() {
-    //qDebug() << "WOverview::slotWaveformSummaryUpdated()";
+    // qDebug() << "WOverview::slotWaveformSummaryUpdated()";
 
     TrackPointer pTrack(m_pCurrentTrack);
     if (!pTrack) {
@@ -435,13 +437,13 @@ void WOverview::slotLoadingTrack(TrackPointer pNewTrack, [[maybe_unused]] TrackP
 }
 
 void WOverview::onEndOfTrackChange(double v) {
-    //qDebug() << "WOverview::onEndOfTrackChange()" << v;
+    // qDebug() << "WOverview::onEndOfTrackChange()" << v;
     m_endOfTrack = v > 0.0;
     update();
 }
 
 void WOverview::onMarkChanged(double) {
-    //qDebug() << "WOverview::onMarkChanged()" << v;
+    // qDebug() << "WOverview::onMarkChanged()" << v;
     if (m_pCurrentTrack) {
         updateCues(m_pCurrentTrack->getCuePoints());
         update();
@@ -449,7 +451,7 @@ void WOverview::onMarkChanged(double) {
 }
 
 void WOverview::onMarkRangeChange(double) {
-    //qDebug() << "WOverview::onMarkRangeChange()" << v;
+    // qDebug() << "WOverview::onMarkRangeChange()" << v;
     update();
 }
 
@@ -507,12 +509,11 @@ void WOverview::slotScalingChanged() {
     update();
 }
 
-void WOverview::updateCues(const QList<CuePointer> &loadedCues) {
+void WOverview::updateCues(const QList<CuePointer>& loadedCues) {
     for (const CuePointer& currentCue : loadedCues) {
         const WaveformMarkPointer pMark = m_marks.getHotCueMark(currentCue->getHotCue());
 
-        if (pMark != nullptr && pMark->isValid() && pMark->isVisible()
-            && pMark->getSamplePosition() != Cue::kNoPosition) {
+        if (pMark != nullptr && pMark->isValid() && pMark->isVisible() && pMark->getSamplePosition() != Cue::kNoPosition) {
             QColor newColor = mixxx::RgbColor::toQColor(currentCue->getColor());
             if (newColor != pMark->fillColor() || newColor != pMark->m_textColor) {
                 pMark->setBaseColor(newColor, m_dimBrightThreshold);
@@ -599,7 +600,7 @@ void WOverview::mouseReleaseEvent(QMouseEvent* e) {
         unsetCursor();
         return;
     }
-    //qDebug() << "WOverview::mouseReleaseEvent" << e->pos() << m_iPos << ">>" << dValue;
+    // qDebug() << "WOverview::mouseReleaseEvent" << e->pos() << m_iPos << ">>" << dValue;
 
     if (e->button() == Qt::LeftButton) {
         if (m_bLeftClickDragging) {
@@ -626,7 +627,7 @@ void WOverview::mouseReleaseEvent(QMouseEvent* e) {
 }
 
 void WOverview::mousePressEvent(QMouseEvent* e) {
-    //qDebug() << "WOverview::mousePressEvent" << e->pos();
+    // qDebug() << "WOverview::mousePressEvent" << e->pos();
     mouseMoveEvent(e);
     if (m_bPassthroughEnabled) {
         m_bLeftClickDragging = false;
@@ -803,21 +804,39 @@ QImage WOverview::drawAsBars(const QImage& source, const QSize& size) const {
     const int numBars = math_max(1, size.width() / pitch);
     const QImage columns = source.scaled(
             QSize(numBars, size.height()), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    std::vector<double> levels(numBars, 0.0);
+    for (int bar = 0; bar < numBars; ++bar) {
+        for (int y = 0; y < size.height(); ++y) {
+            levels[bar] += qAlpha(columns.pixel(bar, y)) / 255.0;
+        }
+        levels[bar] /= size.height();
+    }
+
+    // The sections of mastered tracks differ little in level. Stretch the range between a
+    // quiet and the loudest part to the full height, so that the progression of the track
+    // is visible. Tracks with a wide range are hardly changed.
+    std::vector<double> sorted = levels;
+    std::sort(sorted.begin(), sorted.end());
+    const double loudest = sorted.back();
+    if (loudest <= 0.0) {
+        return bars;
+    }
+    constexpr double kMaxFloor = 0.85; // limits how much small differences are stretched
+    constexpr double kFloorHeight = 0.2;
+    constexpr double kFullHeight = 0.92;
+    const double floor = math_min(sorted[numBars / 10], kMaxFloor * loudest);
     const int middle = size.height() / 2;
-    // m_lowColor is half transparent for the blended styles; solid bars need the full colour.
+    // m_lowColor is half transparent for the blended styles; solid bars need the full color.
     QColor barColor = m_lowColor;
     barColor.setAlpha(255);
     QPainter painter(&bars);
     for (int bar = 0; bar < numBars; ++bar) {
-        // The bar reaches as far from the middle as the column is at least a third opaque.
-        int reach = 1;
-        for (int y = 0; y < middle; ++y) {
-            if (math_max(qAlpha(columns.pixel(bar, y)),
-                        qAlpha(columns.pixel(bar, size.height() - 1 - y))) > 85) {
-                reach = middle - y;
-                break;
-            }
-        }
+        const double level = levels[bar];
+        const double height = level < floor
+                ? kFloorHeight * level / floor
+                : kFloorHeight + (1.0 - kFloorHeight) * (level - floor) / (loudest - floor);
+        const int reach = math_max(
+                1, static_cast<int>(std::lround(height * kFullHeight * middle)));
         painter.fillRect(bar * pitch, middle - reach, barWidth, 2 * reach, barColor);
     }
     return bars;

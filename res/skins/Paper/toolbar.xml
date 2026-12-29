@@ -163,16 +163,16 @@
               <WidgetGroup><Size>,0min</Size></WidgetGroup>
               <WidgetGroup>
                 <ObjectName>LatencyMeterBox</ObjectName>
-                <Size>61f,7f</Size>
+                <Size>68f,11f</Size>
                 <Layout>vertical</Layout>
                 <Children>
                   <VuMeter>
                     <TooltipId>audio_latency_and_overload_indicator</TooltipId>
-                    <Size>59f,5f</Size>
+                    <Size>66f,9f</Size>
                     <PathBack>skin:/<Variable name="StyleScheme"/>/style/latency_bg.png</PathBack>
                     <PathVu>skin:/<Variable name="StyleScheme"/>/style/latency_over.png</PathVu>
                     <Horizontal>true</Horizontal>
-                    <PeakHoldSize>5</PeakHoldSize>
+                    <PeakHoldSize>4</PeakHoldSize><SegmentLength>4</SegmentLength>
                     <PeakHoldTime>1000</PeakHoldTime>
                     <PeakFallTime>100</PeakFallTime>
                     <PeakFallStep>1</PeakFallStep>

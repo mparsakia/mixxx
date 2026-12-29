@@ -25,16 +25,16 @@
         <Children>
           <StatusLight>
             <TooltipId>channel_peak_indicator</TooltipId>
-            <PathBack>skin:/<Variable name="StyleScheme"/>/style/vu_deck_clipping_bg_<Variable name="VuColor"/>.png</PathBack>
-            <PathStatusLight>skin:/<Variable name="StyleScheme"/>/style/vu_deck_clipping_active.png</PathStatusLight>
+            <PathBack>skin:/<Variable name="StyleScheme"/>/style/vu_deck_left_clipping_bg_<Variable name="VuColor"/>.png</PathBack>
+            <PathStatusLight>skin:/<Variable name="StyleScheme"/>/style/vu_deck_left_clipping_active.png</PathStatusLight>
             <Connection>
               <ConfigKey><Variable name="Group"/>,peak_indicator_left</ConfigKey>
             </Connection>
           </StatusLight>
           <VuMeter>
             <TooltipId>channel_VuMeter</TooltipId>
-            <PathBack>skin:/<Variable name="StyleScheme"/>/style/vu_deck_level_bg_<Variable name="VuColor"/>.png</PathBack>
-            <PathVu>skin:/<Variable name="StyleScheme"/>/style/vu_deck_level_active.png</PathVu>
+            <PathBack>skin:/<Variable name="StyleScheme"/>/style/vu_deck_left_level_bg_<Variable name="VuColor"/>.png</PathBack>
+            <PathVu>skin:/<Variable name="StyleScheme"/>/style/vu_deck_left_level_active.png</PathVu>
             <Horizontal>false</Horizontal>
             <PeakHoldSize>5</PeakHoldSize><SegmentLength>5</SegmentLength>
             <PeakHoldTime>500</PeakHoldTime>
@@ -54,16 +54,16 @@
         <Children>
           <StatusLight>
             <TooltipId>channel_peak_indicator</TooltipId>
-            <PathBack>skin:/<Variable name="StyleScheme"/>/style/vu_deck_clipping_bg_<Variable name="VuColor"/>.png</PathBack>
-            <PathStatusLight>skin:/<Variable name="StyleScheme"/>/style/vu_deck_clipping_active.png</PathStatusLight>
+            <PathBack>skin:/<Variable name="StyleScheme"/>/style/vu_deck_right_clipping_bg_<Variable name="VuColor"/>.png</PathBack>
+            <PathStatusLight>skin:/<Variable name="StyleScheme"/>/style/vu_deck_right_clipping_active.png</PathStatusLight>
             <Connection>
               <ConfigKey><Variable name="Group"/>,peak_indicator_right</ConfigKey>
             </Connection>
           </StatusLight>
           <VuMeter>
             <TooltipId>channel_VuMeter</TooltipId>
-            <PathBack>skin:/<Variable name="StyleScheme"/>/style/vu_deck_level_bg_<Variable name="VuColor"/>.png</PathBack>
-            <PathVu>skin:/<Variable name="StyleScheme"/>/style/vu_deck_level_active.png</PathVu>
+            <PathBack>skin:/<Variable name="StyleScheme"/>/style/vu_deck_right_level_bg_<Variable name="VuColor"/>.png</PathBack>
+            <PathVu>skin:/<Variable name="StyleScheme"/>/style/vu_deck_right_level_active.png</PathVu>
             <Horizontal>false</Horizontal>
             <PeakHoldSize>5</PeakHoldSize><SegmentLength>5</SegmentLength>
             <PeakHoldTime>500</PeakHoldTime>

@@ -391,9 +391,9 @@ edit('style.qss', (r"(gap in between clipping and Vu level \*/\s*qproperty-layou
 # --- vinyl ------------------------------------------------------------------------------
 DISC, GROOVE, PLAY = '#dedede', '#d0d0d0', '#1f9d4d'
 rings = ''.join(f'<circle cx="50" cy="50" r="{r}" fill="none" stroke="{GROOVE}" stroke-width=".8"/>' for r in (41, 35.5, 30, 24.5))
-write('paper/style/spinny_bg.svg', SVG.format(w=100, h=100, b=f'<rect width="100" height="100" fill="{PANEL}"/><circle cx="50" cy="50" r="46.5" fill="{DISC}" stroke="#bdbdbd" stroke-width="1"/>{rings}<circle cx="50" cy="50" r="16" fill="#f7f7f7" stroke="#c6c6c6" stroke-width="1"/>'))
+write('paper/style/spinny_bg.svg', SVG.format(w=100, h=100, b=f'<rect width="100" height="100" fill="{PANEL}"/><circle cx="50" cy="50" r="46.5" fill="{DISC}" stroke="#bdbdbd" stroke-width="1.8"/>{rings}<circle cx="50" cy="50" r="16" fill="#f7f7f7" stroke="#c6c6c6" stroke-width="1"/>'))
 for f in ('spinny_mask_12.svg', 'spinny_mask_34.svg'):
-    write(f'paper/style/{f}', SVG.format(w=100, h=100, b=f'<path fill-rule="evenodd" fill="{PANEL}" d="M0 0H100V100H0ZM50 3A47 47 0 1 0 50 97A47 47 0 1 0 50 3Z"/><circle cx="50" cy="50" r="2.6" fill="#8a8a8a"/>'))
+    write(f'paper/style/{f}', SVG.format(w=100, h=100, b=f'<path fill-rule="evenodd" fill="{PANEL}" d="M0 0H100V100H0ZM50 1.5A48.5 48.5 0 1 0 50 98.5A48.5 48.5 0 1 0 50 1.5Z"/><circle cx="50" cy="50" r="2.6" fill="#8a8a8a"/>'))
 def needle(c):
     return SVG.format(w=110, h=110, b=f'<rect x="50.7" y="5.7" width="8.6" height="34.6" rx="4.3" fill="{PANEL}"/><rect x="51.7" y="6.7" width="6.6" height="32.6" rx="3.3" fill="{c}"/>')
 write('paper/style/spinny_indicator.svg', needle(INK))
@@ -498,5 +498,50 @@ s += f"""
 WTrackTableViewHeader {{ background-color: {PANEL}; border: none; border-bottom: 1px solid #bcbcbc; }}
 WTrackTableViewHeader::section {{ background-color: {PANEL}; border-image: none; border: none; border-right: 1px solid #d6d6d6; padding: 3px 4px; }}
 WTrackTableViewHeader::up-arrow, WTrackTableViewHeader::down-arrow {{ background-color: {PANEL}; }}
+"""
+open(p, 'w').write(s)
+
+# --- meters: left and right form one solid row of segments --------------------------------
+# Only the outer ends are round. The two channels still move on their own.
+width, count, ground = METERS['deck']
+for f in os.listdir(f'{OUT}/paper/style'):
+    if f.startswith('vu_deck_') and not re.search('_(left|right)_', f):
+        im = Image.open(f'{OUT}/paper/style/{f}')
+        inner = im.crop((3, 0, 4, im.height))
+        for side, x in (('left', width - 1), ('right', 0)):
+            half = im.copy()
+            half.paste(inner, (x, 0))
+            half.save(f"{OUT}/paper/style/{f.replace('vu_deck_', f'vu_deck_{side}_')}")
+for f in ('mixer/vumeter_main.xml', 'mixer/vumeter_deck.xml'):
+    s = open(f'{OUT}/{f}').read()
+    i = s.index('<!-- Right -->')
+    write(f, s[:i].replace('/vu_deck_', '/vu_deck_left_') + s[i:].replace('/vu_deck_', '/vu_deck_right_'))
+
+# --- buffer meter: a small green LCD ------------------------------------------------------
+LCD, LCD_OFF, LCD_ON = '#d3e6c8', '#bfd6b2', '#23803a'
+for f, lit in (('latency_bg.png', False), ('latency_over.png', True)):
+    im = Image.new('RGBA', (66, 9), rgb(LCD))
+    for i in range(16):
+        c = (LCD_ON if i < 11 else '#d98a12' if i < 14 else RED) if lit else LCD_OFF
+        im.paste(rgb(c), (1 + i * 4, 1, 4 + i * 4, 8))
+    im.save(f'{OUT}/paper/style/{f}')
+edit('toolbar.xml', (r'<Size>61f,7f</Size>', '<Size>68f,11f</Size>'), (r'<Size>59f,5f</Size>', '<Size>66f,9f</Size>'), (r'<PeakHoldSize>5</PeakHoldSize>', '<PeakHoldSize>4</PeakHoldSize><SegmentLength>4</SegmentLength>'))
+
+# --- pressed buttons and the track table ----------------------------
+s = open(p).read()
+# Gray on gray looks disabled, so "on" is a tinted pane in the color of selected rows.
+ON_PANE = 'background-color: #cddaf0; border: 1px solid #8ba5cf; border-top-color: #7590bd;'
+s = s.replace(f'background-color: {PRESSED};', ON_PANE)
+ROW, ROW_ALT, ROW_ON = SHEET, '#ededed', '#d9e1ee'
+s = s.replace('background-color: #cecece;', f'background-color: {ROW_ON};')
+s += f"""
+#LatencyMeterBox, #LatencyMeterBox[highlight="0"] {{ background-color: {LCD}; border: 1px solid #a5bd98; border-radius: 2px; }}
+#LatencyMeterBox[highlight="1"] {{ background-color: {LCD}; border: 1px solid {RED}; border-radius: 2px; }}
+#LatencyLabel {{ color: #6c6c6c; }}
+/* The padding keeps the square contents clear of the round corners. */
+WTrackTableView, WTrackTableView:focus {{ border: 1px solid #cacaca; border-radius: 7px; padding: 2px; }}
+WTrackTableView:focus {{ border-color: #a8a8a8; }}
+WTrackTableView {{ background-color: {ROW}; alternate-background-color: {ROW_ALT}; }}
+WTrackTableViewHeader {{ border-radius: 0px; border-bottom-right-radius: 0px; qproperty-boldSortedColumn: true; }}
 """
 open(p, 'w').write(s)

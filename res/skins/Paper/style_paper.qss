@@ -1830,12 +1830,12 @@ WBeatSpinBox::down-button:pressed,
 #spinBoxTransition::down-button:pressed,
 #spinBoxRecentDays::up-button:pressed,
 #spinBoxRecentDays::down-button:pressed {
-  background-color: #cdcdcd;
+  background-color: #cddaf0; border: 1px solid #8ba5cf; border-top-color: #7590bd;
   }
   /* Dim blue for assign buttons Fx34 */
   #FxAssignButton3[displayValue="1"],
   #FxAssignButton4[displayValue="1"] {
-    background-color: #cdcdcd;
+    background-color: #cddaf0; border: 1px solid #8ba5cf; border-top-color: #7590bd;
   }
 
 WPushButton#FxSuperLinkButton[value="0"],
@@ -1882,7 +1882,7 @@ WPushButton#FxSuperLinkInvertButton[displayValue="0"] {
 /* Blue for Fx3 / Fx4 */
 #FxUnit3 #FxSuperLinkButton[value="1"],
 #FxUnit4 #FxSuperLinkButton[value="1"] {
-  background-color: #cdcdcd;
+  background-color: #cddaf0; border: 1px solid #8ba5cf; border-top-color: #7590bd;
   }
 #FxUnit3 #FxSuperLinkButton[value="2"],
 #FxUnit4 #FxSuperLinkButton[value="2"] {  /*
@@ -1920,7 +1920,7 @@ WPushButton#VinylStatus[displayValue="2"] {  /* blinks when the needle reaches t
 }
 
 #SpecialCueButton[value="1"] {
-  background-color: #cdcdcd;
+  background-color: #cddaf0; border: 1px solid #8ba5cf; border-top-color: #7590bd;
 }
 
 /* pink for error / failure / warning */
@@ -1933,7 +1933,7 @@ WPushButton#VinylStatus[displayValue="3"] { /* needle skip detected */
 /* Grey for GUI toggles */
 #GuiToggleButton[displayValue="1"],
 #SkinSettingsToggle[displayValue="1"] {
-  background-color: #cdcdcd;
+  background-color: #cddaf0; border: 1px solid #8ba5cf; border-top-color: #7590bd;
 }
 
 /* Grey */
@@ -1942,12 +1942,12 @@ WPushButton#VinylStatus[displayValue="3"] { /* needle skip detected */
 #PflButton[value="1"],
 #FxParameterButton[displayValue="1"],
 QPushButton#pushButtonRepeatPlaylist:checked {
-  background-color: #cdcdcd;
+  background-color: #cddaf0; border: 1px solid #8ba5cf; border-top-color: #7590bd;
 }
 
 /* Darker grey */
 #SplitCue[value="1"] {
-  background-color: #cdcdcd;
+  background-color: #cddaf0; border: 1px solid #8ba5cf; border-top-color: #7590bd;
 }
 
 /* Special flat/invisible buttons */
@@ -2977,7 +2977,7 @@ WLibrarySidebar {
    > See src/library/coverartdelegate.cpp: "option.palette.highlightedText().color();" */
   selection-color: #1a1a1a;
   /* background of Color delegate in selected row */
-  selection-background-color: #cecece;
+  selection-background-color: #d9e1ee;
 }
 WLibrarySidebar {
   outline: none;
@@ -2993,7 +2993,7 @@ WTrackTableView::item:selected,
    color: #1a1a1a;*/
   /* This is not required for painting the background,
      but it is for applying the focus outline. */
-  background-color: #cecece;
+  background-color: #d9e1ee;
   }
   /* Highlight currentIndex which can be moved with Ctrl + arrow keys */
   WTrackTableView::item:!selected:focus {
@@ -3357,7 +3357,7 @@ WLibrarySidebar::branch:closed:has-children:has-siblings:!selected {
   WLibrarySidebar::branch:closed:has-children:has-siblings:selected {
     border-image: none;
     image: url(skin:/paper/style/library_branch_closed_selected.svg);
-    background-color: #cecece;
+    background-color: #d9e1ee;
   }
 /* open */
 WLibrarySidebar::branch:open:has-children:!has-siblings,
@@ -3370,7 +3370,7 @@ WLibrarySidebar::branch:open:has-children:has-siblings {
   WLibrarySidebar::branch:open:has-children:has-siblings:selected {
     border-image: none;
     image: url(skin:/paper/style/library_branch_open_selected.svg);
-    background-color: #cecece;
+    background-color: #d9e1ee;
     }
   /* space left of selected child item */
   WLibrarySidebar::branch:closed:!has-children:!has-siblings:selected,
@@ -3483,7 +3483,7 @@ WSearchLineEdit::item:selected,
 #SkinSettingsNumToggleHeader[hover="true"],
 #SkinSettingsMixerToggle[hover="true"],
 #SkinSettingsLabelButton[hover="true"] {
-  background-color: #cecece;
+  background-color: #d9e1ee;
   border-radius: 1px;
   color: #1a1a1a;
   /* remove OS focus indicator */
@@ -3493,7 +3493,7 @@ WSearchLineEdit::item:selected,
   WEffectChainPresetSelector QAbstractItemView,
   WSearchLineEdit QAbstractItemView {
     selection-color: #1a1a1a;
-    selection-background-color: #cecece;
+    selection-background-color: #d9e1ee;
     border-radius: 1px;
     border: 0px;
     outline: none;
@@ -3629,18 +3629,18 @@ WBeatSpinBox, #spinBoxTransition, #spinBoxRecentDays { border: 1px solid rgba(0,
 WBeatSpinBox:focus, #spinBoxTransition:focus, #spinBoxRecentDays:focus { border-image: none; border: 1px solid #1d4fa8; }
 WBeatSpinBox::up-button, #spinBoxTransition::up-button, #spinBoxRecentDays::up-button { subcontrol-origin: border; subcontrol-position: top right; width: 17px; height: 11px; margin: 1px 1px 0px 0px; border: none; background-color: transparent; }
 WBeatSpinBox::down-button, #spinBoxTransition::down-button, #spinBoxRecentDays::down-button { subcontrol-origin: border; subcontrol-position: bottom right; width: 17px; height: 11px; margin: 0px 1px 1px 0px; border: none; background-color: transparent; }
-WBeatSpinBox::up-button:pressed, WBeatSpinBox::down-button:pressed { background-color: #cecece; }
+WBeatSpinBox::up-button:pressed, WBeatSpinBox::down-button:pressed { background-color: #d9e1ee; }
 WBpmEditor QDoubleSpinBox::up-button { left: 39px; width: 39px; }
 WBpmEditor QDoubleSpinBox::down-button { right: 39px; width: 39px; }
 #DeckBadge1, #DeckBadge2, #DeckBadge3, #DeckBadge4 { color: #f4f4f4; font-size: 17px; font-weight: bold; border-radius: 7px; margin: 0 5px 0 3px; }
 #DeckBadge1 { background-color: #1d4fa8; } #DeckBadge2 { background-color: #b5281c; } #DeckBadge3 { background-color: #1f7a74; } #DeckBadge4 { background-color: #7a4fa8; }
 WTrackTableView, WLibraryTableView { gridline-color: #cecece; font-size: 14px; }
 QTableView::item { border-bottom: 1px solid #cecece; }
-QTableView::item:selected { background-color: #cecece; color: #1e1e1e; }
+QTableView::item:selected { background-color: #d9e1ee; color: #1e1e1e; }
 WTrackTableView QHeaderView, WLibraryTableView QHeaderView { qproperty-minimumSectionSize: 36; qproperty-defaultSectionSize: 36; }
 WTrackTableView WTrackTableViewHeader { qproperty-minimumSectionSize: 24; qproperty-defaultSectionSize: 100; }
 WLibrarySidebar::item { padding: 6px 2px; }
-WLibrarySidebar::item:selected { background-color: #cecece; color: #1e1e1e; }
+WLibrarySidebar::item:selected { background-color: #d9e1ee; color: #1e1e1e; }
 WSearchLineEdit { border-radius: 8px; }
 #GuiToggleButton, #SkinSettingsToggle, #FxAssignButtons WPushButton, #GuiToggleButton[displayValue="1"], #FxAssignButtons WPushButton[displayValue="1"] { color: #1e1e1e; }
 #TitleText { font-size: 19px; font-weight: bold; color: #1e1e1e; }
@@ -3724,3 +3724,12 @@ WTrackTableView { qproperty-focusBorderColor: #9a9a9a; }
 WTrackTableViewHeader { background-color: #efefef; border: none; border-bottom: 1px solid #bcbcbc; }
 WTrackTableViewHeader::section { background-color: #efefef; border-image: none; border: none; border-right: 1px solid #d6d6d6; padding: 3px 4px; }
 WTrackTableViewHeader::up-arrow, WTrackTableViewHeader::down-arrow { background-color: #efefef; }
+
+#LatencyMeterBox, #LatencyMeterBox[highlight="0"] { background-color: #d3e6c8; border: 1px solid #a5bd98; border-radius: 2px; }
+#LatencyMeterBox[highlight="1"] { background-color: #d3e6c8; border: 1px solid #c11f12; border-radius: 2px; }
+#LatencyLabel { color: #6c6c6c; }
+/* The padding keeps the square contents clear of the round corners. */
+WTrackTableView, WTrackTableView:focus { border: 1px solid #cacaca; border-radius: 7px; padding: 2px; }
+WTrackTableView:focus { border-color: #a8a8a8; }
+WTrackTableView { background-color: #f4f4f4; alternate-background-color: #ededed; }
+WTrackTableViewHeader { border-radius: 0px; border-bottom-right-radius: 0px; qproperty-boldSortedColumn: true; }

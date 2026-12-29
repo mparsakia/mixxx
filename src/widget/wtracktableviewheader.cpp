@@ -108,7 +108,7 @@ void HeaderViewState::restoreState(WTrackTableViewHeader* pHeaders) {
         bool hidden = true;
         auto it = map.find(pHeaders->model()->headerData(
                                                     li, Qt::Horizontal, TrackModel::kHeaderNameRole)
-                        .toString());
+                                   .toString());
         if (it == map.end()) {
             // This is a column for which the stored state doesn't have a record,
             // so this is likely a new column, added by last update.
@@ -261,7 +261,6 @@ void WTrackTableViewHeader::setModel(QAbstractItemModel* pModel) {
                     pCheckBox->toggle();
                 });
         m_menu.addAction(pAction);
-
     }
 
     m_menu.addSeparator();
@@ -294,7 +293,7 @@ void WTrackTableViewHeader::saveHeaderState() {
     // Convert the QByteArray to a Base64 string and save it.
     HeaderViewState view_state(*this);
     pTrackModel->setModelSetting("header_state_pb", view_state.saveState());
-    //qDebug() << "Saving old header state:" << result << headerState;
+    // qDebug() << "Saving old header state:" << result << headerState;
 }
 
 void WTrackTableViewHeader::restoreHeaderState() {
@@ -310,7 +309,7 @@ void WTrackTableViewHeader::restoreHeaderState() {
     } else {
         // Load the previous header state (stored as serialized protobuf).
         // Decode it and restore it.
-        //qDebug() << "Restoring header state from proto" << headerStateString;
+        // qDebug() << "Restoring header state from proto" << headerStateString;
         HeaderViewState view_state(headerStateString);
         if (!view_state.healthy()) {
             loadDefaultHeaderState();
@@ -543,7 +542,12 @@ void WTrackTableViewHeader::paintSection(
         const QString title =
                 model()->headerData(logicalIndex, orientation(), Qt::DisplayRole).toString();
         // QPainter still has the old font (size)
-        pPainter->setFont(font());
+        QFont titleFont = font();
+        if (m_boldSortedColumn && isSortIndicatorShown() &&
+                sortIndicatorSection() == logicalIndex) {
+            titleFont.setBold(true);
+        }
+        pPainter->setFont(titleFont);
         pPainter->setPen(opt.palette.color(QPalette::ButtonText));
         pPainter->drawText(contentRect, title, textOption);
     }
