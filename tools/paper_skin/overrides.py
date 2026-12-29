@@ -301,7 +301,7 @@ def edit(f, *subs):
 
 # Every effect assign button in a row has the width "FX1" needs.
 for f in ('fx/assign_buttons.xml', 'fx/assign_buttons_main.xml'):
-    edit(f, (r'(name="Width">)\d+', r'\g<1>27'))
+    edit(f, (r'(name="Width">)\d+', r'\g<1>29'))
 # The view toggles share one width.
 edit('toolbar.xml', (r'(GuiToggleButton</SetVariable>\s*<SetVariable name="Size">)\d+f', r'\g<1>84f'))
 # The beatjump field is exactly as wide as the two buttons below it.
@@ -467,3 +467,17 @@ for n in range(1, 9):
     for f in (f'btn__{n}_loop.svg', f'btn__{n}_loop_dark.svg'):
         t = open(f'{BTN}/{f}').read()
         write(f'paper/buttons/{f}', re.sub(r'#[0-9a-fA-F]{6}', INK, t))
+
+# --- buttons never touch: 2px between neighbors, as in the transport row --------------------
+# The margin comes out of the button, so these boxes are 2px wider than what they show.
+for f in ('decks/rate_controls.xml', 'decks/rate_controls_compact.xml'):
+    edit(f, (r'<Size>48f,22f</Size>', '<Size>52f,22f</Size>'), (r'<Size>24f,22f</Size>', '<Size>26f,22f</Size>'))
+s = open(p).read()
+s += f"""
+#FxAssignButtons WPushButton, WPushButton#SyncDeck, WPushButton#SyncLeader, #ToolBar WPushButton, #VinylControls WPushButton, #SamplerSettings WPushButton, #SamplerSettingsMini WPushButton {{ margin: 0px 1px; }}
+#KeyControls WPushButton#KeyUp, #KeyControls WPushButton#KeyDown {{ {RIM} border-image: none; border-radius: 3px; }}
+#SyncBox {{ margin: 2px 0px 1px 3px; }}
+#KeyControls WPushButton#KeyUp {{ margin: 0px 0px 1px 0px; }}
+#KeyControls WPushButton#KeyDown {{ margin: 1px 0px 0px 0px; }}
+"""
+open(p, 'w').write(s)

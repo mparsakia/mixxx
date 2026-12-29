@@ -27,12 +27,12 @@ Variables:
         <Children>
           <Template src="skin:/fx/assign_button.xml">
             <SetVariable name="FxUnit">1</SetVariable>
-            <SetVariable name="Width">27</SetVariable>
+            <SetVariable name="Width">29</SetVariable>
             <SetVariable name="Text">&#8202;FX</SetVariable>
           </Template>
           <Template src="skin:/fx/assign_button.xml">
             <SetVariable name="FxUnit">2</SetVariable>
-            <SetVariable name="Width">27</SetVariable>
+            <SetVariable name="Width">29</SetVariable>
             <SetVariable name="Text">&#8202;FX</SetVariable>
           </Template>
         </Children>
@@ -50,20 +50,20 @@ Variables:
         <Children>
           <Template src="skin:/fx/assign_button.xml">
             <SetVariable name="FxUnit">1</SetVariable>
-            <SetVariable name="Width">27</SetVariable>
+            <SetVariable name="Width">29</SetVariable>
             <SetVariable name="Text">&#8202;FX&#8202;</SetVariable>
           </Template>
           <Template src="skin:/fx/assign_button.xml">
             <SetVariable name="FxUnit">2</SetVariable>
-            <SetVariable name="Width">27</SetVariable>
+            <SetVariable name="Width">29</SetVariable>
           </Template>
           <Template src="skin:/fx/assign_button.xml">
             <SetVariable name="FxUnit">3</SetVariable>
-            <SetVariable name="Width">27</SetVariable>
+            <SetVariable name="Width">29</SetVariable>
           </Template>
           <Template src="skin:/fx/assign_button.xml">
             <SetVariable name="FxUnit">4</SetVariable>
-            <SetVariable name="Width">27</SetVariable>
+            <SetVariable name="Width">29</SetVariable>
           </Template>
         </Children>
         <Connection>

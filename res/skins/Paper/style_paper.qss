@@ -3710,3 +3710,9 @@ WLibrary, #LibrarySplitter::handle, #SidebarBox { border: none; }
 WPushButton#PlayIndicator[displayValue="1"], WPushButton#PreviewIndicator[value="1"], WPushButton#PlayDeck[displayValue="1"], WPushButton#PlayDeckMini[displayValue="1"] {
   border: 1px solid #cf8c2a; border-bottom-color: #b0761f; border-radius: 4px;
 }
+
+#FxAssignButtons WPushButton, WPushButton#SyncDeck, WPushButton#SyncLeader, #ToolBar WPushButton, #VinylControls WPushButton, #SamplerSettings WPushButton, #SamplerSettingsMini WPushButton { margin: 0px 1px; }
+#KeyControls WPushButton#KeyUp, #KeyControls WPushButton#KeyDown { border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-image: none; border-radius: 3px; }
+#SyncBox { margin: 2px 0px 1px 3px; }
+#KeyControls WPushButton#KeyUp { margin: 0px 0px 1px 0px; }
+#KeyControls WPushButton#KeyDown { margin: 1px 0px 0px 0px; }
