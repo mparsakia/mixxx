@@ -35,7 +35,7 @@
                 <SizePolicy>me,me</SizePolicy>
                 <Children>
                   <Template src="skin:/waveform.xml">
-                    <SetVariable name="ChanNum">3</SetVariable><SetVariable name="DeckColor">#1f7a74</SetVariable><SetVariable name="DeckLetter">C</SetVariable><SetVariable name="BeatBarColor">#0f7d76</SetVariable><SetVariable name="OffBeatBarColor">#5ba49f</SetVariable>
+                    <SetVariable name="ChanNum">3</SetVariable><SetVariable name="DeckLetter">C</SetVariable>
                     <SetVariable name="SignalColor"><Variable name="SignalColor_34"/></SetVariable>
                     <SetVariable name="BgColorWaveform"><Variable name="BgColorWaveform_34"/></SetVariable>
                     <SetVariable name="Highlight">[Skin],show_4decks</SetVariable>
@@ -52,7 +52,7 @@
                 <SizePolicy>me,me</SizePolicy>
                 <Children>
                   <Template src="skin:/waveform.xml">
-                    <SetVariable name="ChanNum">1</SetVariable><SetVariable name="DeckColor">#1d4fa8</SetVariable><SetVariable name="DeckLetter">A</SetVariable><SetVariable name="BeatBarColor">#1246b5</SetVariable><SetVariable name="OffBeatBarColor">#5d7fc9</SetVariable>
+                    <SetVariable name="ChanNum">1</SetVariable><SetVariable name="DeckLetter">A</SetVariable>
                     <SetVariable name="SignalColor"><Variable name="SignalColor_12"/></SetVariable>
                     <SetVariable name="BgColorWaveform"><Variable name="BgColorWaveform_12"/></SetVariable>
                     <SetVariable name="Highlight">[Skin],show_4decks</SetVariable>
@@ -65,7 +65,7 @@
                 <SizePolicy>me,me</SizePolicy>
                 <Children>
                   <Template src="skin:/waveform.xml">
-                    <SetVariable name="ChanNum">2</SetVariable><SetVariable name="DeckColor">#b5281c</SetVariable><SetVariable name="DeckLetter">B</SetVariable><SetVariable name="BeatBarColor">#c11f12</SetVariable><SetVariable name="OffBeatBarColor">#d1665d</SetVariable>
+                    <SetVariable name="ChanNum">2</SetVariable><SetVariable name="DeckLetter">B</SetVariable>
                     <SetVariable name="SignalColor"><Variable name="SignalColor_12"/></SetVariable>
                     <SetVariable name="BgColorWaveform"><Variable name="BgColorWaveform_12"/></SetVariable>
                     <SetVariable name="Highlight">[Skin],show_4decks</SetVariable>
@@ -78,7 +78,7 @@
                 <SizePolicy>me,me</SizePolicy>
                 <Children>
                   <Template src="skin:/waveform.xml">
-                    <SetVariable name="ChanNum">4</SetVariable><SetVariable name="DeckColor">#7a4fa8</SetVariable><SetVariable name="DeckLetter">D</SetVariable><SetVariable name="BeatBarColor">#7a3fb5</SetVariable><SetVariable name="OffBeatBarColor">#a27bc9</SetVariable>
+                    <SetVariable name="ChanNum">4</SetVariable><SetVariable name="DeckLetter">D</SetVariable>
                     <SetVariable name="SignalColor"><Variable name="SignalColor_34"/></SetVariable>
                     <SetVariable name="BgColorWaveform"><Variable name="BgColorWaveform_34"/></SetVariable>
                   </Template>

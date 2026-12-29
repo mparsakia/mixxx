@@ -289,7 +289,7 @@
       <ObjectName>Deck1_Src</ObjectName>
       <Children>
       <Template src="skin:/decks/deck.xml">
-        <SetVariable name="ChanNum">1</SetVariable><SetVariable name="DeckColor">#1d4fa8</SetVariable>
+        <SetVariable name="ChanNum">1</SetVariable><SetVariable name="DeckColor">#4d6088</SetVariable>
         <SetVariable name="DeckGroup">12</SetVariable>
         <SetVariable name="SignalColor"><Variable name="SignalColor_12"/></SetVariable>
         <SetVariable name="BgColor"><Variable name="BgColorOverview_12"/></SetVariable>
@@ -301,7 +301,7 @@
       <ObjectName>Deck2_Src</ObjectName>
       <Children>
         <Template src="skin:/decks/deck.xml">
-          <SetVariable name="ChanNum">2</SetVariable><SetVariable name="DeckColor">#b5281c</SetVariable>
+          <SetVariable name="ChanNum">2</SetVariable><SetVariable name="DeckColor">#4d6088</SetVariable>
           <SetVariable name="DeckGroup">12</SetVariable>
           <SetVariable name="SignalColor"><Variable name="SignalColor_12"/></SetVariable>
           <SetVariable name="BgColor"><Variable name="BgColorOverview_12"/></SetVariable>
@@ -313,7 +313,7 @@
       <ObjectName>Deck3_Src</ObjectName>
       <Children>
       <Template src="skin:/decks/deck.xml">
-        <SetVariable name="ChanNum">3</SetVariable><SetVariable name="DeckColor">#1f7a74</SetVariable>
+        <SetVariable name="ChanNum">3</SetVariable><SetVariable name="DeckColor">#4d6088</SetVariable>
         <SetVariable name="DeckGroup">34</SetVariable>
         <SetVariable name="SignalColor"><Variable name="SignalColor_34"/></SetVariable>
         <SetVariable name="BgColor"><Variable name="BgColorOverview_34"/></SetVariable>
@@ -325,7 +325,7 @@
       <ObjectName>Deck4_Src</ObjectName>
       <Children>
       <Template src="skin:/decks/deck.xml">
-        <SetVariable name="ChanNum">4</SetVariable><SetVariable name="DeckColor">#7a4fa8</SetVariable>
+        <SetVariable name="ChanNum">4</SetVariable><SetVariable name="DeckColor">#4d6088</SetVariable>
         <SetVariable name="DeckGroup">34</SetVariable>
         <SetVariable name="SignalColor"><Variable name="SignalColor_34"/></SetVariable>
         <SetVariable name="BgColor"><Variable name="BgColorOverview_34"/></SetVariable>

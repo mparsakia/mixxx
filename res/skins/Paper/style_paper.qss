@@ -3633,7 +3633,7 @@ WBeatSpinBox::up-button:pressed, WBeatSpinBox::down-button:pressed { background-
 WBpmEditor QDoubleSpinBox::up-button { left: 39px; width: 39px; }
 WBpmEditor QDoubleSpinBox::down-button { right: 39px; width: 39px; }
 #DeckBadge1, #DeckBadge2, #DeckBadge3, #DeckBadge4 { color: #efefef; font-size: 17px; font-weight: bold; border-radius: 7px; margin: 0 5px 0 3px; }
-#DeckBadge1 { background-color: #1d4fa8; } #DeckBadge2 { background-color: #b5281c; } #DeckBadge3 { background-color: #1f7a74; } #DeckBadge4 { background-color: #7a4fa8; }
+#DeckBadge1, #DeckBadge2, #DeckBadge3, #DeckBadge4 { background-color: #3a3f4a; }
 WTrackTableView, WLibraryTableView { gridline-color: #cecece; font-size: 14px; }
 QTableView::item { border-bottom: 1px solid #cecece; }
 QTableView::item:selected { background-color: #d9e1ee; color: #1e1e1e; }

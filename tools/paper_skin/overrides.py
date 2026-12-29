@@ -27,28 +27,25 @@ put('skin.xml', [var('BgColorOverview_12', BG), var('BgColorOverview_34', BG), v
 put('skin.xml', [(rf'(<attribute[^>]*config_key="\[Skin\],{k}"[^>]*>)1<', r'\g<1>0<') for k in ('show_effectrack',)])
 put('skin.xml', [(r'<SplitSizes>100,550</SplitSizes>', '<SplitSizes>230,600</SplitSizes>')])
 
-# --- waveforms: bars, one colour per deck ------------------------------------
+# --- waveforms: bars ---------------------------------------------------------
 BANDS = lambda c: ''.join(f'<Signal{k}Color>{v}</Signal{k}Color>' for k, v in (('High', INK), ('Mid', c), ('Low', c), ('RGBHigh', INK), ('RGBMid', c), ('RGBLow', c)))
 DECK = '<Variable name="DeckColor"/>'
 empty = r'(<Signal(?:RGB)?(?:High|Mid|Low)Color></Signal(?:RGB)?(?:High|Mid|Low)Color>\s*)+'
-# In bar mode the low color marks the bar on each beat, and the mid color the bars between.
 mix = lambda c, bg, k: '#' + ''.join(f'{round(int(c[i:i + 2], 16) * k + int(bg[i:i + 2], 16) * (1 - k)):02x}' for i in (1, 3, 5))
-WAVE = {k: (v, mix(v, '#efefef', .66)) for k, v in {A: '#1246b5', B: '#c11f12', C: '#0f7d76', D: '#7a3fb5'}.items()}
-LANE = BANDS(DECK)
-for k in ('Low', 'RGBLow'):
-    LANE = LANE.replace(f'<Signal{k}Color>{DECK}', f'<Signal{k}Color><Variable name="BeatBarColor"/>')
-for k in ('Mid', 'RGBMid'):
-    LANE = LANE.replace(f'<Signal{k}Color>{DECK}', f'<Signal{k}Color><Variable name="OffBeatBarColor"/>')
-put('waveform.xml', [(empty, LANE + '<BarPitch>12.5</BarPitch><BarWidth>7</BarWidth>'), (r'<SignalColor><Variable name="SignalColor"/></SignalColor>', f'<SignalColor>{LINE}</SignalColor>'),
+# The big waveforms are split bars: low hangs down, mid stands up, high is on top. The colors
+# are the same on every deck, because the position already tells which deck a waveform is.
+LOW, MID, HIGH, DECK_TONE, BADGE = '#2456c4', '#f0973a', '#2fb0a8', '#4d6088', '#3a3f4a'
+LANE = ''.join(f'<Signal{p}{k}Color>{c}</Signal{p}{k}Color>' for p in ('', 'RGB') for k, c in (('High', HIGH), ('Mid', MID), ('Low', LOW)))
+put('waveform.xml', [(empty, LANE + '<BarPitch>12.5</BarPitch><BarWidth>7</BarWidth><BarSplitBackground>#efefef</BarSplitBackground>'), (r'<SignalColor><Variable name="SignalColor"/></SignalColor>', f'<SignalColor>{LINE}</SignalColor>'),
     (r'skin:/classic/style/mark_\w+\.svg', ''),
     (r'(<ObjectName>WaveformBox<Variable name="ChanNum"/></ObjectName>.*?<Children>)', r'\1<Label><ObjectName>DeckBadge<Variable name="ChanNum"/></ObjectName><Size>30f,28f</Size><Text><Variable name="DeckLetter"/></Text><Alignment>center</Alignment></Label>')])
 s = open(f'{OUT}/waveforms_container.xml').read()
-for n, c, l in ((1, A, 'A'), (2, B, 'B'), (3, C, 'C'), (4, D, 'D')):
-    s = s.replace(f'<SetVariable name="ChanNum">{n}</SetVariable>', f'<SetVariable name="ChanNum">{n}</SetVariable><SetVariable name="DeckColor">{c}</SetVariable><SetVariable name="DeckLetter">{l}</SetVariable><SetVariable name="BeatBarColor">{WAVE[c][0]}</SetVariable><SetVariable name="OffBeatBarColor">{WAVE[c][1]}</SetVariable>')
+for n, l in enumerate('ABCD', 1):
+    s = s.replace(f'<SetVariable name="ChanNum">{n}</SetVariable>', f'<SetVariable name="ChanNum">{n}</SetVariable><SetVariable name="DeckLetter">{l}</SetVariable>')
 open(f'{OUT}/waveforms_container.xml', 'w').write(s)
 s = open(f'{OUT}/skin.xml').read()
-for n, c in ((1, A), (2, B), (3, C), (4, D)):
-    s = re.sub(rf'(<SetVariable name="ChanNum">{n}</SetVariable>)', rf'\1<SetVariable name="DeckColor">{c}</SetVariable>', s)
+for n in range(1, 5):
+    s = re.sub(rf'(<SetVariable name="ChanNum">{n}</SetVariable>)', rf'\1<SetVariable name="DeckColor">{DECK_TONE}</SetVariable>', s)
 open(f'{OUT}/skin.xml', 'w').write(s)
 for f in ('decks/overview.xml', 'samplers/overview.xml'):
     s = open(f'{OUT}/{f}').read(); s = re.sub(empty, BANDS(DECK if f.startswith('decks') else SOFT) + '<BarPitch>4</BarPitch><BarWidth>3</BarWidth>', s); open(f'{OUT}/{f}', 'w').write(s)
@@ -186,7 +183,7 @@ WBeatSpinBox::up-button:pressed, WBeatSpinBox::down-button:pressed {{ background
 WBpmEditor QDoubleSpinBox::up-button {{ left: 39px; width: 39px; }}
 WBpmEditor QDoubleSpinBox::down-button {{ right: 39px; width: 39px; }}
 #DeckBadge1, #DeckBadge2, #DeckBadge3, #DeckBadge4 {{ color: {BG}; font-size: 17px; font-weight: bold; border-radius: 7px; margin: 0 5px 0 3px; }}
-#DeckBadge1 {{ background-color: {A}; }} #DeckBadge2 {{ background-color: {B}; }} #DeckBadge3 {{ background-color: {C}; }} #DeckBadge4 {{ background-color: {D}; }}
+#DeckBadge1, #DeckBadge2, #DeckBadge3, #DeckBadge4 {{ background-color: {BADGE}; }}
 WTrackTableView, WLibraryTableView {{ gridline-color: {LINE}; font-size: 14px; }}
 QTableView::item {{ border-bottom: 1px solid {LINE}; }}
 QTableView::item:selected {{ background-color: {LINE}; color: {INK}; }}

@@ -1,5 +1,6 @@
 #include "waveform/renderers/allshader/waveformrendererfiltered.h"
 
+#include <QColor>
 #include <QDomNode>
 #include <algorithm>
 #include <cmath>
@@ -30,6 +31,12 @@ void WaveformRendererFiltered::onSetup(const QDomNode& node) {
     const float width = node.firstChildElement(QStringLiteral("BarWidth")).text().toFloat();
     m_barPitch = pitch >= 2.f ? pitch : 0.f;
     m_barWidth = width > 0.f ? math_min(width, m_barPitch) : m_barPitch * 0.6f;
+    const QColor background(
+            node.firstChildElement(QStringLiteral("BarSplitBackground")).text().trimmed());
+    m_splitBars = background.isValid();
+    m_splitBackground = QVector3D(static_cast<float>(background.redF()),
+            static_cast<float>(background.greenF()),
+            static_cast<float>(background.blueF()));
 }
 
 void WaveformRendererFiltered::preprocess() {
@@ -131,8 +138,7 @@ bool WaveformRendererFiltered::preprocessInner() {
                 halfBreadth,
                 heightFactor,
                 bandGain,
-                rgb[0],
-                rgb[1],
+                rgb,
                 pTrack->getBeats());
         return true;
     }
@@ -228,9 +234,14 @@ bool WaveformRendererFiltered::preprocessInner() {
 // Draws one solid bar per slice of the track, instead of one line per pixel.
 //
 // Every beat is cut into the same number of slices, so a bar starts exactly on each
-// beat. That bar gets beatColor and the bars up to the next beat get offBeatColor.
+// beat. That bar gets the low color and the bars up to the next beat get the mid color.
 // Decks that are in sync therefore show their beat bars in the same column.
-// Without a beatgrid the slices have a fixed length and all bars get beatColor.
+// Without a beatgrid the slices have a fixed length and all bars get the
+// low color.
+//
+// Split bars show the bands by position: low hangs down from the center, mid stands on it
+// and high is on top of mid. Each band shrinks with its EQ, so a killed band disappears.
+// They get the color of their band, which is paler between the beats.
 //
 // Mastered music is loud throughout, so bars that show the plain peak are almost equally
 // high. The height is therefore stretched relative to the loudest bar nearby. It uses the
@@ -243,8 +254,7 @@ void WaveformRendererFiltered::addBars(const WaveformData* data,
         float halfBreadth,
         float heightFactor,
         const float (&bandGain)[3],
-        const QVector3D& beatColor,
-        const QVector3D& offBeatColor,
+        const QVector3D (&bandColor)[3],
         const mixxx::BeatsPointer& pBeats) {
     // Number of bars on each side that a bar is compared with. At the default zoom these
     // are four beats.
@@ -333,9 +343,12 @@ void WaveformRendererFiltered::addBars(const WaveformData* data,
             }
         }
         for (int band = 0; band < 3; ++band) {
-            bar.peak = math_max(bar.peak, peak[band] * bandGain[band]);
-            bar.sustained = math_max(bar.sustained,
-                    std::sqrt(energy[band] / math_max(1, stop - first)) * bandGain[band]);
+            const float gain = m_splitBars ? 1.f : bandGain[band];
+            bar.bandPeak[band] = peak[band] * gain;
+            bar.bandSustained[band] =
+                    std::sqrt(energy[band] / math_max(1, stop - first)) * gain;
+            bar.peak = math_max(bar.peak, bar.bandPeak[band]);
+            bar.sustained = math_max(bar.sustained, bar.bandSustained[band]);
         }
     }
 
@@ -343,7 +356,8 @@ void WaveformRendererFiltered::addBars(const WaveformData* data,
     constexpr float kMinHalfHeight = 1.5f;
     constexpr float kContrast = 1.2f;
     geometry().setDrawingMode(Geometry::DrawingMode::Triangles);
-    geometry().allocate(kNumVerticesPerRectangle * static_cast<int>(m_bars.size()));
+    geometry().allocate(kNumVerticesPerRectangle * static_cast<int>(m_bars.size()) *
+            (m_splitBars ? 3 : 1));
     markDirtyGeometry();
     RGBVertexUpdater vertexUpdater{geometry().vertexDataAs<Geometry::RGBColoredPoint2D>()};
 
@@ -374,9 +388,50 @@ void WaveformRendererFiltered::addBars(const WaveformData* data,
                 std::round(x * devicePixelRatio) / devicePixelRatio);
         const float width = static_cast<float>(
                 math_max(1.0, std::round(barWidth * devicePixelRatio)) / devicePixelRatio);
-        vertexUpdater.addRectangle({left, halfBreadth - height},
-                {left + width, halfBreadth + height},
-                bar.onBeat ? beatColor : offBeatColor);
+        if (!m_splitBars) {
+            vertexUpdater.addRectangle({left, halfBreadth - height},
+                    {left + width, halfBreadth + height},
+                    bandColor[bar.onBeat ? 0 : 1]);
+            continue;
+        }
+
+        // Each band is compared with itself, because highs are too quiet to be visible next
+        // to the bass. The boost limits this, so that a nearly silent band stays small.
+        constexpr float kBoost[3]{1.f, 1.6f, 3.f};
+        // Share of the lane that the loudest bar of a band fills.
+        constexpr float kExtent[3]{0.94f, 0.62f, 0.34f};
+        constexpr float kOffBeatStrength = 0.62f;
+        const float laneHeight = math_min(halfBreadth, heightFactor * loudestPeak);
+        float extent[3]{};
+        QVector3D color[3];
+        for (int band = 0; band < 3; ++band) {
+            float bandPeak = 0.f;
+            float bandSustained = 0.f;
+            for (int k = math_max(0, n - kNeighborBars); k <= lastNeighbor; ++k) {
+                bandPeak = math_max(bandPeak, m_bars[k].bandPeak[band]);
+                bandSustained = math_max(bandSustained, m_bars[k].bandSustained[band]);
+            }
+            if (bandPeak > 0.f && bandSustained > 0.f) {
+                const float relative = bar.bandPeak[band] / bandPeak *
+                        (bar.bandSustained[band] / bandSustained);
+                extent[band] = laneHeight * kExtent[band] *
+                        std::pow(relative, kContrast) *
+                        math_min(1.f, bandSustained / loudestSustained * kBoost[band]) *
+                        bandGain[band];
+            }
+            color[band] = bar.onBeat
+                    ? bandColor[band]
+                    : bandColor[band] * kOffBeatStrength +
+                            m_splitBackground * (1.f - kOffBeatStrength);
+        }
+        const float right = left + width;
+        const float gap = static_cast<float>(1.0 / devicePixelRatio);
+        const float low = halfBreadth + gap;
+        const float mid = halfBreadth - gap;
+        const float high = mid - extent[1];
+        vertexUpdater.addRectangle({left, low}, {right, low + extent[0]}, color[0]);
+        vertexUpdater.addRectangle({left, high}, {right, mid}, color[1]);
+        vertexUpdater.addRectangle({left, high - extent[2]}, {right, high}, color[2]);
     }
 
     markDirtyMaterial();
