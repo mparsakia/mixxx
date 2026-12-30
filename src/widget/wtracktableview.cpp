@@ -142,6 +142,11 @@ void WTrackTableView::selectionChanged(
         }
     }
     QTableView::selectionChanged(selected, deselected);
+    if (m_extendedRowLineColor.isValid()) {
+        // QTableView only repaints the cells, not the row ends to the right of them.
+        const int columnsEnd = horizontalHeader()->length() - horizontalHeader()->offset();
+        viewport()->update(viewport()->rect().adjusted(columnsEnd, 0, 0, 0));
+    }
 }
 
 void WTrackTableView::slotGuiTick50ms(double /*unused*/) {

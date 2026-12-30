@@ -403,7 +403,7 @@ for root, _, files in os.walk(OUT):
         if f.endswith('.xml'):
             q = os.path.relpath(os.path.join(root, f), OUT)
             s = open(f'{OUT}/{q}').read()
-            t = re.sub(r'(<PathForeground>)([^\n]*?)spinny_indicator\.svg</PathForeground>', r'\g<0><PathForegroundPlaying>\2spinny_indicator_playing.svg</PathForegroundPlaying><CoverDim>0.5</CoverDim>', s)
+            t = re.sub(r'(<PathForeground>)([^\n]*?)spinny_indicator\.svg</PathForeground>', r'\g<0><PathForegroundPlaying>\2spinny_indicator_playing.svg</PathForegroundPlaying><CoverDim>0.4</CoverDim>', s)
             if t != s: write(q, t)
 
 # --- one gap between all panels, and one kind of scrollbar --------------------------------
@@ -684,14 +684,14 @@ edit('fx/assign_buttons.xml',
      (r'&#8202;FX&#8202;', '&#8202;FX'),
      (r'(<SetVariable name="FxUnit">[2-4]</SetVariable>\s*<SetVariable name="Width">29</SetVariable>)(?=\s*</Template>)', r'\1<SetVariable name="Text">&#8202;FX</SetVariable>'))
 
-# --- mixer: the effect menu looks like a menu, and the crossfader side has a label of its own ---
+# --- mixer: the effect menu looks like a menu, and the crossfader side is always visible ---
 # The crossfader side of each deck is visible, because many controllers have a switch for it and
 # the screen has to show its position. A skin setting hides it. Even then it shows for every deck
 # that is not on its usual side: otherwise a deck could ignore the crossfader without a visible reason.
 SIDES = '[Skin],show_xfader_sides'
-LABELED = box('XfaderSide', 'vertical', 'min,min', '<Label><ObjectName>XfaderLabel</ObjectName><Size>60f,11f</Size><Alignment>center</Alignment><Text>CROSSFADER</Text></Label><Template src="skin:/controls/button_xfader_deck.xml"/>', extra='%s')
+SIDE_BUTTON = box('XfaderSide', 'vertical', 'min,min', '<Template src="skin:/controls/button_xfader_deck.xml"/>', extra='%s')
 moved = '<Connection><ConfigKey><Variable name="Group"/>,orientation</ConfigKey><Transform><IsEqual><Variable name="HomeSide"/></IsEqual><Not/></Transform><BindProperty>visible</BindProperty></Connection>'
-write('controls/xfader_side.xml', '<Template>\n' + box('XfaderSides', 'vertical', 'min,min', LABELED % visible(SIDES), box('XfaderSides', 'vertical', 'min,min', LABELED % moved, extra=visible(SIDES, True))) + '</Template>\n')
+write('controls/xfader_side.xml', '<Template>\n' + box('XfaderSides', 'vertical', 'min,min', SIDE_BUTTON % visible(SIDES), box('XfaderSides', 'vertical', 'min,min', SIDE_BUTTON % moved, extra=visible(SIDES, True))) + '</Template>\n')
 HOME = lambda m: m[0] + f'<SetVariable name="HomeSide">{0 if m[1] == "default" else 2}</SetVariable>'
 for f in ('mixer/mixer_2decks.xml', 'mixer/mixer_4decks.xml'):
     s = open(f'{OUT}/{f}').read()
@@ -709,7 +709,6 @@ s += f"""
 {', '.join(MENU)} {{ background-color: {KEY}; {RIM} border-radius: 4px; padding: 0px 0px 0px 4px; text-align: left; }}
 {', '.join(m + '::drop-down' for m in MENU)} {{ subcontrol-origin: border; subcontrol-position: right center; width: 14px; }}
 {', '.join(m + '::down-arrow' for m in MENU)} {{ width: 9px; height: 14px; }}
-#XfaderLabel {{ font-size: 9px; font-weight: bold; color: #6c6c6c; }}
 #XfaderSides, #XfaderSide {{ background-color: transparent; border: none; margin: 0px; padding: 0px; qproperty-layoutAlignment: 'AlignHCenter'; }}
 #PreviewTitle {{ font-weight: bold; }}
 #PreviewArtist, #PreviewKey {{ color: #6c6c6c; padding-left: 1px; }}
@@ -801,5 +800,79 @@ WBeatSpinBox, #spinBoxTransition, #spinBoxRecentDays {{ {RIM} border-image: none
 WBeatSpinBox:focus, #spinBoxTransition:focus, #spinBoxRecentDays:focus {{ border: 1px solid {A}; }}
 WBeatSpinBox::up-button, WBeatSpinBox::down-button, #spinBoxTransition::up-button, #spinBoxTransition::down-button, #spinBoxRecentDays::up-button, #spinBoxRecentDays::down-button {{ background-color: transparent; }}
 WBeatSpinBox::up-button:pressed, WBeatSpinBox::down-button:pressed, #spinBoxTransition::up-button:pressed, #spinBoxTransition::down-button:pressed, #spinBoxRecentDays::up-button:pressed, #spinBoxRecentDays::down-button:pressed {{ background-color: {ROW_ON}; border: none; }}
+"""
+open(p, 'w').write(s)
+
+# --- icons: no pale outline --------------------------------------------------------------------
+# LateNight draws a dark halo around its icons. Recolored it is pale, and shows as a second edge.
+from xml.etree import ElementTree as ET
+ET.register_namespace('', 'http://www.w3.org/2000/svg')
+def style_of(e, key):
+    m = re.search(rf'(?:^|;)\s*{key}:\s*([^;]+)', e.get('style', ''))
+    return (m[1] if m else e.get(key, '')).strip()
+def pale(c): return bool(re.fullmatch(r'#([c-d][0-9a-f])\1\1', c.lower()))
+def drop_halo(path):
+    tree = ET.parse(path); root = tree.getroot()
+    parent = {c: q for q in root.iter() for c in q}
+    def inherited(e, key):
+        while e is not None:
+            v = style_of(e, key)
+            if v: return v
+            e = parent.get(e)
+        return ''
+    shapes = [e for e in root.iter() if e.tag.split('}')[-1] in ('path', 'rect', 'circle', 'ellipse', 'polygon', 'polyline', 'line')]
+    halo = [e for e in shapes if pale(inherited(e, 'stroke'))]
+    # Only the copies without a color of their own are halos. An icon always keeps its other shapes.
+    copies = [e for e in halo if inherited(e, 'fill') in ('', 'none') or pale(inherited(e, 'fill'))]
+    if not halo or len(copies) == len(shapes): return False
+    for e in halo:
+        if e in copies: parent[e].remove(e)
+        else: e.set('style', re.sub(r'(^|;)\s*stroke:[^;]*', '', e.get('style', '')) + ';stroke:none')
+    tree.write(path, encoding='unicode')
+    return True
+for f in sorted(os.listdir(f'{OUT}/paper/buttons')):
+    if f.startswith('btn__') and f.endswith('.svg') and 'clear_search' not in f and 'checkbox' not in f: drop_halo(f'{OUT}/paper/buttons/{f}')
+
+# --- deck options: one set of icons, gray while off and dark while on --------------------------
+def icon(b): return f'<svg width="42" height="36" viewBox="0 0 21 18" xmlns="http://www.w3.org/2000/svg">{b}</svg>\n'
+LINE_ICON = 'fill="none" stroke="{c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
+OPTIONS = {
+    'slip': ('<path d="M2.5 4H11.5L7 13.5Z" fill="{c}" stroke="{c}" stroke-linejoin="round"/><path d="M14 4.4H18.4L13.7 13.4L11.6 9.6" ' + LINE_ICON + '/>',) * 2,
+    'quantize': ('<path d="M12.5 4H9a5 5 0 0 0 0 10H12.5V11H9a2 2 0 0 1 0-4H12.5ZM14 4H17V7H14ZM14 11H17V14H14Z" fill="{c}"/>',) * 2,
+    'beat_curpos': ('<path d="M3 4H5V10H3ZM3 12H5V14H3ZM7.5 4H9.5V14H7.5ZM12 4H14V14H12ZM16.5 4H18.5V14H16.5Z" fill="{c}"/>',) * 2,
+    'eject': ('<path d="M10.5 4L16 10H5Z" fill="{c}" stroke="{c}" stroke-linejoin="round"/><path d="M4.5 12.5H16.5V14.5H4.5Z" fill="{c}"/>',) * 2,
+    'repeat': ('<path d="M4 8.5V8a3 3 0 0 1 3-3H14M17 9.5V10a3 3 0 0 1-3 3H7" ' + LINE_ICON + '/><path d="M13.5 2L17.5 5L13.5 8ZM7.5 10L3.5 13L7.5 16Z" fill="{c}"/>',) * 2,
+    # The open padlock is off, the closed one is on.
+    'keylock': tuple('<path d="M5 8H16V15H5Z" fill="{c}" stroke="{c}" stroke-linejoin="round"/><path d="' + d + '" ' + LINE_ICON + '/>'
+                     for d in ('M13.5 8V5.5a3 3 0 0 0-5.8-1', 'M7.5 8V5.5a3 3 0 0 1 6 0V8')),
+}
+for name, (off, on) in OPTIONS.items():
+    assert os.path.exists(f'{OUT}/paper/buttons/btn__{name}.svg'), name
+    write(f'paper/buttons/btn__{name}.svg', icon(off.format(c='#a2a2a2')))
+    for d in ('12', '34'): write(f'paper/buttons/btn__{name}_active_{d}.svg', icon(on.format(c=INK)))
+
+# --- one orange for everything that is switched on ---------------------------------------------
+PRESSED = '#e39a2e'
+for root, _, files in os.walk(OUT):
+    for f in files:
+        q = os.path.relpath(os.path.join(root, f), OUT)
+        if f.endswith('.qss') or q.startswith('paper/buttons/') or q.startswith('misc_res/'):
+            if not f.endswith(('.qss', '.svg')): continue
+            t = open(f'{OUT}/{q}').read()
+            if ON in t.lower(): write(q, re.sub(ON, PRESSED, t, flags=re.I))
+
+# Menu check boxes are white; without a fill of their own they were black.
+BOX = '<rect x="2.5" y="2.5" width="15" height="15" rx="2.5" fill="#ffffff" stroke="#9a9a9a"/>'
+TICK = f'<path d="M5.8 10.4L8.6 13.2L14.2 6.4" fill="none" stroke="{A}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+for name, b in (('menu_checkbox', BOX), ('menu_checkbox_checked', BOX + TICK)):
+    write(f'paper/buttons/btn__{name}.svg', SVG.format(w=40, h=40, b=b).replace('viewBox="0 0 40 40"', 'viewBox="0 0 20 20"'))
+s = open(f'{OUT}/paper/buttons/btn__lib_checkbox.svg').read()
+write('paper/buttons/btn__lib_checkbox.svg', one(one(s, 'stroke="#d0d0d0"', 'fill="#ffffff" stroke="#9a9a9a"'), ' style="paint-order:markers fill stroke"', ''))
+
+# --- four deck mixer: the fader handles clear the meters, and the filter menus do not touch ----
+s = open(p).read()
+s += """
+#VuMeterChannel_4Decks { margin: 6px 0px 6px 3px; }
+#MixerChannel_4Decks WEffectChainPresetSelector#QuickEffectSelectorLeft { margin: 0px 1px; }
 """
 open(p, 'w').write(s)

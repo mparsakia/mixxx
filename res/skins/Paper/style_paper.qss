@@ -1429,7 +1429,7 @@ WEffectChainPresetSelector:!editable:on,
   }
   #FxUnit1 #FxUnitControllerInputIndicator[highlight="1"],
   #FxUnit2 #FxUnitControllerInputIndicator[highlight="1"] {
-    background-color: #f2c230;
+    background-color: #e39a2e;
   }
 #FxUnit3 #FxUnitLabel[highlight="1"],
 #FxUnit4 #FxUnitLabel[highlight="1"] {
@@ -1811,13 +1811,13 @@ QPushButton#pushButtonRecording:checked,
 #FxUnit2 #FxToggleButton[displayValue="1"],
 WPushButton#VinylStatus[displayValue="1"], /* enabled, OK */
 #BroadcastButton[displayValue="2"] {
-  background-color: #f2c230;
+  background-color: #e39a2e;
   }
   /* Dim green for assign buttons Fx12 */
   WPushButton#QuickEffectButton[displayValue="1"],
   #FxAssignButton1[displayValue="1"],
   #FxAssignButton2[displayValue="1"] {
-    background-color: #f2c230;
+    background-color: #e39a2e;
   }
 /* Blue for Fx buttons 3/4 */
 #FxUnit3 #FxToggleButton[displayValue="1"],
@@ -1849,14 +1849,14 @@ WPushButton#FxSuperLinkInvertButton[displayValue="0"] {
 /* Green for Fx1 / Fx2 */
 #FxUnit1 #FxSuperLinkButton[value="1"],
 #FxUnit2 #FxSuperLinkButton[value="1"] {
-  background-color: #f2c230;
+  background-color: #e39a2e;
   }
 #FxUnit1 #FxSuperLinkButton[value="2"],
 #FxUnit2 #FxSuperLinkButton[value="2"] {
 /* a simple way to achieve a partitioning in thirds  */
   background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
-    stop: 0 #f2c230,
-    stop: 0.33 #f2c230,
+    stop: 0 #e39a2e,
+    stop: 0.33 #e39a2e,
     stop: 0.34 #d6d6d6,
     stop: 1 #d6d6d6);
   }
@@ -1865,18 +1865,18 @@ WPushButton#FxSuperLinkInvertButton[displayValue="0"] {
   background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
     stop: 0 #d6d6d6,
     stop: 0.66 #d6d6d6,
-    stop: 0.67 #f2c230,
-    stop: 1 #f2c230);
+    stop: 0.67 #e39a2e,
+    stop: 1 #e39a2e);
   }
 #FxUnit1 #FxSuperLinkButton[value="4"],
 #FxUnit2 #FxSuperLinkButton[value="4"] {
   background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
-    stop: 0 #f2c230,
-    stop: 0.330000 #f2c230,
+    stop: 0 #e39a2e,
+    stop: 0.330000 #e39a2e,
     stop: 0.340000 #d6d6d6,
     stop: 0.660000 #d6d6d6,
-    stop: 0.670000 #f2c230,
-    stop: 1 #f2c230);
+    stop: 0.670000 #e39a2e,
+    stop: 1 #e39a2e);
   }
 
 /* Blue for Fx3 / Fx4 */
@@ -3705,7 +3705,7 @@ WLibrary, #LibrarySplitter::handle, #SidebarBox { border: none; }
 #EQKillButton_High[displayValue="1"] { image: url(skin:/paper/buttons/btn__eq_kill_high_on.svg) no-repeat center center; }
 #EQKillButton_Mid[displayValue="1"] { image: url(skin:/paper/buttons/btn__eq_kill_mid_on.svg) no-repeat center center; }
 #EQKillButton_Low[displayValue="1"] { image: url(skin:/paper/buttons/btn__eq_kill_low_on.svg) no-repeat center center; }
-#FxAssignButton3[displayValue="1"], #FxAssignButton4[displayValue="1"] { background-color: #f2c230; }
+#FxAssignButton3[displayValue="1"], #FxAssignButton4[displayValue="1"] { background-color: #e39a2e; }
 
 WPushButton#PlayIndicator[displayValue="1"], WPushButton#PreviewIndicator[value="1"], WPushButton#PlayDeck[displayValue="1"], WPushButton#PlayDeckMini[displayValue="1"] {
   border: 1px solid #cf8c2a; border-bottom-color: #b0761f; border-radius: 4px;
@@ -3761,7 +3761,6 @@ WLibrarySidebar::branch:open:has-children:has-siblings, WLibrarySidebar::branch:
 WEffectChainPresetSelector#QuickEffectSelectorLeft, WEffectChainPresetSelector#QuickEffectSelectorRight, WEffectChainPresetSelector#StemQuickEffectSelector { background-color: #fbfbfb; border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-radius: 4px; padding: 0px 0px 0px 4px; text-align: left; }
 WEffectChainPresetSelector#QuickEffectSelectorLeft::drop-down, WEffectChainPresetSelector#QuickEffectSelectorRight::drop-down, WEffectChainPresetSelector#StemQuickEffectSelector::drop-down { subcontrol-origin: border; subcontrol-position: right center; width: 14px; }
 WEffectChainPresetSelector#QuickEffectSelectorLeft::down-arrow, WEffectChainPresetSelector#QuickEffectSelectorRight::down-arrow, WEffectChainPresetSelector#StemQuickEffectSelector::down-arrow { width: 9px; height: 14px; }
-#XfaderLabel { font-size: 9px; font-weight: bold; color: #6c6c6c; }
 #XfaderSides, #XfaderSide { background-color: transparent; border: none; margin: 0px; padding: 0px; qproperty-layoutAlignment: 'AlignHCenter'; }
 #PreviewTitle { font-weight: bold; }
 #PreviewArtist, #PreviewKey { color: #6c6c6c; padding-left: 1px; }
@@ -3789,3 +3788,6 @@ WBeatSpinBox, #spinBoxTransition, #spinBoxRecentDays { border: 1px solid rgba(0,
 WBeatSpinBox:focus, #spinBoxTransition:focus, #spinBoxRecentDays:focus { border: 1px solid #1d4fa8; }
 WBeatSpinBox::up-button, WBeatSpinBox::down-button, #spinBoxTransition::up-button, #spinBoxTransition::down-button, #spinBoxRecentDays::up-button, #spinBoxRecentDays::down-button { background-color: transparent; }
 WBeatSpinBox::up-button:pressed, WBeatSpinBox::down-button:pressed, #spinBoxTransition::up-button:pressed, #spinBoxTransition::down-button:pressed, #spinBoxRecentDays::up-button:pressed, #spinBoxRecentDays::down-button:pressed { background-color: #d9e1ee; border: none; }
+
+#VuMeterChannel_4Decks { margin: 6px 0px 6px 3px; }
+#MixerChannel_4Decks WEffectChainPresetSelector#QuickEffectSelectorLeft { margin: 0px 1px; }

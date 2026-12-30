@@ -992,11 +992,11 @@ WLibrarySidebar {
 }
 
 #TEST {
-  background-color: #f2c230;
+  background-color: #e39a2e;
 }
 
 #TEST1 {
-  background-color: #f2c230;
+  background-color: #e39a2e;
 }
 
 #TEST2 {
@@ -1035,10 +1035,10 @@ WLibrarySidebar {
   }
 
 #SET_COMPACT {
-  background-color: #f2c230;
+  background-color: #e39a2e;
   }
   #IS_COMPACT {
-    background-color: #f2c230;
+    background-color: #e39a2e;
   }
 
 #SET_MINI {
