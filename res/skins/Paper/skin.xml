@@ -203,7 +203,7 @@
       <SetVariable name="LoopColor">#f2c230</SetVariable>
       <SetVariable name="IntroOutroColor">#8a8a8a</SetVariable>
       <SetVariable name="PlayedOverlayColor">#a8efefef</SetVariable>
-      <SetVariable name="EndOfTrackColor">#e39a2e</SetVariable>
+      <SetVariable name="EndOfTrackColor">#c11f12</SetVariable>
       <SetVariable name="SlipBorderOutlineColor">#e39a2e</SetVariable>
       <SetVariable name="PassthroughLabelColor">#e39a2e</SetVariable>
       <SetVariable name="OverviewFontSizeDeck">13</SetVariable>

@@ -162,7 +162,7 @@
                           <ConfigKey><Variable name="Group"/>,track_loaded</ConfigKey>
                           <BindProperty>visible</BindProperty>
                         </Connection>
-                      </NumberPos>
+                      <Connection><ConfigKey><Variable name="Group"/>,end_of_track</ConfigKey><BindProperty>highlight</BindProperty></Connection></NumberPos>
                     </Children>
                   </WidgetGroup><!-- Title / PlayPos -->
 

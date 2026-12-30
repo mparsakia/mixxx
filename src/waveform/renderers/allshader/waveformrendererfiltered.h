@@ -7,8 +7,7 @@
 #include "track/beats.h"
 #include "util/class.h"
 #include "waveform/renderers/allshader/waveformrenderersignalbase.h"
-
-struct WaveformData;
+#include "waveform/waveform.h"
 
 namespace allshader {
 class WaveformRendererFiltered;
@@ -33,28 +32,36 @@ class allshader::WaveformRendererFiltered final
     // Bar mode, enabled by a skin that sets <BarPitch>. Both are in logical pixels.
     float m_barPitch{0.f};
     float m_barWidth{0.f};
-    // Stacked bars, enabled by a skin that sets <BarStackBackground>. The bars between the
-    // beats are blended with this color.
-    bool m_stackBars{false};
+    // The bars between the beats are blended with this color, <BarStackBackground>.
     QVector3D m_stackBackground;
+    // Highest and root mean square level of the bands in a slice of the track.
+    struct Level {
+        float peak[3]{};
+        float sustained[3]{};
+        // Level of the left and the right channel, relative to sustained.
+        float channel[2][3]{};
+    };
     // Positions are in visual frames.
     struct Bar {
         double start;
         double length;
         bool onBeat;
-        // Highest and root mean square level of the loudest band.
-        float peak;
-        float sustained;
-        // The same per band. Without the EQ for stacked bars, which apply it when drawing.
-        float bandPeak[3]{};
-        float bandSustained[3]{};
-        // Level of the left and the right channel, relative to bandSustained.
-        float channel[2][3]{};
-        // Height of the bands in a stacked bar. The unit is arbitrary.
-        float extent[3]{};
+    };
+    // The loud parts of the whole track. All bars are compared with this, so that the same
+    // level has the same height everywhere in the track.
+    struct Reference {
+        ConstWaveformPointer pWaveform;
+        int completion{0};
+        float peak[3]{};
+        float sustained[3]{};
+        float stack{0.f};
     };
     std::vector<Bar> m_bars;
+    Reference m_reference;
     bool preprocessInner();
+    void updateReference(const ConstWaveformPointer& pWaveform);
+    static Level measure(const WaveformData* data, int first, int stop);
+    float bandExtents(const Level& level, float (&extent)[3]) const;
     void addBars(const WaveformData* data,
             int visualFramesSize,
             double firstVisualFrame,

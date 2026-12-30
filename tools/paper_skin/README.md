@@ -18,11 +18,10 @@ Do not edit `res/skins/Paper` by hand, because the next run replaces it.
 
 Other skins opt in to these by setting the same elements, and look the same without them.
 
-- `<BarPitch>` and `<BarWidth>` in `<Visual>` draw the "Filtered" waveform as solid bars.
-  Bars follow the beatgrid: `<SignalLowColor>` is the bar on each beat, `<SignalMidColor>` the bars between.
-- `<BarStackBackground>` in `<Visual>` stacks the bands in these bars. Left goes up and right goes down, each with
-  low at the center, then mid, then high, in the `<Signal...Color>` of the band. The value is the color that bars
-  between the beats fade to.
+- `<BarPitch>` and `<BarWidth>` in `<Visual>` draw the "Filtered" waveform as solid bars that follow the beatgrid.
+  A bar stacks the bands: left goes up and right goes down, each with low at the center, then mid, then high, in
+  the `<Signal...Color>` of the band. The height is relative to the loud parts of the whole track.
+- `<BarStackBackground>` in `<Visual>` is the color that bars between the beats fade to.
 - `<BarPitch>` and `<BarWidth>` in `<Overview>` draw the overview as bars. `<BarStack>` stacks them in the same way.
 - `<OverviewBarPitch>` in `<Library>` draws the overview column as bars. It finds the sections of a track, and
   gives each one the `<Signal...Color>` of the band that leads it.

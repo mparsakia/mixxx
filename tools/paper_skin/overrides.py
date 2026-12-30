@@ -19,7 +19,7 @@ SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox=
 var = lambda n, v: (rf'(<SetVariable name="{n}">)[^<]*', rf'\g<1>{v}')
 put('skin.xml', [var('BgColorOverview_12', BG), var('BgColorOverview_34', BG), var('BgColorOverview_SamPre', BG), var('BgColorWaveform_12', WELL), var('BgColorWaveform_34', WELL),
     var('SignalColor_12', A), var('SignalColor_34', C), var('AxesColor', LINE), var('BeatColor', LINE), var('PlayPosColor', INK), var('CueColor', INK), var('LoopColor', ON),
-    var('IntroOutroColor', '#8a8a8a'), var('PlayedOverlayColor', '#a8e7e7e7'), var('EndOfTrackColor', '#e39a2e'), var('SlipBorderOutlineColor', '#e39a2e'),
+    var('IntroOutroColor', '#8a8a8a'), var('PlayedOverlayColor', '#a8e7e7e7'), var('EndOfTrackColor', '#c11f12'), var('SlipBorderOutlineColor', '#e39a2e'),
     var('BarBgColor', '#c4c4c4'), var('BarColorVolume', '#8a8a8a'), var('BarColorCrossfader', '#8a8a8a'), var('BarColorPitch', '#8a8a8a'),
     var('ArcColorEq', SOFT), var('ArcColorGain', SOFT), var('ArcColorFx12Quick', A), var('ArcColorFx34', C), var('ArcColorFxParameter', SOFT), var('ArcColorGainLow', '#8a8a8a'), var('ArcColorMstBal', SOFT), var('ArcColorFxMix', SOFT)])
 
@@ -36,7 +36,7 @@ mix = lambda c, bg, k: '#' + ''.join(f'{round(int(c[i:i + 2], 16) * k + int(bg[i
 # are the same on every deck, because the position already tells which deck a waveform is.
 LOW, MID, HIGH, BADGE = '#2456c4', '#f0973a', '#2fb0a8', '#3a3f4a'
 LANE = ''.join(f'<Signal{p}{k}Color>{c}</Signal{p}{k}Color>' for p in ('', 'RGB') for k, c in (('High', HIGH), ('Mid', MID), ('Low', LOW)))
-put('waveform.xml', [(empty, LANE + '<BarPitch>12.5</BarPitch><BarWidth>7</BarWidth><BarStackBackground>#efefef</BarStackBackground>'), (r'<SignalColor><Variable name="SignalColor"/></SignalColor>', f'<SignalColor>{LINE}</SignalColor>'),
+put('waveform.xml', [(empty, LANE + '<BarPitch>6.25</BarPitch><BarWidth>3.75</BarWidth><BarStackBackground>#efefef</BarStackBackground>'), (r'<SignalColor><Variable name="SignalColor"/></SignalColor>', f'<SignalColor>{LINE}</SignalColor>'),
     (r'skin:/classic/style/mark_\w+\.svg', ''),
     (r'(<ObjectName>WaveformBox<Variable name="ChanNum"/></ObjectName>.*?<Children>)', r'\1<Label><ObjectName>DeckBadge<Variable name="ChanNum"/></ObjectName><Size>30f,28f</Size><Text><Variable name="DeckLetter"/></Text><Alignment>center</Alignment></Label>')])
 s = open(f'{OUT}/waveforms_container.xml').read()
@@ -876,5 +876,18 @@ s = open(p).read()
 s += """
 #VuMeterChannel_4Decks { margin: 6px 0px 6px 3px; }
 #MixerChannel_4Decks WEffectChainPresetSelector#QuickEffectSelectorLeft { margin: 0px 1px; }
+"""
+open(p, 'w').write(s)
+
+# --- track time: darker, and red when the track is about to end --------------------------------
+WARN = '<Connection><ConfigKey><Variable name="Group"/>,end_of_track</ConfigKey><BindProperty>highlight</BindProperty></Connection>'
+for f in ('decks/row_2_3_TitleArtistTime.xml', 'decks/row_2_3_TitleArtistTime_compact.xml', 'decks/deck_mini.xml'):
+    s = open(f'{OUT}/{f}').read()
+    s, n = re.subn(r'(<NumberPos>(?:(?!</NumberPos>).)*?)(</NumberPos>)', rf'\1{WARN}\2', s, flags=re.S); assert n == 1, f
+    write(f, s)
+s = open(p).read()
+s += f"""
+WNumberPos#PlayPositionText, WNumberPos#PlayPositionTextSmall {{ color: {INK}; font-weight: 600; }}
+WNumberPos#PlayPositionText[highlight="1"], WNumberPos#PlayPositionTextSmall[highlight="1"] {{ color: {RED}; }}
 """
 open(p, 'w').write(s)

@@ -3791,3 +3791,6 @@ WBeatSpinBox::up-button:pressed, WBeatSpinBox::down-button:pressed, #spinBoxTran
 
 #VuMeterChannel_4Decks { margin: 6px 0px 6px 3px; }
 #MixerChannel_4Decks WEffectChainPresetSelector#QuickEffectSelectorLeft { margin: 0px 1px; }
+
+WNumberPos#PlayPositionText, WNumberPos#PlayPositionTextSmall { color: #1e1e1e; font-weight: 600; }
+WNumberPos#PlayPositionText[highlight="1"], WNumberPos#PlayPositionTextSmall[highlight="1"] { color: #c11f12; }

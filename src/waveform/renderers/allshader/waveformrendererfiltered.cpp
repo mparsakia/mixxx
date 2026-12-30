@@ -33,7 +33,6 @@ void WaveformRendererFiltered::onSetup(const QDomNode& node) {
     m_barWidth = width > 0.f ? math_min(width, m_barPitch) : m_barPitch * 0.6f;
     const QColor background(
             node.firstChildElement(QStringLiteral("BarStackBackground")).text().trimmed());
-    m_stackBars = background.isValid();
     m_stackBackground = QVector3D(static_cast<float>(background.redF()),
             static_cast<float>(background.greenF()),
             static_cast<float>(background.blueF()));
@@ -131,6 +130,7 @@ bool WaveformRendererFiltered::preprocessInner() {
     }
 
     if (m_barPitch > 0.f) {
+        updateReference(waveform);
         addBars(data,
                 visualFramesSize,
                 firstVisualFrame,
@@ -231,22 +231,123 @@ bool WaveformRendererFiltered::preprocessInner() {
     return true;
 }
 
+WaveformRendererFiltered::Level WaveformRendererFiltered::measure(
+        const WaveformData* data, int first, int stop) {
+    Level level;
+    float energy[3]{};
+    float channelEnergy[2][3]{};
+    for (int i = first; i < stop; ++i) {
+        for (int band = 0; band < 3; ++band) {
+            float loudest = 0.f;
+            for (int channel = 0; channel < 2; ++channel) {
+                const auto& filtered = data[i * 2 + channel].filtered;
+                const float value = static_cast<float>(
+                        band == 0 ? filtered.low : (band == 1 ? filtered.mid : filtered.high));
+                channelEnergy[channel][band] += value * value;
+                loudest = math_max(loudest, value);
+            }
+            energy[band] += loudest * loudest;
+            level.peak[band] = math_max(level.peak[band], loudest);
+        }
+    }
+    for (int band = 0; band < 3; ++band) {
+        level.sustained[band] = std::sqrt(energy[band] / math_max(1, stop - first));
+        for (int channel = 0; energy[band] > 0.f && channel < 2; ++channel) {
+            level.channel[channel][band] =
+                    std::sqrt(channelEnergy[channel][band] / energy[band]);
+        }
+    }
+    return level;
+}
+
+// Measures the whole track once. While the track is analyzed this repeats every few percent.
+void WaveformRendererFiltered::updateReference(const ConstWaveformPointer& pWaveform) {
+    const int dataSize = pWaveform->getDataSize();
+    const int completion = pWaveform->getCompletion();
+    if (m_reference.pWaveform == pWaveform &&
+            (completion == m_reference.completion ||
+                    (completion < dataSize - 2 &&
+                            completion - m_reference.completion < dataSize / 50))) {
+        return;
+    }
+    m_reference = {};
+    m_reference.pWaveform = pWaveform;
+    m_reference.completion = completion;
+
+    // The analyzer stores 441 frames per second. This is about the length of a sixteenth note.
+    constexpr int kSliceFrames = 53;
+    std::vector<Level> levels;
+    const int visualFramesSize = dataSize / 2;
+    levels.reserve(visualFramesSize / kSliceFrames + 1);
+    for (int first = 0; first + kSliceFrames <= visualFramesSize; first += kSliceFrames) {
+        const Level level = measure(pWaveform->data(), first, first + kSliceFrames);
+        // Silence and parts that are not analyzed yet say nothing about the track.
+        if (std::max({level.peak[0], level.peak[1], level.peak[2]}) > 0.f) {
+            levels.push_back(level);
+        }
+    }
+    if (levels.empty()) {
+        return;
+    }
+    // A percentile instead of the maximum, so that one loud hit does not shrink the track.
+    std::vector<float> values(levels.size());
+    const auto loudPart = [&](const auto& valueOf) {
+        std::transform(levels.cbegin(), levels.cend(), values.begin(), valueOf);
+        const auto it = values.begin() + static_cast<int>((values.size() - 1) * 0.98);
+        std::nth_element(values.begin(), it, values.end());
+        return *it;
+    };
+    for (int band = 0; band < 3; ++band) {
+        m_reference.peak[band] =
+                loudPart([band](const Level& level) { return level.peak[band]; });
+        m_reference.sustained[band] =
+                loudPart([band](const Level& level) { return level.sustained[band]; });
+    }
+    m_reference.stack = loudPart([this](const Level& level) {
+        float extent[3];
+        return bandExtents(level, extent);
+    });
+}
+
+// Calculates how far each band reaches in a stacked bar, and returns the sum. The unit is
+// arbitrary.
+//
+// Each band is compared with itself, because highs are too quiet to be visible next to the
+// bass. The boost limits this, so that a nearly silent band stays small. The height uses the
+// peak and the sustained level, because a kick is strong in both, while a click has only the
+// first and a pad only the second.
+float WaveformRendererFiltered::bandExtents(const Level& level, float (&extent)[3]) const {
+    constexpr float kBoost[3]{1.f, 2.f, 4.f};
+    // Size of the bands relative to each other.
+    constexpr float kExtent[3]{0.42f, 0.34f, 0.2f};
+    constexpr float kContrast = 1.0f;
+    const float loudestBand = std::max({m_reference.sustained[0],
+            m_reference.sustained[1],
+            m_reference.sustained[2]});
+    float sum = 0.f;
+    for (int band = 0; band < 3; ++band) {
+        extent[band] = 0.f;
+        if (m_reference.peak[band] > 0.f && m_reference.sustained[band] > 0.f) {
+            const float relative = math_min(1.f, level.peak[band] / m_reference.peak[band]) *
+                    math_min(1.f, level.sustained[band] / m_reference.sustained[band]);
+            extent[band] = kExtent[band] * std::pow(relative, kContrast) *
+                    math_min(1.f, m_reference.sustained[band] / loudestBand * kBoost[band]);
+        }
+        sum += extent[band];
+    }
+    return sum;
+}
+
 // Draws one solid bar per slice of the track, instead of one line per pixel.
 //
-// Every beat is cut into the same number of slices, so a bar starts exactly on each
-// beat. That bar gets the low color and the bars up to the next beat get the mid color.
-// Decks that are in sync therefore show their beat bars in the same column.
-// Without a beatgrid the slices have a fixed length and all bars get the
-// low color.
+// Every beat is cut into the same number of slices, so a bar starts exactly on each beat.
+// Decks that are in sync therefore show their beat bars in the same column. The bars between
+// the beats are paler. Without a beatgrid the slices have a fixed length and all bars look
+// the same.
 //
-// Stacked bars show the bands and the channels: left goes up from the center and right goes
+// The bars show the bands and the channels: left goes up from the center and right goes
 // down, each with low at the center, then mid, then high. A band shrinks with its EQ, so a
-// killed band disappears. Bars between the beats are paler.
-//
-// Mastered music is loud throughout, so bars that show the plain peak are almost equally
-// high. The height is therefore stretched relative to the loudest bar nearby. It uses the
-// peak and the sustained level, because a kick is strong in both, while a click has only
-// the first and a pad only the second.
+// killed band disappears.
 void WaveformRendererFiltered::addBars(const WaveformData* data,
         int visualFramesSize,
         double firstVisualFrame,
@@ -256,14 +357,9 @@ void WaveformRendererFiltered::addBars(const WaveformData* data,
         const float (&bandGain)[3],
         const QVector3D (&bandColor)[3],
         const mixxx::BeatsPointer& pBeats) {
-    // Number of bars on each side that a bar is compared with. At the default zoom these
-    // are four beats.
-    constexpr int kNeighborBars = 16;
     const double targetFrames = math_max(1.0, m_barPitch * visualFramesPerPixel);
-    // Bars outside of the view are needed for the comparison. Otherwise the height of a
-    // bar would change while it scrolls in. No slice is longer than twice the target.
-    // Stacked bars need twice as many, because they are compared in two steps.
-    const double margin = kNeighborBars * (m_stackBars ? 4 : 2) * targetFrames;
+    // No slice is longer than twice the target.
+    const double margin = 2 * targetFrames;
     const double firstNeededFrame = firstVisualFrame - margin;
     const double lastNeededFrame = firstVisualFrame +
             m_pWaveformRenderer->getLength() * visualFramesPerPixel + margin;
@@ -277,7 +373,7 @@ void WaveformRendererFiltered::addBars(const WaveformData* data,
             if (sliceStart + sliceLength > math_max(0.0, firstNeededFrame) &&
                     sliceStart < math_min(lastNeededFrame,
                                          static_cast<double>(visualFramesSize))) {
-                m_bars.push_back({sliceStart, sliceLength, startsOnBeat && i == 0, 0.f, 0.f});
+                m_bars.push_back({sliceStart, sliceLength, startsOnBeat && i == 0});
             }
         }
     };
@@ -325,113 +421,31 @@ void WaveformRendererFiltered::addBars(const WaveformData* data,
         }
     }
 
-    for (Bar& bar : m_bars) {
-        float peak[3]{};
-        float energy[3]{};
-        float channelEnergy[2][3]{};
-        const int first = math_max(0, static_cast<int>(std::lround(bar.start)));
-        const int stop = math_min(visualFramesSize,
-                math_max(first + 1, static_cast<int>(std::lround(bar.start + bar.length))));
-        for (int i = first; i < stop; ++i) {
-            const auto& left = data[i * 2].filtered;
-            const auto& right = data[i * 2 + 1].filtered;
-            const float level[3]{
-                    static_cast<float>(math_max(left.low, right.low)),
-                    static_cast<float>(math_max(left.mid, right.mid)),
-                    static_cast<float>(math_max(left.high, right.high))};
-            for (int band = 0; band < 3; ++band) {
-                peak[band] = math_max(peak[band], level[band]);
-                energy[band] += level[band] * level[band];
-            }
-            const float channelLevel[2][3]{
-                    {static_cast<float>(left.low),
-                            static_cast<float>(left.mid),
-                            static_cast<float>(left.high)},
-                    {static_cast<float>(right.low),
-                            static_cast<float>(right.mid),
-                            static_cast<float>(right.high)}};
-            for (int channel = 0; channel < 2; ++channel) {
-                for (int band = 0; band < 3; ++band) {
-                    channelEnergy[channel][band] +=
-                            channelLevel[channel][band] * channelLevel[channel][band];
-                }
-            }
-        }
-        for (int band = 0; band < 3; ++band) {
-            const float gain = m_stackBars ? 1.f : bandGain[band];
-            bar.bandPeak[band] = peak[band] * gain;
-            bar.bandSustained[band] =
-                    std::sqrt(energy[band] / math_max(1, stop - first)) * gain;
-            bar.peak = math_max(bar.peak, bar.bandPeak[band]);
-            bar.sustained = math_max(bar.sustained, bar.bandSustained[band]);
-            for (int channel = 0; channel < 2; ++channel) {
-                bar.channel[channel][band] = energy[band] > 0.f
-                        ? std::sqrt(channelEnergy[channel][band] / energy[band])
-                        : 0.f;
-            }
-        }
-    }
-
     constexpr int kNumVerticesPerRectangle = 6;
-    constexpr float kMinHalfHeight = 1.5f;
-    constexpr float kContrast = 1.2f;
-    const int numBars = static_cast<int>(m_bars.size());
-
-    // Each band is compared with itself, because highs are too quiet to be visible next to
-    // the bass. The boost limits this, so that a nearly silent band stays small.
-    for (int n = 0; m_stackBars && n < numBars; ++n) {
-        constexpr float kBoost[3]{1.f, 2.f, 4.f};
-        // Size of the bands relative to each other.
-        constexpr float kExtent[3]{0.42f, 0.34f, 0.2f};
-        float loudestPeak[3]{};
-        float loudestSustained[3]{};
-        const int lastNeighbor = math_min(numBars - 1, n + kNeighborBars);
-        for (int k = math_max(0, n - kNeighborBars); k <= lastNeighbor; ++k) {
-            for (int band = 0; band < 3; ++band) {
-                loudestPeak[band] = math_max(loudestPeak[band], m_bars[k].bandPeak[band]);
-                loudestSustained[band] =
-                        math_max(loudestSustained[band], m_bars[k].bandSustained[band]);
-            }
-        }
-        const float loudestBand =
-                math_max3(loudestSustained[0], loudestSustained[1], loudestSustained[2]);
-        Bar& bar = m_bars[n];
-        for (int band = 0; band < 3; ++band) {
-            if (loudestPeak[band] > 0.f && loudestSustained[band] > 0.f) {
-                const float relative = bar.bandPeak[band] / loudestPeak[band] *
-                        (bar.bandSustained[band] / loudestSustained[band]);
-                bar.extent[band] = kExtent[band] * std::pow(relative, kContrast) *
-                        math_min(1.f, loudestSustained[band] / loudestBand * kBoost[band]);
-            }
-        }
-    }
-
+    constexpr int kNumRectanglesPerBar = 6;
     geometry().setDrawingMode(Geometry::DrawingMode::Triangles);
-    geometry().allocate(kNumVerticesPerRectangle * static_cast<int>(m_bars.size()) *
-            (m_stackBars ? 6 : 1));
+    geometry().allocate(kNumVerticesPerRectangle * kNumRectanglesPerBar *
+            static_cast<int>(m_bars.size()));
     markDirtyGeometry();
     RGBVertexUpdater vertexUpdater{geometry().vertexDataAs<Geometry::RGBColoredPoint2D>()};
 
+    // The loud parts of the track fill the lane. The EQ does not count for that, so that the
+    // other bands keep their size when one is turned down.
+    constexpr float kFullHeight = 0.94f;
+    constexpr float kOffBeatStrength = 0.62f;
+    const float loudestPeak = std::max(
+            {m_reference.peak[0], m_reference.peak[1], m_reference.peak[2]});
+    const float fullHeight = kFullHeight * math_min(halfBreadth, heightFactor * loudestPeak);
     const double devicePixelRatio = m_pWaveformRenderer->getDevicePixelRatio();
-    for (int n = 0; n < numBars; ++n) {
-        const Bar& bar = m_bars[n];
-        float loudestPeak = 0.f;
-        float loudestSustained = 0.f;
-        float highestStack = 0.f;
-        const int lastNeighbor = math_min(numBars - 1, n + kNeighborBars);
-        for (int k = math_max(0, n - kNeighborBars); k <= lastNeighbor; ++k) {
-            loudestPeak = math_max(loudestPeak, m_bars[k].peak);
-            loudestSustained = math_max(loudestSustained, m_bars[k].sustained);
-            const float(&neighbor)[3] = m_bars[k].extent;
-            highestStack = math_max(highestStack, neighbor[0] + neighbor[1] + neighbor[2]);
-        }
-        float height = kMinHalfHeight;
-        if (loudestPeak > 0.f && loudestSustained > 0.f) {
-            const float relative =
-                    bar.peak / loudestPeak * (bar.sustained / loudestSustained);
-            height = math_max(height,
-                    heightFactor * loudestPeak * std::pow(relative, kContrast));
-        }
+    for (const Bar& bar : m_bars) {
+        const int first = math_max(0, static_cast<int>(std::lround(bar.start)));
+        const int stop = math_min(visualFramesSize,
+                math_max(first + 1, static_cast<int>(std::lround(bar.start + bar.length))));
+        const Level level = measure(data, first, stop);
+        float extent[3];
+        // A bar above the reference ends at the full height.
+        const float stack = math_max(m_reference.stack, bandExtents(level, extent));
+        const float scale = stack > 0.f ? fullHeight / stack : 0.f;
 
         // Snap to device pixels, so that all bars are equally wide and sharp.
         const double x = (bar.start - firstVisualFrame) / visualFramesPerPixel;
@@ -439,41 +453,21 @@ void WaveformRendererFiltered::addBars(const WaveformData* data,
                 bar.length / visualFramesPerPixel * m_barWidth / m_barPitch;
         const float left = static_cast<float>(
                 std::round(x * devicePixelRatio) / devicePixelRatio);
-        const float width = static_cast<float>(
-                math_max(1.0, std::round(barWidth * devicePixelRatio)) / devicePixelRatio);
-        if (!m_stackBars) {
-            vertexUpdater.addRectangle({left, halfBreadth - height},
-                    {left + width, halfBreadth + height},
-                    bandColor[bar.onBeat ? 0 : 1]);
-            continue;
-        }
-
-        // The highest stack nearby fills the channel. The EQ does not count for that, so that
-        // the other bands keep their size when one is turned down.
-        constexpr float kFullHeight = 0.94f;
-        constexpr float kOffBeatStrength = 0.62f;
-        const float scale = highestStack > 0.f
-                ? kFullHeight * math_min(halfBreadth, heightFactor * loudestPeak) / highestStack
-                : 0.f;
-        float extent[3];
-        QVector3D color[3];
-        for (int band = 0; band < 3; ++band) {
-            extent[band] = bar.extent[band] * scale * bandGain[band];
-            color[band] = bar.onBeat
-                    ? bandColor[band]
-                    : bandColor[band] * kOffBeatStrength +
-                            m_stackBackground * (1.f - kOffBeatStrength);
-        }
-        const float right = left + width;
+        const float right = left +
+                static_cast<float>(math_max(1.0, std::round(barWidth * devicePixelRatio)) /
+                        devicePixelRatio);
         for (int channel = 0; channel < 2; ++channel) {
             const float direction = channel == 0 ? -1.f : 1.f;
             float inner = halfBreadth;
             for (int band = 0; band < 3; ++band) {
-                const float outer =
-                        inner + direction * extent[band] * bar.channel[channel][band];
+                const float outer = inner +
+                        direction * extent[band] * scale * bandGain[band] *
+                                level.channel[channel][band];
                 vertexUpdater.addRectangle({left, math_min(inner, outer)},
                         {right, math_max(inner, outer)},
-                        color[band]);
+                        bar.onBeat ? bandColor[band]
+                                   : bandColor[band] * kOffBeatStrength +
+                                        m_stackBackground * (1.f - kOffBeatStrength));
                 inner = outer;
             }
         }
