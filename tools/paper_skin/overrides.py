@@ -587,8 +587,10 @@ def assign(active, slots, w):
     for i, k in enumerate(slots):
         lit = k == active
         if lit:
-            b += f'<rect x="{i * sw + 2}" y="4" width="{sw - 4}" height="22" rx="5" fill="{ON}"/>'
-        b += f'<path transform="translate({i * sw + sw / 2} 15) scale(1.05)" d="{glyph[k]}" fill="none" stroke="{INK if lit else "#8c8c8c"}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+            # The middle has no effect on the sound, so only L and R stand out.
+            fill = ON if k != '-' else '#d6d6d6' if len(slots) > 1 else KEY
+            b += f'<rect x="{i * sw + 2}" y="4" width="{sw - 4}" height="22" rx="5" fill="{fill}"/>'
+        b += f'<path transform="translate({i * sw + sw / 2} 15) scale(1.05)" d="{glyph[k]}" fill="none" stroke="{INK if lit and slots != "-" else "#8c8c8c"}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
     return SVG.format(w=w, h=h, b=b)
 for side, k in (('left', 'L'), ('mid', '-'), ('right', 'R')):
     for kind in ('default', 'warning'):
