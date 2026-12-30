@@ -388,15 +388,15 @@ rings = ''.join(f'<circle cx="50" cy="50" r="{r}" fill="none" stroke="{GROOVE}" 
 write('paper/style/spinny_bg.svg', SVG.format(w=100, h=100, b=f'<rect width="100" height="100" fill="{PANEL}"/><circle cx="50" cy="50" r="46.5" fill="{DISC}" stroke="#bdbdbd" stroke-width="1.8"/>{rings}<circle cx="50" cy="50" r="16" fill="#f7f7f7" stroke="#c6c6c6" stroke-width="1"/>'))
 for f in ('spinny_mask_12.svg', 'spinny_mask_34.svg'):
     write(f'paper/style/{f}', SVG.format(w=100, h=100, b=f'<path fill-rule="evenodd" fill="{PANEL}" d="M0 0H100V100H0ZM50 1.5A48.5 48.5 0 1 0 50 98.5A48.5 48.5 0 1 0 50 1.5Z"/><circle cx="50" cy="50" r="2.6" fill="#8a8a8a"/>'))
-# The needle has to stand out from the vinyl and from any cover art, so it has a light outline
+# The needle has to stand out from the vinyl and from any cover art, so it has a dark outline
 # and a soft shadow. Qt draws no blur filters, so the shadow is a stack of translucent outlines.
 def needle(c):
     pill = lambda grow, fill, extra='': f'<rect x="{51.7 - grow:g}" y="{6.7 - grow:g}" width="{6.6 + 2 * grow:g}" height="{32.6 + 2 * grow:g}" rx="{3.3 + grow:g}" fill="{fill}"{extra}/>'
     shadow = ''.join(pill(g, '#000000', ' fill-opacity=".11"') for g in (4.4, 3.7, 3, 2.3))
-    return SVG.format(w=110, h=110, b=shadow + pill(1.6, '#ffffff') + pill(0, c))
-IDLE = '#747474'
+    return SVG.format(w=110, h=110, b=shadow + pill(1.3, '#2b2b2b') + pill(0, c))
+IDLE = '#9a9a9a'
 write('paper/style/spinny_indicator.svg', needle(IDLE))
-write('paper/style/spinny_indicator_playing.svg', needle(PLAY))
+write('paper/style/spinny_indicator_playing.svg', needle('#ffffff'))
 write('paper/style/spinny_indicator_ghost.svg', needle('#e39a2e'))
 for root, _, files in os.walk(OUT):
     for f in files:
@@ -744,3 +744,9 @@ WTrackTableView, WLibraryTableView {{ gridline-color: {ROW_LINE}; }}
 QTableView::item {{ border-bottom: 1px solid {ROW_LINE}; }}
 """
 open(p, 'w').write(s)
+
+# --- library: the overview column shows the sections of a track, in the color of the leading band
+s = open(f'{OUT}/library.xml').read()
+i, j = s.index('<Library>'), s.index('</Library>')
+s = s[:i] + re.sub(r'(?:<Signal(?:RGB)?(?:High|Mid|Low)Color>[^<]*</Signal(?:RGB)?(?:High|Mid|Low)Color>)+', LANE + '<OverviewBarPitch>3</OverviewBarPitch>', s[i:j], count=1) + s[j:]
+write('library.xml', s)

@@ -57,6 +57,7 @@ class OverviewDelegate : public TableItemDelegate {
     bool m_inhibitLazyLoading;
     parented_ptr<ControlProxy> m_pTypeControl;
     WaveformSignalColors m_signalColors;
+    double m_barPitch{0.0};
 
     mutable QSet<TrackId> m_cacheMissIds;
 };

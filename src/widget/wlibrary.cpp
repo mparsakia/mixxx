@@ -35,6 +35,7 @@ void WLibrary::setup(const QDomNode& node, const SkinContext& context) {
             kMaxTrackTableBackgroundColorOpacity);
 
     m_overviewSignalColors.setup(node, context);
+    m_overviewBarPitch = math_max(0.0, context.selectDouble(node, "OverviewBarPitch"));
 }
 void WLibrary::setFeaturePageFont(const QFont& font) {
     for (int i = 0; i < count(); ++i) {

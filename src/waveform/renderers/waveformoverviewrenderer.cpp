@@ -1,12 +1,178 @@
 #include "waveformoverviewrenderer.h"
 
 #include <QPainter>
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <limits>
+#include <vector>
 
 #include "util/math.h"
 #include "util/timer.h"
 #include "waveform/renderers/waveformsignalcolors.h"
 
+namespace {
+
+constexpr int kNumBands = 3;
+using Levels = std::array<double, kNumBands>;
+
+/// Average level of each band in numSlices equal parts of the track
+std::vector<Levels> averageLevels(const Waveform& waveform, int numSlices) {
+    const int numFrames = waveform.getDataSize() / 2;
+    std::vector<Levels> slices(numSlices);
+    for (int slice = 0; slice < numSlices; ++slice) {
+        const int first = static_cast<int>(static_cast<qint64>(slice) * numFrames / numSlices);
+        const int stop = math_clamp(
+                static_cast<int>(static_cast<qint64>(slice + 1) * numFrames / numSlices),
+                first + 1,
+                math_max(first + 1, numFrames));
+        Levels& levels = slices[slice];
+        levels.fill(0.0);
+        for (int i = 2 * first; i < 2 * stop; i += 2) {
+            levels[0] += math_max(waveform.getLow(i), waveform.getLow(i + 1));
+            levels[1] += math_max(waveform.getMid(i), waveform.getMid(i + 1));
+            levels[2] += math_max(waveform.getHigh(i), waveform.getHigh(i + 1));
+        }
+        for (double& level : levels) {
+            level /= stop - first;
+        }
+    }
+    return slices;
+}
+
+/// Finds the sections of a track. Returns the first slice of each section, and the number
+/// of slices at the end.
+///
+/// The best split has the least variance inside of the sections, plus a fixed cost for each
+/// section. So a section starts only where the sound changes enough to be worth that cost.
+std::vector<int> findSections(const std::vector<Levels>& slices) {
+    constexpr int kMinLength = 4;
+    constexpr double kCost = 0.45;
+    // Relative to the loudest band. Keeps the noise of a nearly silent band from counting.
+    constexpr Levels kMinRange{0.01, 0.25, 0.15};
+
+    const int numSlices = static_cast<int>(slices.size());
+    Levels range{};
+    for (const Levels& levels : slices) {
+        for (int band = 0; band < kNumBands; ++band) {
+            range[band] = math_max(range[band], levels[band]);
+        }
+    }
+    const double loudest = *std::max_element(range.begin(), range.end());
+    if (loudest <= 0.0 || numSlices < kMinLength) {
+        return {0, numSlices};
+    }
+    // Running sums give the variance of any section without another loop.
+    std::vector<Levels> sum(numSlices + 1, Levels{});
+    std::vector<double> sumOfSquares(numSlices + 1, 0.0);
+    for (int i = 0; i < numSlices; ++i) {
+        sumOfSquares[i + 1] = sumOfSquares[i];
+        for (int band = 0; band < kNumBands; ++band) {
+            const double level =
+                    slices[i][band] / math_max(range[band], kMinRange[band] * loudest);
+            sum[i + 1][band] = sum[i][band] + level;
+            sumOfSquares[i + 1] += level * level;
+        }
+    }
+    std::vector<double> best(numSlices + 1, std::numeric_limits<double>::max());
+    std::vector<int> start(numSlices + 1, 0);
+    best[0] = 0.0;
+    for (int stop = kMinLength; stop <= numSlices; ++stop) {
+        for (int first = 0; first <= stop - kMinLength; ++first) {
+            if (best[first] == std::numeric_limits<double>::max()) {
+                continue;
+            }
+            double cost = best[first] + kCost + sumOfSquares[stop] - sumOfSquares[first];
+            for (int band = 0; band < kNumBands; ++band) {
+                const double total = sum[stop][band] - sum[first][band];
+                cost -= total * total / (stop - first);
+            }
+            if (cost < best[stop]) {
+                best[stop] = cost;
+                start[stop] = first;
+            }
+        }
+    }
+    std::vector<int> sections{numSlices};
+    while (sections.back() > 0) {
+        sections.push_back(start[sections.back()]);
+    }
+    std::reverse(sections.begin(), sections.end());
+    return sections;
+}
+
+} // anonymous namespace
+
 namespace waveformOverviewRenderer {
+
+QImage renderSections(ConstWaveformPointer pWaveform,
+        const WaveformSignalColors& signalColors,
+        QSize size,
+        int barPitch) {
+    if (pWaveform->getDataSize() < 2 || size.isEmpty() || barPitch < 2) {
+        return QImage();
+    }
+    QImage image(size, QImage::Format_ARGB32_Premultiplied);
+    image.fill(Qt::transparent);
+
+    const int margin = barPitch;
+    const int numBars = (size.width() - 2 * margin) / barPitch;
+    const int fullHeight = size.height() - 2 * margin;
+    if (numBars < 1 || fullHeight < 1) {
+        return image;
+    }
+
+    // The sections do not depend on the width of the column.
+    constexpr int kNumSlices = 96;
+    const std::vector<Levels> slices = averageLevels(*pWaveform, kNumSlices);
+    const std::vector<int> sections = findSections(slices);
+
+    // Low is the loudest band of nearly all music. These weights make up for that, so that
+    // the leading band is the one that is strong for its kind.
+    constexpr Levels kWeight{1.0, 1.4, 3.0};
+    const QColor colors[kNumBands]{signalColors.getLowColor(),
+            signalColors.getMidColor(),
+            signalColors.getHighColor()};
+    std::vector<int> leadingBand(kNumSlices, 0);
+    for (std::size_t section = 1; section < sections.size(); ++section) {
+        Levels total{};
+        for (int slice = sections[section - 1]; slice < sections[section]; ++slice) {
+            for (int band = 0; band < kNumBands; ++band) {
+                total[band] += slices[slice][band] * kWeight[band];
+            }
+        }
+        const auto leading = std::distance(
+                total.begin(), std::max_element(total.begin(), total.end()));
+        std::fill(leadingBand.begin() + sections[section - 1],
+                leadingBand.begin() + sections[section],
+                static_cast<int>(leading));
+    }
+
+    const std::vector<Levels> bars = averageLevels(*pWaveform, numBars);
+    double loudest = 0.0;
+    for (const Levels& bar : bars) {
+        loudest = std::max({loudest, bar[0], bar[1], bar[2]});
+    }
+    if (loudest <= 0.0) {
+        return image;
+    }
+    // Loudness varies little in modern music. The exponent makes the changes visible.
+    constexpr double kContrast = 1.5;
+    const int barWidth = math_max(1, barPitch * 2 / 3);
+    QPainter painter(&image);
+    for (int bar = 0; bar < numBars; ++bar) {
+        const double level = *std::max_element(bars[bar].begin(), bars[bar].end()) / loudest;
+        const int height = math_max(1,
+                static_cast<int>(std::lround(std::pow(level, kContrast) * fullHeight)));
+        const int slice = (2 * bar + 1) * kNumSlices / (2 * numBars);
+        painter.fillRect(margin + bar * barPitch,
+                margin + fullHeight - height,
+                barWidth,
+                height,
+                colors[leadingBand[slice]]);
+    }
+    return image;
+}
 
 QImage render(ConstWaveformPointer pWaveform,
         mixxx::OverviewType type,

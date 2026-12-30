@@ -47,6 +47,7 @@ OverviewDelegate::OverviewDelegate(QTableView* pTableView)
     WLibrary* pLibrary = findLibraryWidgetParent(pTableView);
     if (pLibrary) {
         m_signalColors = pLibrary->getOverviewSignalColors();
+        m_barPitch = pLibrary->getOverviewBarPitch();
     }
 
     connect(m_pCache,
@@ -145,10 +146,12 @@ void OverviewDelegate::paintItem(QPainter* painter,
         const QModelIndex& index) const {
     const TrackId trackId(m_pTrackModel->getTrackId(index));
     const double scaleFactor = m_pTableView->devicePixelRatioF();
+    const int barPitch = static_cast<int>(std::lround(m_barPitch * scaleFactor));
     QPixmap pixmap = m_pCache->requestCachedOverview(m_type,
             trackId,
             this,
-            option.rect.size() * scaleFactor);
+            option.rect.size() * scaleFactor,
+            barPitch);
     if (pixmap.isNull()) {
         // Cache miss
         if (m_inhibitLazyLoading) {
@@ -161,7 +164,8 @@ void OverviewDelegate::paintItem(QPainter* painter,
                     m_signalColors,
                     trackId,
                     this,
-                    option.rect.size() * scaleFactor);
+                    option.rect.size() * scaleFactor,
+                    barPitch);
         }
         paintItemBackground(painter, option, index);
     } else {

@@ -83,7 +83,7 @@
               <!-- Library Table-->
               <Library>
                 <ShowButtonText>false</ShowButtonText>
-                <TrackTableBackgroundColorOpacity>0.175</TrackTableBackgroundColorOpacity><SignalHighColor>#1e1e1e</SignalHighColor><SignalMidColor>#1d4fa8</SignalMidColor><SignalLowColor>#1d4fa8</SignalLowColor><SignalRGBHighColor>#1e1e1e</SignalRGBHighColor><SignalRGBMidColor>#1d4fa8</SignalRGBMidColor><SignalRGBLowColor>#1d4fa8</SignalRGBLowColor>
+                <TrackTableBackgroundColorOpacity>0.175</TrackTableBackgroundColorOpacity><SignalHighColor>#2fb0a8</SignalHighColor><SignalMidColor>#f0973a</SignalMidColor><SignalLowColor>#2456c4</SignalLowColor><SignalRGBHighColor>#2fb0a8</SignalRGBHighColor><SignalRGBMidColor>#f0973a</SignalRGBMidColor><SignalRGBLowColor>#2456c4</SignalRGBLowColor><OverviewBarPitch>3</OverviewBarPitch>
                 <!-- Colors for the render modes of the Overview column -->
                 <!-- For the overview column we only set the signal color,
                      other colors are the defaults. -->

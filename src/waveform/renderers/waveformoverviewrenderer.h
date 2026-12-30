@@ -6,6 +6,7 @@
 #include "waveform/waveform.h"
 
 class QPainter;
+class QSize;
 class WaveformSignalColors;
 
 namespace waveformOverviewRenderer {
@@ -15,6 +16,14 @@ QImage render(ConstWaveformPointer pWaveform,
         mixxx::OverviewType type,
         const WaveformSignalColors& signalColors,
         bool mono = false);
+
+/// Draws the track as bars, in the color of the band that leads the section that they
+/// belong to. The sections are found by where the sound changes, so they have no fixed
+/// length. The height of a bar is the loudness. barPitch is the distance between bars.
+QImage renderSections(ConstWaveformPointer pWaveform,
+        const WaveformSignalColors& signalColors,
+        QSize size,
+        int barPitch);
 
 /// These paint methods return the fullsize image
 /// They allow "mono" rendering (mono-mixdown, bottom-aligned).

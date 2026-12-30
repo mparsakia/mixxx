@@ -24,6 +24,8 @@ Other skins opt in to these by setting the same elements, and look the same with
   low at the center, then mid, then high, in the `<Signal...Color>` of the band. The value is the color that bars
   between the beats fade to.
 - `<BarPitch>` and `<BarWidth>` in `<Overview>` draw the overview as bars. `<BarStack>` stacks them in the same way.
+- `<OverviewBarPitch>` in `<Library>` draws the overview column as bars. It finds the sections of a track, and
+  gives each one the `<Signal...Color>` of the band that leads it.
 - `<IconDir>` in `<LibrarySidebar>` replaces the sidebar icons.
 - `<SegmentLength>` in `<VuMeter>` lights whole segments, given in pixels of the meter image.
 - `<PathForegroundPlaying>` in `<Spinny>` is the needle of a playing deck.

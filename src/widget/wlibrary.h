@@ -60,6 +60,12 @@ class WLibrary : public QStackedWidget, public WBaseWidget {
         return m_overviewSignalColors;
     }
 
+    /// Distance between the bars of the overview column in pixels, or 0 if the skin
+    /// does not set <OverviewBarPitch>. The column then shows the usual waveform.
+    double getOverviewBarPitch() const {
+        return m_overviewBarPitch;
+    }
+
   signals:
     FocusWidget setLibraryFocus(FocusWidget newFocus,
             Qt::FocusReason focusReason = Qt::OtherFocusReason);
@@ -84,4 +90,5 @@ class WLibrary : public QStackedWidget, public WBaseWidget {
     double m_trackTableBackgroundColorOpacity;
     bool m_bShowButtonText;
     WaveformSignalColors m_overviewSignalColors;
+    double m_overviewBarPitch{0.0};
 };

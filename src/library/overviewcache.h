@@ -16,17 +16,21 @@ class OverviewCache : public QObject, public Singleton<OverviewCache> {
   public:
     void onTrackSummaryChanged(TrackId);
 
+    /// With a barPitch (in pixels of the image) the overview shows the sections of the
+    /// track as bars, see waveformOverviewRenderer::renderSections().
     QPixmap requestCachedOverview(
             mixxx::OverviewType type,
             TrackId trackId,
             const QObject* pRequester,
-            QSize desiredSize);
+            QSize desiredSize,
+            int barPitch);
     QPixmap requestUncachedOverview(
             mixxx::OverviewType type,
             const WaveformSignalColors& signalColors,
             TrackId trackId,
             const QObject* pRequester,
-            QSize desiredSize);
+            QSize desiredSize,
+            int barPitch);
 
     struct FutureResult {
         FutureResult()
@@ -37,6 +41,7 @@ class OverviewCache : public QObject, public Singleton<OverviewCache> {
         mixxx::OverviewType type;
         QImage image;
         QSize resizedToSize;
+        int barPitch{0};
         const QObject* requester;
     };
 
@@ -65,7 +70,8 @@ class OverviewCache : public QObject, public Singleton<OverviewCache> {
             const WaveformSignalColors& signalColors,
             TrackId trackId,
             const QObject* pRequester,
-            QSize desiredSize);
+            QSize desiredSize,
+            int barPitch);
 
   private:
     UserSettingsPointer m_pConfig;
