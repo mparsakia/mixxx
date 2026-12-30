@@ -891,3 +891,18 @@ WNumberPos#PlayPositionText, WNumberPos#PlayPositionTextSmall {{ color: {INK}; f
 WNumberPos#PlayPositionText[highlight="1"], WNumberPos#PlayPositionTextSmall[highlight="1"] {{ color: {RED}; }}
 """
 open(p, 'w').write(s)
+
+# --- effect units 3 and 4 look like 1 and 2, and effect parameter switches are orange ----------
+# Orange changes what the audience hears. The original colors the units differently.
+s = open(p).read()
+like = [m[0] for m in re.finditer(r'#FxUnit1 #(?:FxUnitLabel|FxUnitControllerInputIndicator|FxSuperLinkButton)\[[^{}]*\{[^{}]*\}', s)]
+assert len(like) == 6, len(like)
+s += '\n' + '\n'.join(like).replace('#FxUnit1', '#FxUnit3').replace('#FxUnit2', '#FxUnit4') + f"""
+#FxUnit3 #FxToggleButton[displayValue="1"], #FxUnit4 #FxToggleButton[displayValue="1"], #FxParameterButton[displayValue="1"] {{ background-color: {PRESSED}; {RIM} }}
+#FxUnit3 #FxSuperLinkButton[value="1"], #FxUnit4 #FxSuperLinkButton[value="1"] {{ {RIM} }}
+"""
+open(p, 'w').write(s)
+
+# Labels of effect parameters are tall enough for letters like g and p.
+for f in ('fx/parameter_knob.xml', 'fx/parameter_button.xml'):
+    edit(f, (r'<MinimumSize>40,10</MinimumSize>', '<MinimumSize>40,13</MinimumSize>'), (r'<MaximumSize>(60|58),10</MaximumSize>', r'<MaximumSize>\1,13</MaximumSize>'))

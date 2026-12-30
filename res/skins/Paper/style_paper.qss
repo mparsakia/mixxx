@@ -3794,3 +3794,45 @@ WBeatSpinBox::up-button:pressed, WBeatSpinBox::down-button:pressed, #spinBoxTran
 
 WNumberPos#PlayPositionText, WNumberPos#PlayPositionTextSmall { color: #1e1e1e; font-weight: 600; }
 WNumberPos#PlayPositionText[highlight="1"], WNumberPos#PlayPositionTextSmall[highlight="1"] { color: #c11f12; }
+
+#FxUnit3 #FxUnitLabel[highlight="1"],
+#FxUnit4 #FxUnitLabel[highlight="1"] {
+  color: #1e1e1e;
+  }
+#FxUnit3 #FxUnitControllerInputIndicator[highlight="1"],
+  #FxUnit4 #FxUnitControllerInputIndicator[highlight="1"] {
+    background-color: #e39a2e;
+  }
+#FxUnit3 #FxSuperLinkButton[value="1"],
+#FxUnit4 #FxSuperLinkButton[value="1"] {
+  background-color: #e39a2e;
+  }
+#FxUnit3 #FxSuperLinkButton[value="2"],
+#FxUnit4 #FxSuperLinkButton[value="2"] {
+/* a simple way to achieve a partitioning in thirds  */
+  background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
+    stop: 0 #e39a2e,
+    stop: 0.33 #e39a2e,
+    stop: 0.34 #d6d6d6,
+    stop: 1 #d6d6d6);
+  }
+#FxUnit3 #FxSuperLinkButton[value="3"],
+#FxUnit4 #FxSuperLinkButton[value="3"] {
+  background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
+    stop: 0 #d6d6d6,
+    stop: 0.66 #d6d6d6,
+    stop: 0.67 #e39a2e,
+    stop: 1 #e39a2e);
+  }
+#FxUnit3 #FxSuperLinkButton[value="4"],
+#FxUnit4 #FxSuperLinkButton[value="4"] {
+  background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
+    stop: 0 #e39a2e,
+    stop: 0.330000 #e39a2e,
+    stop: 0.340000 #d6d6d6,
+    stop: 0.660000 #d6d6d6,
+    stop: 0.670000 #e39a2e,
+    stop: 1 #e39a2e);
+  }
+#FxUnit3 #FxToggleButton[displayValue="1"], #FxUnit4 #FxToggleButton[displayValue="1"], #FxParameterButton[displayValue="1"] { background-color: #e39a2e; border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); }
+#FxUnit3 #FxSuperLinkButton[value="1"], #FxUnit4 #FxSuperLinkButton[value="1"] { border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); }
