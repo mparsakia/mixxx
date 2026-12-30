@@ -21,14 +21,6 @@
             <SetVariable name="ConfigKeyRight"><Variable name="Group"/>,reset_key</SetVariable>
           </Template>
 
-          <Template src="skin:/controls/button_2state_right.xml">
-                <SetVariable name="TooltipId">pitch_down</SetVariable>
-                <SetVariable name="ObjectName">KeyDown</SetVariable>
-                <SetVariable name="Size">24f,20f</SetVariable>
-                <SetVariable name="ConfigKey"><Variable name="Group"/>,pitch_down</SetVariable>
-                <SetVariable name="ConfigKeyRight"><Variable name="Group"/>,pitch_down_small</SetVariable>
-              </Template>
-
           <Key>
             <ObjectName>KeyText</ObjectName>
             <TooltipId>track_key</TooltipId>
@@ -77,6 +69,14 @@
               </Key>
             </Children>
           </WidgetGroup>KeyTextBox -->
+
+          <Template src="skin:/controls/button_2state_right.xml">
+                <SetVariable name="TooltipId">pitch_down</SetVariable>
+                <SetVariable name="ObjectName">KeyDown</SetVariable>
+                <SetVariable name="Size">24f,20f</SetVariable>
+                <SetVariable name="ConfigKey"><Variable name="Group"/>,pitch_down</SetVariable>
+                <SetVariable name="ConfigKeyRight"><Variable name="Group"/>,pitch_down_small</SetVariable>
+              </Template>
 
           <Template src="skin:/controls/button_2state_right.xml">
                 <SetVariable name="TooltipId">pitch_up</SetVariable>

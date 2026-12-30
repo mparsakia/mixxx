@@ -772,16 +772,14 @@ WEffectSelector::item:selected, WEffectChainPresetSelector::item:selected, WEffe
 """
 open(p, 'w').write(s)
 
-# --- deck: the key controls in one row, note, down, key, up ------------------------------------
+# --- deck: the key controls in one row, note, key, down, up ------------------------------------
 # The original stacks two small buttons. Side by side each one is as tall as its neighbors.
 s = open(f'{OUT}/decks/key_controls.xml').read()
 i = s.index('<WidgetGroup>\n            <ObjectName>KeyUpDown</ObjectName>')
 j = s.index('</WidgetGroup><!-- KeyUpDown -->') + len('</WidgetGroup><!-- KeyUpDown -->')
 up, down = re.findall(r'<Template src="skin:/controls/button_2state_right\.xml">.*?</Template>', s[i:j], re.S)
 assert 'pitch_up<' in up and 'pitch_down<' in down
-s = s[:i] + up.replace('20f,10f', '24f,20f') + s[j:]
-i = s.index('<Key>')
-s = s[:i] + down.replace('20f,10f', '24f,20f') + '\n\n          ' + s[i:]
+s = s[:i] + (down + '\n\n          ' + up).replace('20f,10f', '24f,20f') + s[j:]
 s = one(s, '<Elide>right</Elide>\n            <Connection>', '<Elide>right</Elide>\n            <Alignment>center</Alignment>\n            <Connection>')
 write('decks/key_controls.xml', s.replace('<MaximumSize>111,</MaximumSize>', '<MaximumSize>142,</MaximumSize>'))
 edit('decks/row_1_keyVinylFx.xml', (r'<MaximumSize>111,</MaximumSize>', '<MaximumSize>142,</MaximumSize>'))
@@ -793,5 +791,15 @@ s += """
 #KeyControls WPushButton#KeyUp, #KeyControls WPushButton#KeyDown { margin: 0px 1px; border-radius: 4px; }
 /* With all panels open the list gives way, or it would cut off the preview deck above it. */
 WLibrarySidebar { min-height: 24px; }
+"""
+open(p, 'w').write(s)
+
+# --- number boxes: raised like the buttons next to them ----------------------------------------
+s = open(p).read()
+s += f"""
+WBeatSpinBox, #spinBoxTransition, #spinBoxRecentDays {{ {RIM} border-image: none; border-radius: 4px; background-color: {KEY}; }}
+WBeatSpinBox:focus, #spinBoxTransition:focus, #spinBoxRecentDays:focus {{ border: 1px solid {A}; }}
+WBeatSpinBox::up-button, WBeatSpinBox::down-button, #spinBoxTransition::up-button, #spinBoxTransition::down-button, #spinBoxRecentDays::up-button, #spinBoxRecentDays::down-button {{ background-color: transparent; }}
+WBeatSpinBox::up-button:pressed, WBeatSpinBox::down-button:pressed, #spinBoxTransition::up-button:pressed, #spinBoxTransition::down-button:pressed, #spinBoxRecentDays::up-button:pressed, #spinBoxRecentDays::down-button:pressed {{ background-color: {ROW_ON}; border: none; }}
 """
 open(p, 'w').write(s)

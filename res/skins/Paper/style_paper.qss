@@ -3784,3 +3784,8 @@ WEffectSelector::item:selected, WEffectChainPresetSelector::item:selected, WEffe
 #KeyControls WPushButton#KeyUp, #KeyControls WPushButton#KeyDown { margin: 0px 1px; border-radius: 4px; }
 /* With all panels open the list gives way, or it would cut off the preview deck above it. */
 WLibrarySidebar { min-height: 24px; }
+
+WBeatSpinBox, #spinBoxTransition, #spinBoxRecentDays { border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-image: none; border-radius: 4px; background-color: #fbfbfb; }
+WBeatSpinBox:focus, #spinBoxTransition:focus, #spinBoxRecentDays:focus { border: 1px solid #1d4fa8; }
+WBeatSpinBox::up-button, WBeatSpinBox::down-button, #spinBoxTransition::up-button, #spinBoxTransition::down-button, #spinBoxRecentDays::up-button, #spinBoxRecentDays::down-button { background-color: transparent; }
+WBeatSpinBox::up-button:pressed, WBeatSpinBox::down-button:pressed, #spinBoxTransition::up-button:pressed, #spinBoxTransition::down-button:pressed, #spinBoxRecentDays::up-button:pressed, #spinBoxRecentDays::down-button:pressed { background-color: #d9e1ee; border: none; }
