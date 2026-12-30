@@ -239,7 +239,7 @@
       <SetVariable name="ArcColorEq">#585858</SetVariable>
       <SetVariable name="ArcColorGain">#585858</SetVariable>
       <SetVariable name="ArcColorFx12Quick">#1d4fa8</SetVariable>
-      <SetVariable name="ArcColorFx34">#1f7a74</SetVariable>
+      <SetVariable name="ArcColorFx34">#1d4fa8</SetVariable>
       <SetVariable name="ArcColorFxParameter">#585858</SetVariable>
       <SetVariable name="ArcColorGainLow">#8a8a8a</SetVariable>
       <SetVariable name="ArcColorMstBal">#585858</SetVariable>

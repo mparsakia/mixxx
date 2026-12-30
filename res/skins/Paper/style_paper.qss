@@ -3714,8 +3714,6 @@ WPushButton#PlayIndicator[displayValue="1"], WPushButton#PreviewIndicator[value=
 #FxAssignButtons WPushButton, WPushButton#SyncDeck, WPushButton#SyncLeader, #ToolBar WPushButton, #VinylControls WPushButton, #SamplerSettings WPushButton, #SamplerSettingsMini WPushButton { margin: 0px 1px; }
 #KeyControls WPushButton#KeyUp, #KeyControls WPushButton#KeyDown { border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); border-image: none; border-radius: 3px; }
 #SyncBox { margin: 2px 0px 1px 3px; }
-#KeyControls WPushButton#KeyUp { margin: 0px 0px 1px 0px; }
-#KeyControls WPushButton#KeyDown { margin: 1px 0px 0px 0px; }
 
 WTrackTableView:focus, WLibrarySidebar:focus, WLibraryTextBrowser:focus { border: 1px solid #c4c4c4; border-radius: 6px; }
 /* The focused cell: the blue of pressed buttons, translucent, so that it tints any row. */
@@ -3747,7 +3745,6 @@ WTrackTableViewHeader { border-radius: 0px; border-bottom-right-radius: 0px; qpr
 #PreviewBlock, #CoverBox, #PreviewInfo, #PreviewNames, #PreviewFacts { background-color: transparent; border: none; margin: 0px; padding: 0px; }
 #PreviewBlock { qproperty-layoutSpacing: 5; margin: 0px 2px 6px 3px; }
 #PreviewInfo { qproperty-layoutSpacing: 6; }
-#PreviewNames, #PreviewFacts { padding: 6px 0px; }
 #PreviewDeck { margin: 0px; padding: 0px; border: none; qproperty-layoutSpacing: 3; }
 #PreviewEjectBox { padding: 0px; }
 /* An empty preview deck shows where its waveform will be. */
@@ -3780,3 +3777,10 @@ WLabel#FxUnitLabel { font-size: 13px; font-weight: bold; color: #585858; margin-
 
 WTrackTableView, WLibraryTableView { gridline-color: #e6e6e6; }
 QTableView::item { border-bottom: 1px solid #e6e6e6; }
+
+#SamplerTitleBpmSeparator, #SamplerGainPflVu_Container, #SamplerGainPflVu { border: none; background-color: transparent; background-image: none; }
+WEffectSelector::item:selected, WEffectChainPresetSelector::item:selected, WEffectSelector::item:checked:selected, WEffectChainPresetSelector::item:checked:selected, #fadeModeCombobox::item:checked:selected, WSearchLineEdit::item:checked:selected, WEffectChainPresetButton QMenu::item:selected, #fadeModeCombobox::item:selected, WSearchLineEdit::item:selected { background-color: #d9e1ee; }
+
+#KeyControls WPushButton#KeyUp, #KeyControls WPushButton#KeyDown { margin: 0px 1px; border-radius: 4px; }
+/* With all panels open the list gives way, or it would cut off the preview deck above it. */
+WLibrarySidebar { min-height: 24px; }

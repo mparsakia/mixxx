@@ -476,8 +476,6 @@ s += f"""
 #FxAssignButtons WPushButton, WPushButton#SyncDeck, WPushButton#SyncLeader, #ToolBar WPushButton, #VinylControls WPushButton, #SamplerSettings WPushButton, #SamplerSettingsMini WPushButton {{ margin: 0px 1px; }}
 #KeyControls WPushButton#KeyUp, #KeyControls WPushButton#KeyDown {{ {RIM} border-image: none; border-radius: 3px; }}
 #SyncBox {{ margin: 2px 0px 1px 3px; }}
-#KeyControls WPushButton#KeyUp {{ margin: 0px 0px 1px 0px; }}
-#KeyControls WPushButton#KeyDown {{ margin: 1px 0px 0px 0px; }}
 """
 open(p, 'w').write(s)
 
@@ -634,13 +632,13 @@ title = one(one(names, bpm, ''), '<Property>info</Property>', '<Property>titleIn
 artist = '<TrackProperty><ObjectName>PreviewArtist</ObjectName><TooltipId>text</TooltipId><Size>0me,18f</Size><Elide>right</Elide><Group>[PreviewDeck1]</Group><Property>artist</Property></TrackProperty>'
 key = '<Key><ObjectName>PreviewKey</ObjectName><TooltipId>track_key</TooltipId><Group>[PreviewDeck1]</Group><Size>52f,18f</Size><Alignment>right</Alignment><Elide>right</Elide><Connection><ConfigKey>[PreviewDeck1],visual_key</ConfigKey></Connection>' + visible(LOADED) + '</Key>'
 # The cover of the previewed track, or of the selected one while the preview deck is empty.
-size = '<Size>56f,56f</Size>'
+size = '<Size>38f,38f</Size>'
 cover = f'<CoverArt>{size}{visible(LOADED, True)}</CoverArt><CoverArt><Group>[PreviewDeck1]</Group>{size}{visible(LOADED)}</CoverArt>'
-write('decks/preview_deck.xml', '<Template>\n<SetVariable name="Group">[PreviewDeck1]</SetVariable><SetVariable name="Type">preview</SetVariable>\n' + box('PreviewBlock', 'vertical', 'me,max',
+write('decks/preview_deck.xml', '<Template>\n<SetVariable name="Group">[PreviewDeck1]</SetVariable><SetVariable name="Type">preview</SetVariable>\n' + box('PreviewBlock', 'vertical', 'me,f',
     box('PreviewInfo', 'horizontal', 'me,max',
         box('CoverBox', 'vertical', 'f,f', cover, extra=visible('[Skin],show_library_coverart', persist=True)),
         box('PreviewNames', 'vertical', 'me,max', title, artist, extra=SHOW_DECK),
-        box('PreviewFacts', 'vertical', 'min,max', one(bpm, '45f,20f', '52f,20f'), key, extra=SHOW_DECK)),
+        box('PreviewFacts', 'vertical', 'min,max', one(bpm, '45f,20f', '52f,20f'), key, extra=SHOW_DECK)).replace('<SizePolicy>me,max</SizePolicy>', '<Size>1me,38f</Size>', 1),
     box('PreviewDeck', 'horizontal', 'me,max', one(play, '34f,34f', '30f,30f'), one(overview, '0me,34f', '0me,30f'), eject, meter, gain, extra=SHOW_DECK).replace('<SizePolicy>me,max</SizePolicy>', '<Size>1me,32f</Size>', 1)) + '</Template>\n')
 s = open(f'{OUT}/library.xml').read()
 split = re.search(r'<Splitter>\s*<ObjectName>SidebarCoverSplitter</ObjectName>.*?</Splitter><!-- SidebarCoverSplitter -->', s, re.S)[0]
@@ -653,7 +651,6 @@ s += f"""
 #PreviewBlock, #CoverBox, #PreviewInfo, #PreviewNames, #PreviewFacts {{ background-color: transparent; border: none; margin: 0px; padding: 0px; }}
 #PreviewBlock {{ qproperty-layoutSpacing: 5; margin: 0px 2px 6px 3px; }}
 #PreviewInfo {{ qproperty-layoutSpacing: 6; }}
-#PreviewNames, #PreviewFacts {{ padding: 6px 0px; }}
 #PreviewDeck {{ margin: 0px; padding: 0px; border: none; qproperty-layoutSpacing: 3; }}
 #PreviewEjectBox {{ padding: 0px; }}
 /* An empty preview deck shows where its waveform will be. */
@@ -750,3 +747,51 @@ s = open(f'{OUT}/library.xml').read()
 i, j = s.index('<Library>'), s.index('</Library>')
 s = s[:i] + re.sub(r'(?:<Signal(?:RGB)?(?:High|Mid|Low)Color>[^<]*</Signal(?:RGB)?(?:High|Mid|Low)Color>)+', LANE + '<OverviewBarPitch>3</OverviewBarPitch>', s[i:j], count=1) + s[j:]
 write('library.xml', s)
+
+# --- all panels open: details that only show with four decks, four effect units and samplers ---
+# Every channel of the four-deck mixer has the letter of its deck above it.
+s = open(f'{OUT}/mixer/mixer_4decks.xml').read()
+for n, l in enumerate('ABCD', 1):
+    s = one(s, f'<SetVariable name="ChanNum">{n}</SetVariable>', f'<SetVariable name="ChanNum">{n}</SetVariable><SetVariable name="DeckLetter">{l}</SetVariable>')
+write('mixer/mixer_4decks.xml', s)
+s = open(f'{OUT}/mixer/channel_4decks.xml').read()
+gain = '<WidgetGroup>\n        <ObjectName>AlignRight</ObjectName>'
+i = s.index(gain)
+s = s[:i] + """<WidgetGroup><ObjectName>AlignRight</ObjectName><Layout>horizontal</Layout><SizePolicy>min,max</SizePolicy><Children>
+        <Label><ObjectName>KnobLabel</ObjectName><Size>40f,13f</Size><Alignment>center</Alignment><Text><Variable name="DeckLetter"/></Text></Label>
+        <WidgetGroup><Size>2f,0min</Size></WidgetGroup>
+      </Children></WidgetGroup>
+      """ + s[i:]
+write('mixer/channel_4decks.xml', s)
+# The super knobs of all effect units have one color.
+edit('skin.xml', (r'(<SetVariable name="ArcColorFx34">)[^<]*', rf'\g<1>{A}'))
+s = open(p).read()
+s += f"""
+#SamplerTitleBpmSeparator, #SamplerGainPflVu_Container, #SamplerGainPflVu {{ border: none; background-color: transparent; background-image: none; }}
+WEffectSelector::item:selected, WEffectChainPresetSelector::item:selected, WEffectSelector::item:checked:selected, WEffectChainPresetSelector::item:checked:selected, #fadeModeCombobox::item:checked:selected, WSearchLineEdit::item:checked:selected, WEffectChainPresetButton QMenu::item:selected, #fadeModeCombobox::item:selected, WSearchLineEdit::item:selected {{ background-color: {ROW_ON}; }}
+"""
+open(p, 'w').write(s)
+
+# --- deck: the key controls in one row, note, down, key, up ------------------------------------
+# The original stacks two small buttons. Side by side each one is as tall as its neighbors.
+s = open(f'{OUT}/decks/key_controls.xml').read()
+i = s.index('<WidgetGroup>\n            <ObjectName>KeyUpDown</ObjectName>')
+j = s.index('</WidgetGroup><!-- KeyUpDown -->') + len('</WidgetGroup><!-- KeyUpDown -->')
+up, down = re.findall(r'<Template src="skin:/controls/button_2state_right\.xml">.*?</Template>', s[i:j], re.S)
+assert 'pitch_up<' in up and 'pitch_down<' in down
+s = s[:i] + up.replace('20f,10f', '24f,20f') + s[j:]
+i = s.index('<Key>')
+s = s[:i] + down.replace('20f,10f', '24f,20f') + '\n\n          ' + s[i:]
+s = one(s, '<Elide>right</Elide>\n            <Connection>', '<Elide>right</Elide>\n            <Alignment>center</Alignment>\n            <Connection>')
+write('decks/key_controls.xml', s.replace('<MaximumSize>111,</MaximumSize>', '<MaximumSize>142,</MaximumSize>'))
+edit('decks/row_1_keyVinylFx.xml', (r'<MaximumSize>111,</MaximumSize>', '<MaximumSize>142,</MaximumSize>'))
+for name, d in (('down', 'M12 5.5V14.5L6 10Z'), ('up', 'M8 5.5V14.5L14 10Z')):
+    for state, c in (('', '#585858'), ('_active', INK)):
+        write(f'paper/buttons/btn__key_{name}{state}.svg', SVG.format(w=20, h=20, b=f'<path d="{d}" fill="{c}" stroke="{c}" stroke-width="1" stroke-linejoin="round"/>'))
+s = open(p).read()
+s += """
+#KeyControls WPushButton#KeyUp, #KeyControls WPushButton#KeyDown { margin: 0px 1px; border-radius: 4px; }
+/* With all panels open the list gives way, or it would cut off the preview deck above it. */
+WLibrarySidebar { min-height: 24px; }
+"""
+open(p, 'w').write(s)
