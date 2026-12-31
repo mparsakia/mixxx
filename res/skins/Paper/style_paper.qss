@@ -3838,3 +3838,8 @@ WNumberPos#PlayPositionText[highlight="1"], WNumberPos#PlayPositionTextSmall[hig
 #FxUnit3 #FxSuperLinkButton[value="1"], #FxUnit4 #FxSuperLinkButton[value="1"] { border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); }
 
 #MainControls, #HeadphoneControls { padding: 4px 2px; }
+
+WVuMeterBase { background-color: #efefef; }
+#LatencyMeter WVuMeterBase { background-color: #dcdcdc; }
+
+WSpinnyBase { background-color: #efefef; }

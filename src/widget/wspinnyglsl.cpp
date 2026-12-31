@@ -4,6 +4,7 @@
 #include <array>
 
 #include "moc_wspinnyglsl.cpp"
+#include "util/widgethelper.h"
 
 WSpinnyGLSL::WSpinnyGLSL(
         QWidget* parent,
@@ -101,7 +102,13 @@ void WSpinnyGLSL::paintGL() {
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-    glClearColor(0.f, 0.f, 0.f, 1.f);
+    // With fractional display scaling the textures leave a row or a column of pixels free.
+    // It has the color of the parent widgets, like in the VU meters.
+    const QColor background = mixxx::widgethelper::findBaseColor(this);
+    glClearColor(static_cast<float>(background.redF()),
+            static_cast<float>(background.greenF()),
+            static_cast<float>(background.blueF()),
+            1.f);
     glClear(GL_COLOR_BUFFER_BIT);
 
     m_textureShader.bind();

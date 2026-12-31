@@ -110,25 +110,25 @@
           <WidgetGroup><!-- HotCues -->
             <Layout>vertical</Layout>
             <SizePolicy>max,min</SizePolicy>
-            <Children>
+            <Children><WidgetGroup><SizePolicy>max,min</SizePolicy><MinimumSize>88,0</MinimumSize><Layout>horizontal</Layout><Children><WidgetGroup><Size>104f,0min</Size></WidgetGroup></Children><Connection><ConfigKey>[Skin],show_8_hotcues</ConfigKey><BindProperty>visible</BindProperty></Connection></WidgetGroup><WidgetGroup><SizePolicy>max,min</SizePolicy><MinimumSize>44,0</MinimumSize><Layout>horizontal</Layout><Children><WidgetGroup><Size>52f,0min</Size></WidgetGroup></Children><Connection><ConfigKey>[Skin],show_8_hotcues</ConfigKey><Transform><Not/></Transform><BindProperty>visible</BindProperty></Connection></WidgetGroup>
               <WidgetGroup><!-- HotCues 1-2 / 1-4 -->
                 <Layout>horizontal</Layout>
                 <Children>
 
-                  <Template src="skin:/controls/button_hotcue.xml">
+                  <Template src="skin:/controls/button_hotcue_soft.xml">
                     <SetVariable name="number">1</SetVariable>
                   </Template>
-                  <Template src="skin:/controls/button_hotcue.xml">
+                  <Template src="skin:/controls/button_hotcue_soft.xml">
                     <SetVariable name="number">2</SetVariable>
                   </Template>
 
                   <WidgetGroup>
                     <Layout>horizontal</Layout>
                     <Children>
-                      <Template src="skin:/controls/button_hotcue.xml">
+                      <Template src="skin:/controls/button_hotcue_soft.xml">
                         <SetVariable name="number">3</SetVariable>
                       </Template>
-                      <Template src="skin:/controls/button_hotcue.xml">
+                      <Template src="skin:/controls/button_hotcue_soft.xml">
                         <SetVariable name="number">4</SetVariable>
                       </Template>
                     </Children>
@@ -146,10 +146,10 @@
                   <WidgetGroup>
                     <Layout>horizontal</Layout>
                     <Children>
-                      <Template src="skin:/controls/button_hotcue.xml">
+                      <Template src="skin:/controls/button_hotcue_soft.xml">
                         <SetVariable name="number">3</SetVariable>
                       </Template>
-                      <Template src="skin:/controls/button_hotcue.xml">
+                      <Template src="skin:/controls/button_hotcue_soft.xml">
                         <SetVariable name="number">4</SetVariable>
                       </Template>
                     </Children>
@@ -158,16 +158,16 @@
                   <WidgetGroup  trigger="[Skin],show_8_hotcues">
                     <Layout>horizontal</Layout>
                     <Children>
-                      <Template src="skin:/controls/button_hotcue.xml">
+                      <Template src="skin:/controls/button_hotcue_soft.xml">
                         <SetVariable name="number">5</SetVariable>
                       </Template>
-                      <Template src="skin:/controls/button_hotcue.xml">
+                      <Template src="skin:/controls/button_hotcue_soft.xml">
                         <SetVariable name="number">6</SetVariable>
                       </Template>
-                      <Template src="skin:/controls/button_hotcue.xml">
+                      <Template src="skin:/controls/button_hotcue_soft.xml">
                         <SetVariable name="number">7</SetVariable>
                       </Template>
-                      <Template src="skin:/controls/button_hotcue.xml">
+                      <Template src="skin:/controls/button_hotcue_soft.xml">
                         <SetVariable name="number">8</SetVariable>
                       </Template>
                     </Children>
@@ -231,9 +231,9 @@
             <ObjectName>LoopControls</ObjectName>
             <Layout>vertical</Layout>
             <SizePolicy>min,min</SizePolicy>
-            <MinimumSize>78,52</MinimumSize>
+            <MinimumSize>76,52</MinimumSize>
             <MaximumSize>104,52</MaximumSize>
-            <Children>
+            <Children><WidgetGroup><SizePolicy>max,min</SizePolicy><MinimumSize>76,0</MinimumSize><Layout>horizontal</Layout><Children><WidgetGroup><Size>104f,0min</Size></WidgetGroup></Children></WidgetGroup>
               <WidgetGroup><!-- loop enable + beatloop size -->
                 <ObjectName>AlignLeftTop</ObjectName>
                 <Layout>horizontal</Layout>
@@ -265,14 +265,14 @@
               </WidgetGroup>
 
               <WidgetGroup>
-                <ObjectName>AlignLeftTop</ObjectName>
+                <ObjectName>LoopButtons</ObjectName>
                 <Layout>horizontal</Layout>
-                <SizePolicy>min,max</SizePolicy>
+                <SizePolicy>me,max</SizePolicy>
                 <Children>
                   <Template src="skin:/controls/button_2state_right.xml">
                     <SetVariable name="TooltipId">reloop_toggle</SetVariable>
                     <SetVariable name="ObjectName">Reloop</SetVariable>
-                    <SetVariable name="Size">26f,26f</SetVariable>
+                    <SetVariable name="Size">19me,26f</SetVariable>
                     <SetVariable name="ConfigKey"><Variable name="Group"/>,reloop_toggle</SetVariable>
                     <SetVariable name="ConfigKeyRight"><Variable name="Group"/>,reloop_andstop</SetVariable>
                   </Template>
@@ -280,7 +280,7 @@
                   <Template src="skin:/controls/button_1state_right.xml">
                     <SetVariable name="TooltipId">loop_in</SetVariable>
                     <SetVariable name="ObjectName">LoopIn</SetVariable>
-                    <SetVariable name="Size">26f,26f</SetVariable>
+                    <SetVariable name="Size">19me,26f</SetVariable>
                     <SetVariable name="ConfigKey"><Variable name="Group"/>,loop_in</SetVariable>
                     <SetVariable name="ConfigKeyRight"><Variable name="Group"/>,loop_in_goto</SetVariable>
                   </Template>
@@ -288,7 +288,7 @@
                   <Template src="skin:/controls/button_1state_right.xml">
                     <SetVariable name="TooltipId">loop_out</SetVariable>
                     <SetVariable name="ObjectName">LoopOut</SetVariable>
-                    <SetVariable name="Size">26f,26f</SetVariable>
+                    <SetVariable name="Size">19me,26f</SetVariable>
                     <SetVariable name="ConfigKey"><Variable name="Group"/>,loop_out</SetVariable>
                     <SetVariable name="ConfigKeyRight"><Variable name="Group"/>,loop_out_goto</SetVariable>
                   </Template>
@@ -296,7 +296,7 @@
                   <Template src="skin:/controls/button_2state_persist.xml">
                     <SetVariable name="TooltipId">loop_anchor</SetVariable>
                     <SetVariable name="ObjectName">LoopAnchor</SetVariable>
-                    <SetVariable name="Size">26f,26f</SetVariable>
+                    <SetVariable name="Size">19me,26f</SetVariable>
                     <SetVariable name="ConfigKey"><Variable name="Group"/>,loop_anchor</SetVariable>
                   </Template>
                 </Children>

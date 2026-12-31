@@ -923,3 +923,40 @@ s += """
 #MainControls, #HeadphoneControls { padding: 4px 2px; }
 """
 open(p, 'w').write(s)
+
+# At 125 or 150 percent a meter does not fill its last row of pixels. That row has this color, and
+# is black without it.
+s = open(p).read()
+s += f"""
+WVuMeterBase {{ background-color: {PANEL}; }}
+#LatencyMeter WVuMeterBase {{ background-color: #dcdcdc; }}
+"""
+open(p, 'w').write(s)
+
+# --- deck: hotcue and loop buttons get narrower on small screens, instead of covering each other
+# A strut without height gives a group its normal width. The buttons share what is left of it.
+def strut(w, least, extra=''):
+    return f'<WidgetGroup><SizePolicy>max,min</SizePolicy><MinimumSize>{least},0</MinimumSize><Layout>horizontal</Layout><Children><WidgetGroup><Size>{w}f,0min</Size></WidgetGroup></Children>{extra}</WidgetGroup>'
+def shown(key, negate):
+    return f'<Connection><ConfigKey>{key}</ConfigKey>' + ('<Transform><Not/></Transform>' if negate else '') + '<BindProperty>visible</BindProperty></Connection>'
+s = open(f'{OUT}/controls/button_hotcue.xml').read()
+assert s.count('<MinimumSize>26,26</MinimumSize>') == 2
+write('controls/button_hotcue_soft.xml', s.replace('<MinimumSize>26,26</MinimumSize>', '<MinimumSize>22,26</MinimumSize>'))
+s = open(f'{OUT}/decks/row_5_transportLoopJump.xml').read()
+a = s.index('<WidgetGroup><!-- HotCues -->'); b = s.index('</WidgetGroup><!-- HotCues -->')
+cues = s[a:b].replace('button_hotcue.xml', 'button_hotcue_soft.xml')
+cues = cues.replace('<Children>', '<Children>' + strut(104, 88, shown('[Skin],show_8_hotcues', False)) + strut(52, 44, shown('[Skin],show_8_hotcues', True)), 1)
+s = s[:a] + cues + s[b:]
+a = s.index('<ObjectName>LoopControls</ObjectName>'); b = s.index('</WidgetGroup><!-- /Loop buttons + beatloop size spinbox -->')
+loops = one(s[a:b], '<MinimumSize>78,52</MinimumSize>', '<MinimumSize>76,52</MinimumSize>').replace('<Children>', '<Children>' + strut(104, 76), 1)
+k = loops.rindex('<ObjectName>AlignLeftTop</ObjectName>')
+row = one(one(loops[k:], '<ObjectName>AlignLeftTop</ObjectName>', '<ObjectName>LoopButtons</ObjectName>'), '<SizePolicy>min,max</SizePolicy>', '<SizePolicy>me,max</SizePolicy>')
+assert row.count('26f,26f') == 4
+write('decks/row_5_transportLoopJump.xml', s[:a] + loops[:k] + row.replace('26f,26f', '19me,26f') + s[b:])
+
+# The same for the spinning records.
+s = open(p).read()
+s += f"""
+WSpinnyBase {{ background-color: {PANEL}; }}
+"""
+open(p, 'w').write(s)
