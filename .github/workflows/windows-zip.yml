@@ -98,7 +98,10 @@ jobs:
             Start-Sleep 40
             # Close the question for the music folder.
             [Windows.Forms.SendKeys]::SendWait("{ESC}")
-            Start-Sleep 30
+            Start-Sleep 25
+            # The runner has no sound device. Continue without one.
+            [Windows.Forms.SendKeys]::SendWait("{ENTER}")
+            Start-Sleep 25
             Shot $name
             Stop-Process -Name mixxx -Force
             Start-Sleep 5
