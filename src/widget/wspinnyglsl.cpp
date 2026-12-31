@@ -54,21 +54,18 @@ void WSpinnyGLSL::resizeGL(int, int) {
 }
 
 void WSpinnyGLSL::updateTextures() {
-    if (m_pBgImage) {
-        m_bgTexture.setData(*m_pBgImage);
-    }
-    if (m_pMaskImage) {
-        m_maskTexture.setData(*m_pMaskImage);
-    }
-    // Twice the size on the screen, because rotating an image in its final size blurs it.
-    const auto forRotation = [this](const std::shared_ptr<QImage>& pImage) {
-        return pImage ? pImage->scaled(size() * devicePixelRatioF() * 2,
+    // The graphics card leaves steps in round edges when it scales an image.
+    const auto scaled = [this](const std::shared_ptr<QImage>& pImage, int factor) {
+        return pImage ? pImage->scaled(size() * devicePixelRatioF() * factor,
                                 Qt::KeepAspectRatio,
                                 Qt::SmoothTransformation)
                       : QImage();
     };
-    m_fgTextureScaled.setData(forRotation(m_pFgImage));
-    m_fgPlayingTextureScaled.setData(forRotation(m_pFgPlayingImage));
+    m_bgTexture.setData(scaled(m_pBgImage, 1));
+    m_maskTexture.setData(scaled(m_pMaskImage, 1));
+    // Twice the size on the screen, because rotating an image in its final size blurs it.
+    m_fgTextureScaled.setData(scaled(m_pFgImage, 2));
+    m_fgPlayingTextureScaled.setData(scaled(m_pFgPlayingImage, 2));
     m_ghostTextureScaled.setData(m_ghostImageScaled);
     m_loadedCoverTextureScaled.setData(m_loadedCoverScaled);
 }

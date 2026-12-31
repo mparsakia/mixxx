@@ -111,7 +111,8 @@ std::vector<int> findSections(const std::vector<Levels>& slices) {
 int leadingBand(const Levels& section, const Levels& loudPart) {
     // Compared with the loud parts of the track, so that the color shows where the bass drops
     // out, whether a track has a lot of bass or a little.
-    constexpr double kBassPlays = 0.5;
+    // The low band reaches up to 600 Hz, so a breakdown without a bass still has some level.
+    constexpr double kBassPlays = 0.65;
     // Below this level the track has no real bass.
     constexpr double kMinBass = 0.35;
     // Highs are much quieter than mids in nearly all music.

@@ -1131,3 +1131,13 @@ edit('decks/deck_mini.xml', (r'(<ObjectName>KeyTextSmall</ObjectName>.*?<Size>)4
 for side in ('left', 'right', '4decks'):
     edit(f'mixer/quick_effect_knob_{side}.xml', (r'\s*<Connection>\s*<ConfigKey><Variable name="QuickEffectGroup"/>,loaded_chain_preset</ConfigKey>.*?</Connection>', ''))
 edit('decks/row_1_keyVinylFx.xml', (r'<MaximumSize>142,', '<MaximumSize>176,'))
+
+# --- the record of a track without a cover -------------------------------------------------------
+# Flat shapes, as thin rings look rough in this size. Dark like the covers, so that the needle is plain white.
+write('paper/style/spinny_bg.svg', svg(496, 124, '<rect width="124" height="124" fill="#efefef"/><circle cx="62" cy="62" r="60.2" fill="#4a4a4a"/>'
+      '<circle cx="62" cy="62" r="44" fill="#424242"/><circle cx="62" cy="62" r="20" fill="#dcdcdc"/><circle cx="62" cy="62" r="3" fill="#4a4a4a"/>'))
+masks = glob.glob(f'{OUT}/paper/style/spinny_mask_*.svg'); assert masks
+for f in masks:
+    write(os.path.relpath(f, OUT), svg(496, 124, '<path fill-rule="evenodd" fill="#efefef" d="M0 0H124V124H0ZM62 1.8A60.2 60.2 0 1 0 62 122.2A60.2 60.2 0 1 0 62 1.8Z"/>'))
+for name, c in (('spinny_indicator', '#bdbdbd'), ('spinny_indicator_playing', '#ffffff')):
+    write(f'paper/style/{name}.svg', svg(496, 124, f'<rect x="54.5" y="6.5" width="15" height="37" rx="7.5" fill="#000000" fill-opacity="0.35"/><rect x="57" y="9" width="10" height="32" rx="5" fill="{c}"/>'))
