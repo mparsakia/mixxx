@@ -3836,3 +3836,5 @@ WNumberPos#PlayPositionText[highlight="1"], WNumberPos#PlayPositionTextSmall[hig
   }
 #FxUnit3 #FxToggleButton[displayValue="1"], #FxUnit4 #FxToggleButton[displayValue="1"], #FxParameterButton[displayValue="1"] { background-color: #e39a2e; border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); }
 #FxUnit3 #FxSuperLinkButton[value="1"], #FxUnit4 #FxSuperLinkButton[value="1"] { border: 1px solid rgba(0, 0, 0, 34); border-top-color: rgba(0, 0, 0, 24); border-bottom-color: rgba(0, 0, 0, 72); }
+
+#MainControls, #HeadphoneControls { padding: 4px 2px; }

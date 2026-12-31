@@ -20,7 +20,7 @@
             <SetVariable name="xfaderRight">warning</SetVariable>
           </Template>
 
-          <WidgetGroup><Size>15f,0min</Size></WidgetGroup><WidgetGroup><!-- Pfl + VU -->
+          <WidgetGroup><SizePolicy>max,min</SizePolicy><MinimumSize>2,1</MinimumSize><Layout>horizontal</Layout><Children><WidgetGroup><Size>15f,0min</Size></WidgetGroup></Children></WidgetGroup><WidgetGroup><!-- Pfl + VU -->
             <Layout>vertical</Layout>
             <SizePolicy>max,max</SizePolicy>
             <Children>
@@ -71,7 +71,7 @@
             </Children>
           </WidgetGroup><!-- Pfl + VU -->
 
-          <WidgetGroup><Size>15f,0min</Size></WidgetGroup><Template src="skin:/mixer/channel_right.xml">
+          <WidgetGroup><SizePolicy>max,min</SizePolicy><MinimumSize>2,1</MinimumSize><Layout>horizontal</Layout><Children><WidgetGroup><Size>15f,0min</Size></WidgetGroup></Children></WidgetGroup><Template src="skin:/mixer/channel_right.xml">
             <SetVariable name="ChanNum">2</SetVariable>
             <SetVariable name="xfaderLeft">warning</SetVariable><SetVariable name="HomeSide">2</SetVariable>
             <SetVariable name="xfaderRight">default</SetVariable>

@@ -906,3 +906,20 @@ open(p, 'w').write(s)
 # Labels of effect parameters are tall enough for letters like g and p.
 for f in ('fx/parameter_knob.xml', 'fx/parameter_button.xml'):
     edit(f, (r'<MinimumSize>40,10</MinimumSize>', '<MinimumSize>40,13</MinimumSize>'), (r'<MaximumSize>(60|58),10</MaximumSize>', r'<MaximumSize>\1,13</MaximumSize>'))
+
+# --- mixer: the gaps shrink on small screens ---------------------------------------------------
+# The gap has the size of its content, but the layout may make it smaller than that.
+def soft(w):
+    return f'<WidgetGroup><SizePolicy>max,min</SizePolicy><MinimumSize>2,1</MinimumSize><Layout>horizontal</Layout><Children><WidgetGroup><Size>{w}f,0min</Size></WidgetGroup></Children></WidgetGroup>'
+s = open(f'{OUT}/mixer/mixer_2decks.xml').read()
+hard = '<WidgetGroup><Size>15f,0min</Size></WidgetGroup>'
+for follows in ('<WidgetGroup><!-- Pfl + VU -->', '<Template src="skin:/mixer/channel_right.xml">'):
+    s = one(s, hard + follows, soft(15) + follows)
+write('mixer/mixer_2decks.xml', s)
+for f in ('mixer/mixer_main.xml', 'mixer/mixer_headphone.xml'):
+    edit(f, (r'35f,30f', '30f,30f'))
+s = open(p).read()
+s += """
+#MainControls, #HeadphoneControls { padding: 4px 2px; }
+"""
+open(p, 'w').write(s)
