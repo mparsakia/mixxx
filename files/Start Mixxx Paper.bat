@@ -20,4 +20,4 @@ set "PAPER_SCALE="
 for /f "usebackq delims=" %%S in (`powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0app\paper-scale.ps1"`) do set "PAPER_SCALE=%%S"
 if defined PAPER_SCALE (>>"%PAPER_SETTINGS%\mixxx.cfg" echo ScaleFactor %PAPER_SCALE%)
 :start
-start "" "%~dp0app\mixxx.exe" --settings-path "%PAPER_SETTINGS%"
+start "" "%~dp0app\mixxx.exe" --settings-path "%PAPER_SETTINGS%" %*

@@ -53,44 +53,75 @@ jobs:
           if (-not (Test-Path "$out\app\skins\Paper\skin.xml")) { throw "Paper skin missing" }
           Get-ChildItem "$out", "$out\app" | Format-Table Name, Length
           "{0:N0} MB" -f ((Get-ChildItem $out -Recurse | Measure-Object Length -Sum).Sum / 1MB)
+      - name: Prepare the test
+        shell: bash
+        run: |
+          # Test a copy, so that nothing from this run ends up in the package.
+          cp -r "out/Mixxx Paper" "$RUNNER_TEMP/Test Folder"
+          # The runner has no graphics driver. Qt offers this software renderer as a replacement.
+          curl -fsSL -o gl.7z https://download.qt.io/development_releases/prebuilt/llvmpipe/windows/opengl32sw-64-mesa_11_2_2-signed_sha256.7z
+          7z x gl.7z "-o$RUNNER_TEMP/gl" > /dev/null
+          find "$RUNNER_TEMP/gl" -name opengl32sw.dll -exec cp {} "$RUNNER_TEMP/Test Folder/app/" \;
+          python - <<'PY'
+          import math, os, random, struct, wave
+          # One minute with 120 beats per minute: a kick on each beat, a hat between, and a tone.
+          rate = 44100
+          random.seed(1)
+          frames = bytearray()
+          for i in range(rate * 60):
+              beat = i / rate * 2 % 1
+              kick = math.sin(2 * math.pi * 55 * beat / 2) * math.exp(-beat * 9)
+              hat = (random.random() * 2 - 1) * math.exp(-((beat + .5) % 1) * 30) * .4
+              tone = math.sin(2 * math.pi * 440 * i / rate) * .12
+              value = int(max(-1, min(1, kick * .8 + hat + tone)) * 30000)
+              frames += struct.pack('<hh', value, int(value * .8))
+          with wave.open(os.path.join(os.environ['RUNNER_TEMP'], 'Test Beat.wav'), 'wb') as w:
+              w.setnchannels(2)
+              w.setsampwidth(2)
+              w.setframerate(rate)
+              w.writeframes(bytes(frames))
+          PY
       - name: Start it
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          Add-Type -Namespace Win -Name Api -MemberDefinition '[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);'
           function Shot($name) {
             $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds
             $i = New-Object Drawing.Bitmap $b.Width, $b.Height
             [Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location, [Drawing.Point]::Empty, $b.Size)
             $m = New-Object IO.MemoryStream
-            $i.Save($m, [Drawing.Imaging.ImageFormat]::Jpeg)
+            $i.Save($m, [Drawing.Imaging.ImageFormat]::Png)
             "SHOT-$name " + [Convert]::ToBase64String($m.ToArray())
+          }
+          function Try-Paper($name) {
+            & "$env:RUNNER_TEMP\Test Folder\Start Mixxx Paper.bat" "$env:RUNNER_TEMP\Test Beat.wav" "$env:RUNNER_TEMP\Test Beat.wav"
+            Start-Sleep 40
+            # Close the question for the music folder, then the one about the menu bar.
+            [Windows.Forms.SendKeys]::SendWait("{ESC}")
+            Start-Sleep 30
+            Shot "$name-dialog"
+            [Windows.Forms.SendKeys]::SendWait("{ENTER}")
+            Start-Sleep 5
+            $p = Get-Process mixxx
+            [Win.Api]::ShowWindow($p.MainWindowHandle, 3) | Out-Null
+            [Win.Api]::SetForegroundWindow($p.MainWindowHandle) | Out-Null
+            Start-Sleep 20
+            Shot $name
+            Stop-Process -Name mixxx -Force
+            Start-Sleep 5
           }
           # A common screen size. The runner starts with a smaller one.
           Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Continue
-          # Test a copy, so that nothing from this run ends up in the package.
-          Copy-Item "out\Mixxx Paper" "$env:RUNNER_TEMP\Test Folder" -Recurse
-          & "$env:RUNNER_TEMP\Test Folder\Start Mixxx Paper.bat"
-          Start-Sleep 45
-          Shot "first"
-          # Close the question for the music folder.
-          [Windows.Forms.SendKeys]::SendWait("{ESC}")
-          Start-Sleep 45
-          Shot "second"
+          Try-Paper "normal"
           $settings = "$env:LOCALAPPDATA\Mixxx Paper"
-          Get-ChildItem $settings | Format-Table Name, Length
-          Get-Content "$settings\mixxx.cfg" -ErrorAction SilentlyContinue
-          Get-Content "$settings\mixxx.log" -ErrorAction SilentlyContinue | Select-Object -Last 150
-          if (-not (Get-Process mixxx -ErrorAction SilentlyContinue)) { throw "Mixxx is not running" }
-          Stop-Process -Name mixxx -Force
-          Start-Sleep 5
-          # Windows often enlarges to 125 percent.
+          Get-Content "$settings\mixxx.cfg"
+          Get-Content "$settings\mixxx.log" | Select-String "OpenGL|Loaded skin|aveform|Critical|Fatal" | Select-Object -First 60
+          # Windows often enlarges to 125 or 150 percent.
           $env:QT_SCALE_FACTOR = "1.25"
-          & "$env:RUNNER_TEMP\Test Folder\Start Mixxx Paper.bat"
-          Start-Sleep 45
-          [Windows.Forms.SendKeys]::SendWait("{ESC}")
-          Start-Sleep 30
-          Shot "scaled"
-          Stop-Process -Name mixxx -Force
+          Try-Paper "scaled125"
+          $env:QT_SCALE_FACTOR = "1.5"
+          Try-Paper "scaled150"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
