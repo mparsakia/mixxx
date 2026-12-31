@@ -72,6 +72,23 @@ void WSplitter::setup(const QDomNode& node, const SkinContext& context) {
         }
     }
 
+    // Which children take the space when another child or the window changes its size?
+    QString stretchFactors;
+    if (context.hasNodeSelectString(node, "StretchFactors", &stretchFactors)) {
+        const QStringList factors = stretchFactors.split(",");
+        if (factors.length() == count()) {
+            for (int i = 0; i < count(); ++i) {
+                setStretchFactor(i, factors[i].toInt());
+            }
+        } else {
+            SKIN_WARNING(node,
+                    context,
+                    "<StretchFactors> for <Splitter> (" + stretchFactors +
+                            ") does not match the number of children nodes:" +
+                            QString::number(count()));
+        }
+    }
+
     // Which children can be collapsed?
     QString collapsibleJoined;
     if (context.hasNodeSelectString(node, "Collapsible", &collapsibleJoined)) {
@@ -116,5 +133,36 @@ bool WSplitter::event(QEvent* pEvent) {
     if (pEvent->type() == QEvent::ToolTip) {
         updateTooltip();
     }
-    return QSplitter::event(pEvent);
+    const bool handled = QSplitter::event(pEvent);
+    if (pEvent->type() == QEvent::LayoutRequest) {
+        shrinkToContent();
+    }
+    return handled;
+}
+
+void WSplitter::shrinkToContent() {
+    // QSplitter remembers the size of a child, also after a part of it was hidden.
+    // Children that must not grow give the rest to the last child.
+    QList<int> newSizes = sizes();
+    int rest = 0;
+    for (int i = 0; i + 1 < count(); ++i) {
+        const QWidget* pChild = widget(i);
+        const bool vertical = orientation() == Qt::Vertical;
+        const QSizePolicy policy = pChild->sizePolicy();
+        if (pChild->isHidden() ||
+                (vertical ? policy.verticalPolicy() : policy.horizontalPolicy()) !=
+                        QSizePolicy::Maximum) {
+            continue;
+        }
+        const QSize content = pChild->sizeHint().expandedTo(pChild->minimumSizeHint());
+        const int hint = vertical ? content.height() : content.width();
+        if (newSizes[i] > hint) {
+            rest += newSizes[i] - hint;
+            newSizes[i] = hint;
+        }
+    }
+    if (rest > 0) {
+        newSizes.last() += rest;
+        setSizes(newSizes);
+    }
 }

@@ -16,8 +16,9 @@ namespace {
 constexpr int kNumBands = 3;
 using Levels = std::array<double, kNumBands>;
 
-/// Average level of each band in numSlices equal parts of the track
-std::vector<Levels> averageLevels(const Waveform& waveform, int numSlices) {
+/// Level of each band in numSlices equal parts of the track. This is the root mean square and
+/// not the average, because a kick is short and loud. The average favors steady sounds.
+std::vector<Levels> sliceLevels(const Waveform& waveform, int numSlices) {
     const int numFrames = waveform.getDataSize() / 2;
     std::vector<Levels> slices(numSlices);
     for (int slice = 0; slice < numSlices; ++slice) {
@@ -29,12 +30,16 @@ std::vector<Levels> averageLevels(const Waveform& waveform, int numSlices) {
         Levels& levels = slices[slice];
         levels.fill(0.0);
         for (int i = 2 * first; i < 2 * stop; i += 2) {
-            levels[0] += math_max(waveform.getLow(i), waveform.getLow(i + 1));
-            levels[1] += math_max(waveform.getMid(i), waveform.getMid(i + 1));
-            levels[2] += math_max(waveform.getHigh(i), waveform.getHigh(i + 1));
+            const Levels frame{
+                    static_cast<double>(math_max(waveform.getLow(i), waveform.getLow(i + 1))),
+                    static_cast<double>(math_max(waveform.getMid(i), waveform.getMid(i + 1))),
+                    static_cast<double>(math_max(waveform.getHigh(i), waveform.getHigh(i + 1)))};
+            for (int band = 0; band < kNumBands; ++band) {
+                levels[band] += frame[band] * frame[band];
+            }
         }
         for (double& level : levels) {
-            level /= stop - first;
+            level = std::sqrt(level / (stop - first));
         }
     }
     return slices;
@@ -101,6 +106,23 @@ std::vector<int> findSections(const std::vector<Levels>& slices) {
     return sections;
 }
 
+/// Returns the band that gives a section its color: low while the bass plays, otherwise mid
+/// or high, whichever leads.
+int leadingBand(const Levels& section, const Levels& loudPart) {
+    // Compared with the loud parts of the track, so that the color shows where the bass drops
+    // out, whether a track has a lot of bass or a little.
+    constexpr double kBassPlays = 0.5;
+    // Below this level the track has no real bass.
+    constexpr double kMinBass = 0.35;
+    // Highs are much quieter than mids in nearly all music.
+    constexpr double kHighWeight = 2.0;
+    if (section[0] >= kBassPlays * loudPart[0] &&
+            loudPart[0] >= kMinBass * math_max(loudPart[1], loudPart[2])) {
+        return 0;
+    }
+    return section[1] >= kHighWeight * section[2] ? 1 : 2;
+}
+
 } // anonymous namespace
 
 namespace waveformOverviewRenderer {
@@ -124,31 +146,39 @@ QImage renderSections(ConstWaveformPointer pWaveform,
 
     // The sections do not depend on the width of the column.
     constexpr int kNumSlices = 96;
-    const std::vector<Levels> slices = averageLevels(*pWaveform, kNumSlices);
+    const std::vector<Levels> slices = sliceLevels(*pWaveform, kNumSlices);
     const std::vector<int> sections = findSections(slices);
 
-    // Low is the loudest band of nearly all music. These weights make up for that, so that
-    // the leading band is the one that is strong for its kind.
-    constexpr Levels kWeight{1.0, 1.4, 3.0};
+    // Not the maximum, so that one loud moment does not count as the loud part.
+    Levels loudPart{};
+    for (int band = 0; band < kNumBands; ++band) {
+        std::vector<double> levels(kNumSlices);
+        std::transform(slices.cbegin(), slices.cend(), levels.begin(), [band](const Levels& slice) {
+            return slice[band];
+        });
+        const auto it = levels.begin() + kNumSlices * 9 / 10;
+        std::nth_element(levels.begin(), it, levels.end());
+        loudPart[band] = *it;
+    }
     const QColor colors[kNumBands]{signalColors.getLowColor(),
             signalColors.getMidColor(),
             signalColors.getHighColor()};
-    std::vector<int> leadingBand(kNumSlices, 0);
+    std::vector<int> bandOfSlice(kNumSlices, 0);
     for (std::size_t section = 1; section < sections.size(); ++section) {
-        Levels total{};
-        for (int slice = sections[section - 1]; slice < sections[section]; ++slice) {
+        const int first = sections[section - 1];
+        const int stop = sections[section];
+        Levels level{};
+        for (int slice = first; slice < stop; ++slice) {
             for (int band = 0; band < kNumBands; ++band) {
-                total[band] += slices[slice][band] * kWeight[band];
+                level[band] += slices[slice][band] / (stop - first);
             }
         }
-        const auto leading = std::distance(
-                total.begin(), std::max_element(total.begin(), total.end()));
-        std::fill(leadingBand.begin() + sections[section - 1],
-                leadingBand.begin() + sections[section],
-                static_cast<int>(leading));
+        std::fill(bandOfSlice.begin() + first,
+                bandOfSlice.begin() + stop,
+                leadingBand(level, loudPart));
     }
 
-    const std::vector<Levels> bars = averageLevels(*pWaveform, numBars);
+    const std::vector<Levels> bars = sliceLevels(*pWaveform, numBars);
     double loudest = 0.0;
     for (const Levels& bar : bars) {
         loudest = std::max({loudest, bar[0], bar[1], bar[2]});
@@ -169,7 +199,7 @@ QImage renderSections(ConstWaveformPointer pWaveform,
                 margin + fullHeight - height,
                 barWidth,
                 height,
-                colors[leadingBand[slice]]);
+                colors[bandOfSlice[slice]]);
     }
     return image;
 }

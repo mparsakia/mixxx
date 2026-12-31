@@ -47,7 +47,7 @@
                 </Connection>
               </WidgetGroup>
 
-              <WidgetGroup>
+              <WidgetGroup><ObjectName>WaveformDivider</ObjectName><Layout>horizontal</Layout><Size>1me,1f</Size><Children><WidgetGroup><ObjectName>WaveformDivider</ObjectName><Layout>horizontal</Layout><Size>1me,1f</Size><Children></Children><Connection><ConfigKey>[Channel1],track_loaded</ConfigKey><BindProperty>highlight</BindProperty></Connection><Connection><ConfigKey persist="true">[Skin],show_4decks</ConfigKey><BindProperty>visible</BindProperty></Connection></WidgetGroup></Children><Connection><ConfigKey>[Channel3],track_loaded</ConfigKey><BindProperty>highlight</BindProperty></Connection><Connection><ConfigKey persist="true">[Skin],show_4decks</ConfigKey><BindProperty>visible</BindProperty></Connection></WidgetGroup><WidgetGroup>
                 <Layout>horizontal</Layout>
                 <SizePolicy>me,me</SizePolicy>
                 <Children>
@@ -60,7 +60,7 @@
                 </Children>
               </WidgetGroup>
 
-              <WidgetGroup>
+              <WidgetGroup><ObjectName>WaveformDivider</ObjectName><Layout>horizontal</Layout><Size>1me,1f</Size><Children><WidgetGroup><ObjectName>WaveformDivider</ObjectName><Layout>horizontal</Layout><Size>1me,1f</Size><Children></Children><Connection><ConfigKey>[Channel2],track_loaded</ConfigKey><BindProperty>highlight</BindProperty></Connection></WidgetGroup></Children><Connection><ConfigKey>[Channel1],track_loaded</ConfigKey><BindProperty>highlight</BindProperty></Connection></WidgetGroup><WidgetGroup>
                 <Layout>horizontal</Layout>
                 <SizePolicy>me,me</SizePolicy>
                 <Children>
@@ -73,7 +73,7 @@
                 </Children>
               </WidgetGroup>
 
-              <WidgetGroup>
+              <WidgetGroup><ObjectName>WaveformDivider</ObjectName><Layout>horizontal</Layout><Size>1me,1f</Size><Children><WidgetGroup><ObjectName>WaveformDivider</ObjectName><Layout>horizontal</Layout><Size>1me,1f</Size><Children></Children><Connection><ConfigKey>[Channel4],track_loaded</ConfigKey><BindProperty>highlight</BindProperty></Connection><Connection><ConfigKey persist="true">[Skin],show_4decks</ConfigKey><BindProperty>visible</BindProperty></Connection></WidgetGroup></Children><Connection><ConfigKey>[Channel2],track_loaded</ConfigKey><BindProperty>highlight</BindProperty></Connection><Connection><ConfigKey persist="true">[Skin],show_4decks</ConfigKey><BindProperty>visible</BindProperty></Connection></WidgetGroup><WidgetGroup>
                 <Layout>horizontal</Layout>
                 <SizePolicy>me,me</SizePolicy>
                 <Children>

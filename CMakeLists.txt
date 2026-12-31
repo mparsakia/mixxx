@@ -1898,6 +1898,7 @@ add_library(
   src/widget/wslidercomposed.cpp
   src/widget/wspinny.cpp
   src/widget/wspinnybase.cpp
+  src/widget/softpopups.cpp
   src/widget/wsplitter.cpp
   src/widget/wstarrating.cpp
   src/widget/wstatuslight.cpp

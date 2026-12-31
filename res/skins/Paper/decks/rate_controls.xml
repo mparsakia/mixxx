@@ -80,7 +80,7 @@
                     <TooltipId>sync_enabled</TooltipId>
                     <ObjectName>SyncDeck</ObjectName>
                     <Size>52f,22f</Size>
-                    <NumberStates>2</NumberStates>
+                    <NumberStates>2</NumberStates><State><Number>0</Number><Text>SYNC</Text><Alignment>center</Alignment></State><State><Number>1</Number><Text>SYNC</Text><Alignment>center</Alignment></State>
                     <RightClickIsPushButton>true</RightClickIsPushButton>
                     <Connection>
                       <ConfigKey><Variable name="Group"/>,sync_enabled</ConfigKey>

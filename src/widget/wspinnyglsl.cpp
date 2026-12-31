@@ -60,8 +60,15 @@ void WSpinnyGLSL::updateTextures() {
     if (m_pMaskImage) {
         m_maskTexture.setData(*m_pMaskImage);
     }
-    m_fgTextureScaled.setData(m_fgImageScaled);
-    m_fgPlayingTextureScaled.setData(m_fgPlayingImageScaled);
+    // Twice the size on the screen, because rotating an image in its final size blurs it.
+    const auto forRotation = [this](const std::shared_ptr<QImage>& pImage) {
+        return pImage ? pImage->scaled(size() * devicePixelRatioF() * 2,
+                                Qt::KeepAspectRatio,
+                                Qt::SmoothTransformation)
+                      : QImage();
+    };
+    m_fgTextureScaled.setData(forRotation(m_pFgImage));
+    m_fgPlayingTextureScaled.setData(forRotation(m_pFgPlayingImage));
     m_ghostTextureScaled.setData(m_ghostImageScaled);
     m_loadedCoverTextureScaled.setData(m_loadedCoverScaled);
 }

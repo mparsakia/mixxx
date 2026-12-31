@@ -28,7 +28,7 @@
 
       <WidgetGroup>
         <SizePolicy>me,min</SizePolicy>
-        <MaximumSize>142,</MaximumSize>
+        <MaximumSize>176,</MaximumSize>
         <Layout>vertical</Layout>
         <Children>
           <SingletonContainer>

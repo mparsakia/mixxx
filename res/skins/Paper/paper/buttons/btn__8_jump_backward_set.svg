@@ -2,11 +2,11 @@
 <svg
    id="svg6"
    version="1.1"
-   height="48"
+   height="44"
    width="40"
    sodipodi:docname="btn__8_jump_backward_set.svg"
    inkscape:version="1.4.2 (ebf0e940d0, 2025-05-08)"
-   viewBox="0 0 20 24"
+   viewBox="0 1 20 22"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -15,7 +15,7 @@
    xmlns:cc="http://creativecommons.org/ns#"
    xmlns:dc="http://purl.org/dc/elements/1.1/">
   <sodipodi:namedview
-     pagecolor="#1a1a1a"
+     pagecolor="#1e1e1e"
      bordercolor="#868686"
      borderopacity="1"
      objecttolerance="10"
@@ -38,7 +38,7 @@
      inkscape:pagecheckerboard="0"
      inkscape:snap-global="false"
      inkscape:showpageshadow="2"
-     inkscape:deskcolor="#2c2c2c" />
+     inkscape:deskcolor="#1e1e1e" />
   <metadata
      id="metadata12">
     <rdf:RDF>
@@ -109,16 +109,7 @@
          id="path874" />
     </marker>
   </defs>
-  <text
-     xml:space="preserve"
-     style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#cccccc;fill-opacity:1;stroke:none"
-     x="5.8255696"
-     y="17.235025"
-     id="text836-5"><tspan
-       id="tspan834-8"
-       x="5.8255696"
-       y="17.235025"
-       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:14.6667px;font-family:'Open Sans';-inkscape-font-specification:'Open Sans Bold';fill:#cccccc;fill-opacity:1">8</tspan></text>
+  
   <g
      id="g1717">
     <path

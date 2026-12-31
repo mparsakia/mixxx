@@ -2,13 +2,13 @@
   <WidgetGroup>
     <Layout>horizontal</Layout>
     <SizePolicy>p,min</SizePolicy>
-    <MaximumSize>142,</MaximumSize>
+    <MaximumSize>176,</MaximumSize>
     <Children>
       <WidgetGroup>
         <ObjectName>KeyControls</ObjectName>
         <Layout>horizontal</Layout>
         <SizePolicy>me,min</SizePolicy>
-        <MaximumSize>142,</MaximumSize>
+        <MaximumSize>176,</MaximumSize>
         <Children>
           <Template src="skin:/controls/button_2state_right.xml">
             <SetVariable name="TooltipId">sync_reset_key</SetVariable>
@@ -25,8 +25,8 @@
             <ObjectName>KeyText</ObjectName>
             <TooltipId>track_key</TooltipId>
             <Group><Variable name="Group"/></Group>
-            <MinimumSize>30,20</MinimumSize>
-            <MaximumSize>65,20</MaximumSize>
+            <MinimumSize>86,20</MinimumSize>
+            <MaximumSize>96,20</MaximumSize>
             <SizePolicy>me,f</SizePolicy>
             <Elide>right</Elide>
             <Alignment>center</Alignment>
@@ -47,15 +47,15 @@
             <ObjectName>KeyTextBox</ObjectName>
             <Layout>horizontal</Layout>
             <SizePolicy>me,f</SizePolicy>
-            <MinimumSize>30,20</MinimumSize>
-            <MaximumSize>65,20</MaximumSize>
+            <MinimumSize>86,20</MinimumSize>
+            <MaximumSize>96,20</MaximumSize>
             <Children>
               <Key>
                 <ObjectName>KeyText</ObjectName>
                 <TooltipId>track_key</TooltipId>
                 <Group><Variable name="Group"/></Group>
-                <MinimumSize>30,18</MinimumSize>
-                <MaximumSize>65,18</MaximumSize>
+                <MinimumSize>86,18</MinimumSize>
+                <MaximumSize>96,18</MaximumSize>
                 <SizePolicy>me,f</SizePolicy>
                 <Elide>right</Elide>
                 <Connection>

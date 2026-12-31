@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="60" height="32" version="1.1" viewBox="0 0 30 16">
-  <path d="m11 7h3v-3h3v3h3v3h-3v3h-3v-3h-3z" fill="#666666" />
+  <path d="m11 7h3v-3h3v3h3v3h-3v3h-3v-3h-3z" fill="#585858" />
   <rect width="30" height="1" fill="#e4e4e4" style="paint-order:fill markers stroke" />
   <rect width="1" height="16" style="paint-order:fill markers stroke" />
   <rect x="1" y="1" width="1" height="15" fill="#ebebeb" style="paint-order:fill markers stroke" />

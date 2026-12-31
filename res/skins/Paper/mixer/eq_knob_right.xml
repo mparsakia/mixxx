@@ -77,12 +77,12 @@
                 <Effect>1</Effect>
                 <EffectButtonParameter><Variable name="EqParameter"/></EffectButtonParameter>
                 <State>
-                  <Number>0</Number>
+                  <Number>0</Number><Text><Variable name="EqLetter"/></Text><Alignment>center</Alignment>
                   <Unpressed scalemode="STRETCH">skin:/<Variable name="BtnScheme"/>/buttons/btn_<Variable name="BtnType"/>_eqkill.svg</Unpressed>
                   <Pressed scalemode="STRETCH">skin:/<Variable name="BtnScheme"/>/buttons/btn_<Variable name="BtnType"/>_eqkill_active.svg</Pressed>
                 </State>
                 <State>
-                  <Number>1</Number>
+                  <Number>1</Number><Text><Variable name="EqLetter"/></Text><Alignment>center</Alignment>
                   <Unpressed scalemode="STRETCH">skin:/<Variable name="BtnScheme"/>/buttons/btn_<Variable name="BtnType"/>_eqkill_active.svg</Unpressed>
                   <Pressed scalemode="STRETCH">skin:/<Variable name="BtnScheme"/>/buttons/btn_<Variable name="BtnType"/>_eqkill_active.svg</Pressed>
                 </State>

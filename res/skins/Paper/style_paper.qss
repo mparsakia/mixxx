@@ -713,7 +713,7 @@ WBeatSpinBox:focus,
   border-image: url(skin:/paper/buttons/btn_embedded_spinbox_focus_blue.svg) 3 19 2 3;
 }
 #spinBoxRecentDays:disabled {
-  color: #b7b7b7;
+  color: #a2a2a2;
 }
 
 WBeatSpinBox::up-button,
@@ -1333,7 +1333,7 @@ WCueMenuPopup,
 WCueMenuPopup QLabel,
 #CueLabelEdit,
 WCoverArtMenu {
-  color: #444444;
+  color: #1e1e1e;
 }
 /* Override the 'missing' color in Tracks > Missing,
    it's not useful there */
@@ -1353,7 +1353,7 @@ WCoverArtMenu {
     color: #1e1e1e;
   }
   #SkinSettingsNumToggleHeader[displayValue="0"] {
-    color: #787878;
+    color: #585858;
   }
 WEffectSelector:!editable,
 WEffectSelector:!editable:on,
@@ -1361,7 +1361,7 @@ WEffectChainPresetSelector:!editable,
 WEffectChainPresetSelector:!editable:on,
 #fadeModeCombobox:!editable,
 #fadeModeCombobox:!editable:on {
-  color: #666666;
+  color: #585858;
   }
   WEffectSelector:!editable,
   WEffectSelector:!editable:on,
@@ -1373,14 +1373,14 @@ WEffectChainPresetSelector:!editable:on,
   /* dim² ivory */
   #SamplerBpm, #SamplerBpmMini,
   WTrackTableViewHeader {
-    color: #666666;
+    color: #585858;
   }
 
   WBeatSpinBox,
   WBpmEditor QDoubleSpinBox,
   #spinBoxTransition,
   #spinBoxRecentDays {
-    color: #545454;
+    color: #585858;
   }
 
 /* pale blue */
@@ -1418,7 +1418,7 @@ WEffectChainPresetSelector:!editable:on,
 /* Grey for FxUnit labels */
 #FxUnitLabel,
 #MicAuxLabelUnconfigured {
-  color: #666666;
+  color: #585858;
   }
 
 /* When the Fx unit is currently focused = accessible from the controller
@@ -1442,7 +1442,7 @@ WEffectChainPresetSelector:!editable:on,
 
 #MainMenu,
 #MainMenu::item {
-  color: #606060;
+  color: #585858;
 }
 
 /* Grey. default for all deck labels */
@@ -1463,7 +1463,7 @@ WEffectChainPresetSelector QAbstractScrollArea,
 #BroadcastButton[displayValue="0"],
 #SkinSettingsToggle[displayValue="0"],
 #LibraryFeatureControls QLabel {
-  color: #606060;
+  color: #585858;
 }
 
 /* Darker grey for knob labels & inactive decks/units */
@@ -1475,17 +1475,17 @@ WPushButton#VinylStatus[displayValue="0"],
 #VinylModeButton,
 #PassthroughButton[displayValue="0"],
 #FxAssignButtons WPushButton[displayValue="0"] {
-  color: #666666;
+  color: #585858;
   }
 
 /* Even darker grey for knob labels in main/headphone mixer */
 #MixerMainHeadphone #KnobLabel,
 #MixerMainHeadphone #FxAssignButtons WPushButton[displayValue="0"] {
-  color: #6c6c6c;
+  color: #585858;
 }
 
 #LatencyLabel {
-  color: #c2c2c2;
+  color: #a2a2a2;
 }
 
 WPushButton#VinylStatus[displayValue="1"], /* enabled (green bg) */
@@ -1512,14 +1512,14 @@ QPushButton#pushButtonRecording:checked {
 }
 
 #LibraryFeatureControls QPushButton:!enabled {
-  color: #c4c4c4;
+  color: #a2a2a2;
 }
 
 #SkinSettingsButton,
 #SkinSettingsNumToggle,
 #SkinSettingsText,
 #SkinSettingsMixerToggle {
-  color: #2c2c2c;
+  color: #1e1e1e;
   }
   #SkinSettingsNumToggle[value="1"],
   #SkinSettingsNumToggleHeader[displayValue="1"] {
@@ -2002,10 +2002,10 @@ WPushButton#PlayDeck[value="0"] {
   }
 
 #CueDeck[displayValue="0"] {
-  image: url(skin:/paper/buttons/btn__cue_deck.svg) no-repeat center center;
+  image: none; color: #585858;
   }
   #CueDeck[displayValue="1"] {
-    image: url(skin:/paper/buttons/btn__cue_deck_active.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
 
 #Reverse {
@@ -2016,355 +2016,355 @@ WPushButton#PlayDeck[value="0"] {
   }
 
 #Hotcue1 WPushButton[displayValue="0"] {
-  image: url(skin:/paper/buttons/btn__1.svg) no-repeat center center;
+  image: none; color: #585858;
   }
   #Hotcue1 WPushButton[displayValue="1"],
   #Hotcue1 WPushButton[displayValue="2"] {
-    image: url(skin:/paper/buttons/btn__1_active.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue1 WPushButton[displayValue="1"][dark="true"],
   #Hotcue1 WPushButton[displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__1_active_dark.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue1 WPushButton[type="loop"][displayValue="1"][dark="false"],
   #Hotcue1 WPushButton[type="loop"][displayValue="2"][dark="false"] {
-    image: url(skin:/paper/buttons/btn__1_loop.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__1_loop.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue1 WPushButton[type="loop"][displayValue="1"][dark="true"],
   #Hotcue1 WPushButton[type="loop"][displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__1_loop_dark.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__1_loop_dark.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue1 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="true"],
   #Hotcue1 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="true"],
   #Hotcue1 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="true"],
   #Hotcue1 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__1_jump_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__1_jump_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue1 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="true"],
   #Hotcue1 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="true"],
   #Hotcue1 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="true"],
   #Hotcue1 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__1_jump_backward_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__1_jump_backward_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue1 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="false"],
   #Hotcue1 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="false"],
   #Hotcue1 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="false"],
   #Hotcue1 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__1_jump_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__1_jump_set.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue1 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="false"],
   #Hotcue1 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="false"],
   #Hotcue1 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="false"],
   #Hotcue1 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__1_jump_backward_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__1_jump_backward_set.svg) no-repeat center center; color: #1e1e1e;
   }
 
 #Hotcue2 WPushButton[displayValue="0"] {
-  image: url(skin:/paper/buttons/btn__2.svg) no-repeat center center;
+  image: none; color: #585858;
   }
   #Hotcue2 WPushButton[displayValue="1"],
   #Hotcue2 WPushButton[displayValue="2"] {
-    image: url(skin:/paper/buttons/btn__2_active.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue2 WPushButton[displayValue="1"][dark="true"],
   #Hotcue2 WPushButton[displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__2_active_dark.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue2 WPushButton[type="loop"][displayValue="1"][dark="false"],
   #Hotcue2 WPushButton[type="loop"][displayValue="2"][dark="false"] {
-    image: url(skin:/paper/buttons/btn__2_loop.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__2_loop.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue2 WPushButton[type="loop"][displayValue="1"][dark="true"],
   #Hotcue2 WPushButton[type="loop"][displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__2_loop_dark.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__2_loop_dark.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue2 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="true"],
   #Hotcue2 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="true"],
   #Hotcue2 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="true"],
   #Hotcue2 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__2_jump_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__2_jump_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue2 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="true"],
   #Hotcue2 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="true"],
   #Hotcue2 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="true"],
   #Hotcue2 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__2_jump_backward_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__2_jump_backward_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue2 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="false"],
   #Hotcue2 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="false"],
   #Hotcue2 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="false"],
   #Hotcue2 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__2_jump_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__2_jump_set.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue2 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="false"],
   #Hotcue2 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="false"],
   #Hotcue2 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="false"],
   #Hotcue2 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__2_jump_backward_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__2_jump_backward_set.svg) no-repeat center center; color: #1e1e1e;
   }
 
 #Hotcue3 WPushButton[displayValue="0"] {
-  image: url(skin:/paper/buttons/btn__3.svg) no-repeat center center;
+  image: none; color: #585858;
   }
   #Hotcue3 WPushButton[displayValue="1"],
   #Hotcue3 WPushButton[displayValue="2"] {
-    image: url(skin:/paper/buttons/btn__3_active.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue3 WPushButton[displayValue="1"][dark="true"],
   #Hotcue3 WPushButton[displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__3_active_dark.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue3 WPushButton[type="loop"][displayValue="1"][dark="false"],
   #Hotcue3 WPushButton[type="loop"][displayValue="2"][dark="false"] {
-    image: url(skin:/paper/buttons/btn__3_loop.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__3_loop.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue3 WPushButton[type="loop"][displayValue="1"][dark="true"],
   #Hotcue3 WPushButton[type="loop"][displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__3_loop_dark.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__3_loop_dark.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue3 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="true"],
   #Hotcue3 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="true"],
   #Hotcue3 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="true"],
   #Hotcue3 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__3_jump_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__3_jump_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue3 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="true"],
   #Hotcue3 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="true"],
   #Hotcue3 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="true"],
   #Hotcue3 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__3_jump_backward_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__3_jump_backward_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue3 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="false"],
   #Hotcue3 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="false"],
   #Hotcue3 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="false"],
   #Hotcue3 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__3_jump_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__3_jump_set.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue3 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="false"],
   #Hotcue3 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="false"],
   #Hotcue3 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="false"],
   #Hotcue3 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__3_jump_backward_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__3_jump_backward_set.svg) no-repeat center center; color: #1e1e1e;
   }
 
 #Hotcue4 WPushButton[displayValue="0"] {
-  image: url(skin:/paper/buttons/btn__4.svg) no-repeat center center;
+  image: none; color: #585858;
   }
   #Hotcue4 WPushButton[displayValue="1"],
   #Hotcue4 WPushButton[displayValue="2"] {
-    image: url(skin:/paper/buttons/btn__4_active.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue4 WPushButton[displayValue="1"][dark="true"],
   #Hotcue4 WPushButton[displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__4_active_dark.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue4 WPushButton[type="loop"][displayValue="1"][dark="false"],
   #Hotcue4 WPushButton[type="loop"][displayValue="2"][dark="false"] {
-    image: url(skin:/paper/buttons/btn__4_loop.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__4_loop.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue4 WPushButton[type="loop"][displayValue="1"][dark="true"],
   #Hotcue4 WPushButton[type="loop"][displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__4_loop_dark.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__4_loop_dark.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue4 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="true"],
   #Hotcue4 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="true"],
   #Hotcue4 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="true"],
   #Hotcue4 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__4_jump_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__4_jump_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue4 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="true"],
   #Hotcue4 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="true"],
   #Hotcue4 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="true"],
   #Hotcue4 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__4_jump_backward_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__4_jump_backward_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue4 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="false"],
   #Hotcue4 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="false"],
   #Hotcue4 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="false"],
   #Hotcue4 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__4_jump_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__4_jump_set.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue4 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="false"],
   #Hotcue4 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="false"],
   #Hotcue4 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="false"],
   #Hotcue4 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__4_jump_backward_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__4_jump_backward_set.svg) no-repeat center center; color: #1e1e1e;
   }
 
 #Hotcue5 WPushButton[displayValue="0"] {
-  image: url(skin:/paper/buttons/btn__5.svg) no-repeat center center;
+  image: none; color: #585858;
   }
   #Hotcue5 WPushButton[displayValue="1"],
   #Hotcue5 WPushButton[displayValue="2"] {
-    image: url(skin:/paper/buttons/btn__5_active.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue5 WPushButton[displayValue="1"][dark="true"],
   #Hotcue5 WPushButton[displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__5_active_dark.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue5 WPushButton[type="loop"][displayValue="1"][dark="false"],
   #Hotcue5 WPushButton[type="loop"][displayValue="2"][dark="false"] {
-    image: url(skin:/paper/buttons/btn__5_loop.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__5_loop.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue5 WPushButton[type="loop"][displayValue="1"][dark="true"],
   #Hotcue5 WPushButton[type="loop"][displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__5_loop_dark.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__5_loop_dark.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue5 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="true"],
   #Hotcue5 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="true"],
   #Hotcue5 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="true"],
   #Hotcue5 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__5_jump_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__5_jump_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue5 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="true"],
   #Hotcue5 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="true"],
   #Hotcue5 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="true"],
   #Hotcue5 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__5_jump_backward_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__5_jump_backward_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue5 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="false"],
   #Hotcue5 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="false"],
   #Hotcue5 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="false"],
   #Hotcue5 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__5_jump_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__5_jump_set.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue5 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="false"],
   #Hotcue5 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="false"],
   #Hotcue5 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="false"],
   #Hotcue5 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__5_jump_backward_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__5_jump_backward_set.svg) no-repeat center center; color: #1e1e1e;
   }
 
 #Hotcue6 WPushButton[displayValue="0"] {
-  image: url(skin:/paper/buttons/btn__6.svg) no-repeat center center;
+  image: none; color: #585858;
   }
   #Hotcue6 WPushButton[displayValue="1"],
   #Hotcue6 WPushButton[displayValue="2"] {
-    image: url(skin:/paper/buttons/btn__6_active.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue6 WPushButton[displayValue="1"][dark="true"],
   #Hotcue6 WPushButton[displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__6_active_dark.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue6 WPushButton[type="loop"][displayValue="1"][dark="false"],
   #Hotcue6 WPushButton[type="loop"][displayValue="2"][dark="false"] {
-    image: url(skin:/paper/buttons/btn__6_loop.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__6_loop.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue6 WPushButton[type="loop"][displayValue="1"][dark="true"],
   #Hotcue6 WPushButton[type="loop"][displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__6_loop_dark.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__6_loop_dark.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue6 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="true"],
   #Hotcue6 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="true"],
   #Hotcue6 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="true"],
   #Hotcue6 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__6_jump_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__6_jump_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue6 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="true"],
   #Hotcue6 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="true"],
   #Hotcue6 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="true"],
   #Hotcue6 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__6_jump_backward_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__6_jump_backward_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue6 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="false"],
   #Hotcue6 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="false"],
   #Hotcue6 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="false"],
   #Hotcue6 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__6_jump_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__6_jump_set.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue6 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="false"],
   #Hotcue6 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="false"],
   #Hotcue6 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="false"],
   #Hotcue6 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__6_jump_backward_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__6_jump_backward_set.svg) no-repeat center center; color: #1e1e1e;
   }
 
 #Hotcue7 WPushButton[displayValue="0"] {
-  image: url(skin:/paper/buttons/btn__7.svg) no-repeat center center;
+  image: none; color: #585858;
   }
   #Hotcue7 WPushButton[displayValue="1"],
   #Hotcue7 WPushButton[displayValue="2"] {
-    image: url(skin:/paper/buttons/btn__7_active.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue7 WPushButton[displayValue="1"][dark="true"],
   #Hotcue7 WPushButton[displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__7_active_dark.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue7 WPushButton[type="loop"][displayValue="1"][dark="false"],
   #Hotcue7 WPushButton[type="loop"][displayValue="2"][dark="false"] {
-    image: url(skin:/paper/buttons/btn__7_loop.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__7_loop.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue7 WPushButton[type="loop"][displayValue="1"][dark="true"],
   #Hotcue7 WPushButton[type="loop"][displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__7_loop_dark.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__7_loop_dark.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue7 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="true"],
   #Hotcue7 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="true"],
   #Hotcue7 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="true"],
   #Hotcue7 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__7_jump_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__7_jump_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue7 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="true"],
   #Hotcue7 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="true"],
   #Hotcue7 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="true"],
   #Hotcue7 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__7_jump_backward_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__7_jump_backward_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue7 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="false"],
   #Hotcue7 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="false"],
   #Hotcue7 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="false"],
   #Hotcue7 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__7_jump_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__7_jump_set.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue7 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="false"],
   #Hotcue7 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="false"],
   #Hotcue7 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="false"],
   #Hotcue7 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__7_jump_backward_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__7_jump_backward_set.svg) no-repeat center center; color: #1e1e1e;
   }
 
 #Hotcue8 WPushButton[displayValue="0"] {
-  image: url(skin:/paper/buttons/btn__8.svg) no-repeat center center;
+  image: none; color: #585858;
   }
   #Hotcue8 WPushButton[displayValue="1"],
   #Hotcue8 WPushButton[displayValue="2"] {
-    image: url(skin:/paper/buttons/btn__8_active.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue8 WPushButton[displayValue="1"][dark="true"],
   #Hotcue8 WPushButton[displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__8_active_dark.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
   #Hotcue8 WPushButton[type="loop"][displayValue="1"][dark="false"],
   #Hotcue8 WPushButton[type="loop"][displayValue="2"][dark="false"] {
-    image: url(skin:/paper/buttons/btn__8_loop.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__8_loop.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue8 WPushButton[type="loop"][displayValue="1"][dark="true"],
   #Hotcue8 WPushButton[type="loop"][displayValue="2"][dark="true"] {
-    image: url(skin:/paper/buttons/btn__8_loop_dark.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__8_loop_dark.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue8 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="true"],
   #Hotcue8 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="true"],
   #Hotcue8 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="true"],
   #Hotcue8 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__8_jump_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__8_jump_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue8 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="true"],
   #Hotcue8 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="true"],
   #Hotcue8 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="true"],
   #Hotcue8 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="true"] {
-    image: url(skin:/paper/buttons/btn__8_jump_backward_active.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__8_jump_backward_active.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue8 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="false"][active="false"],
   #Hotcue8 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="false"][active="false"],
   #Hotcue8 WPushButton[type="jump"][displayValue="1"][direction="forward"][dark="true"][active="false"],
   #Hotcue8 WPushButton[type="jump"][displayValue="2"][direction="forward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__8_jump_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__8_jump_set.svg) no-repeat center center; color: #1e1e1e;
   }
   #Hotcue8 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="false"][active="false"],
   #Hotcue8 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="false"][active="false"],
   #Hotcue8 WPushButton[type="jump"][displayValue="1"][direction="backward"][dark="true"][active="false"],
   #Hotcue8 WPushButton[type="jump"][displayValue="2"][direction="backward"][dark="true"][active="false"] {
-    image: url(skin:/paper/buttons/btn__8_jump_backward_set.svg) no-repeat center center;
+    image: url(skin:/paper/buttons/btn__8_jump_backward_set.svg) no-repeat center center; color: #1e1e1e;
   }
 
 #SpecialCueButton_intro_start WPushButton[displayValue="0"] {
@@ -2461,10 +2461,10 @@ WPushButton#PlayDeck[value="0"] {
 
 /* Rate buttons */
 #SyncDeck[displayValue="0"] {
-  image: url(skin:/paper/buttons/btn__sync_deck.svg) no-repeat center center;
+  image: none; color: #585858;
   }
   #SyncDeck[displayValue="1"] {
-    image: url(skin:/paper/buttons/btn__sync_deck_active.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
 
 #SyncLeader[value="0"] {
@@ -2537,13 +2537,13 @@ WPushButton#PlayDeck[value="0"] {
 
 /* EQ Kill button icons H / M / L */
 #EQKillButton_High[displayValue="0"] {
-  image: url(skin:/paper/buttons/btn__eq_kill_high.svg) no-repeat center center;
+  image: none; color: #585858;
 }
 #EQKillButton_Mid[displayValue="0"] {
-  image: url(skin:/paper/buttons/btn__eq_kill_mid.svg) no-repeat center center;
+  image: none; color: #585858;
 }
 #EQKillButton_Low[displayValue="0"] {
-  image: url(skin:/paper/buttons/btn__eq_kill_low.svg) no-repeat center center;
+  image: none; color: #585858;
 }
 
 /* EQ Kill / QuickEffect dots */
@@ -2566,10 +2566,10 @@ WPushButton#PlayDeck[value="0"] {
   }
 
 #SplitCue[value="0"] {
-  image: url(skin:/paper/buttons/btn__split.svg) no-repeat center center;
+  image: none; color: #585858;
   }
   #SplitCue[value="1"] {
-    image: url(skin:/paper/buttons/btn__split_active.svg) no-repeat center center;
+    image: none; color: #1e1e1e;
   }
 
 #FxExpand[value="0"],
@@ -2673,7 +2673,7 @@ WPushButton#PlayDeck[value="0"] {
   }
 
 #NoStemLabel {
-  color: #c2c2c2;
+  color: #a2a2a2;
 }
 
 #BeatgridControlsToggle[displayValue="0"] {
@@ -2990,7 +2990,7 @@ WTrackTableView::item:selected,
   /* disabled since it interferes with selection-color
      which we use in DefaultDelegate and TableItemDelegate to
      blend the highlight color with the played/missing color.
-   color: #1a1a1a;*/
+   color: #1e1e1e;*/
   /* This is not required for painting the background,
      but it is for applying the focus outline. */
   background-color: #d9e1ee;
@@ -3001,7 +3001,7 @@ WTrackTableView::item:selected,
        Use a value between #efefef and #efefef (alternate-background-color) */
     background-color: #efefef;
     outline: 1px solid #1a1a1a;
-    color: #1a1a1a;
+    color: #1e1e1e;
   }
 
 WLibrarySidebar::item:selected:focus {
@@ -3051,7 +3051,7 @@ WLibrary QPlainTextEdit,
 #LibraryBPMSpinBox,
 /* Track label inline editor in decks and samplers */
 WTrackPropertyEditor {
-  color: #252525;
+  color: #1e1e1e;
   selection-color: #cccccc;
   selection-background-color: #303030;
   border: 1px solid #1d4fa8;
@@ -3157,7 +3157,7 @@ WSearchLineEdit QAbstractScrollArea QScrollBar {
   background: #cccccc;
   border-radius: 2px;
   padding: 1px;
-  color: #545454;
+  color: #585858;
   }
   #LibraryContainer QScrollBar:horizontal,
   WEffectSelector QAbstractScrollArea QScrollBar:horizontal,
@@ -3179,7 +3179,7 @@ WSearchLineEdit QAbstractScrollArea QScrollBar {
     width: 15px;
     border-top-left-radius: 0px;
     border-bottom-left-radius: 0px;
-    color: #444444;
+    color: #1e1e1e;
     background-color: #cccccc;
   }
   #LibraryContainer QScrollBar:vertical {
@@ -3485,7 +3485,7 @@ WSearchLineEdit::item:selected,
 #SkinSettingsLabelButton[hover="true"] {
   background-color: #d9e1ee;
   border-radius: 1px;
-  color: #1a1a1a;
+  color: #1e1e1e;
   /* remove OS focus indicator */
   outline: none;
   }
@@ -3503,7 +3503,7 @@ WSearchLineEdit::item:selected,
   WEffectChainPresetSelector::item:checked,
   WSearchLineEdit::item:checked,
   #fadeModeCombobox::item:checked {
-    color: #1a1a1a;
+    color: #1e1e1e;
   }
   /* hover over checked item */
   WEffectSelector::item:checked:selected,
@@ -3511,7 +3511,7 @@ WSearchLineEdit::item:selected,
   WSearchLineEdit::item:checked:selected,
   #fadeModeCombobox::item:checked:selected {
     background-color: #d9d9d9;
-    color: #1a1a1a;
+    color: #1e1e1e;
   }
   /* remove OS focus indicator from some buttons */
   WCueMenuPopup QPushButton:focus {
@@ -3527,7 +3527,7 @@ WTrackMenu QMenu::item:disabled,
 WTrackMenu QMenu QCheckBox:disabled,
 QLineEdit QMenu::item:disabled,
 QPlainTextEdit QMenu::item:disabled {
-  color: #b7b7b7;
+  color: #a2a2a2;
 }
 
   #MainMenu QMenu::separator,
@@ -3558,7 +3558,7 @@ QPlainTextEdit QMenu::item:disabled {
   WTrackMenu::right-arrow:selected,
   WTrackMenu QMenu::right-arrow:selected,
   WEffectChainPresetButton QMenu::right-arrow:selected {
-    image: url(skin:/paper/style/menu_arrow_white.svg);
+    image: url(skin:/paper/style/menu_arrow_ivory.svg);
   }
 
   #MainMenu QMenu::indicator:checked,
@@ -3693,7 +3693,7 @@ WSearchLineEdit { background-color: #e3e3e3; }
 WLibrary, #LibrarySplitter::handle, #SidebarBox { border: none; }
 #VuMeterBox, #VuMeterBoxMain, #VuMeterBoxMainSingle { background-color: transparent; padding: 0px; }
 #VuMeterBoxMain { qproperty-layoutSpacing: 0; }
-#MeterLabel { font-size: 9px; font-weight: bold; color: #6c6c6c; }
+#MeterLabel { font-size: 9px; font-weight: bold; color: #585858; }
 #VuMeterDeck1_Compact, #VuMeterDeck2_Compact, #VuMeterDeck3_Compact, #VuMeterDeck4_Compact, #VuMeterMain_Compact { background-color: #efefef; border: 1px solid rgba(0, 0, 0, 30); border-radius: 8px; margin: 1px 2px 2px 1px; padding: 4px 6px; }
 #LibraryContainer QScrollBar:vertical, #LibraryContainer QScrollBar:horizontal, WEffectSelector QAbstractScrollArea QScrollBar:vertical, WEffectSelector QAbstractScrollArea QScrollBar:horizontal, WEffectChainPresetSelector QAbstractScrollArea QScrollBar:vertical, WEffectChainPresetSelector QAbstractScrollArea QScrollBar:horizontal, WEffectChainPresetButton QMenu QAbstractScrollArea QScrollBar:vertical, WEffectChainPresetButton QMenu QAbstractScrollArea QScrollBar:horizontal, WSearchLineEdit QAbstractScrollArea QScrollBar:vertical, WSearchLineEdit QAbstractScrollArea QScrollBar:horizontal, QScrollBar:vertical, QScrollBar:horizontal { background: transparent; border: none; padding: 0px; margin: 0px; }
 #LibraryContainer QScrollBar:vertical, WEffectSelector QAbstractScrollArea QScrollBar:vertical, WEffectChainPresetSelector QAbstractScrollArea QScrollBar:vertical, WEffectChainPresetButton QMenu QAbstractScrollArea QScrollBar:vertical, WSearchLineEdit QAbstractScrollArea QScrollBar:vertical, QScrollBar:vertical { width: 10px; }
@@ -3702,9 +3702,9 @@ WLibrary, #LibrarySplitter::handle, #SidebarBox { border: none; }
 #LibraryContainer QScrollBar::handle:vertical, WEffectSelector QAbstractScrollArea QScrollBar::handle:vertical, WEffectChainPresetSelector QAbstractScrollArea QScrollBar::handle:vertical, WEffectChainPresetButton QMenu QAbstractScrollArea QScrollBar::handle:vertical, WSearchLineEdit QAbstractScrollArea QScrollBar::handle:vertical, QScrollBar::handle:vertical { background-color: #bdbdbd; border: none; border-radius: 3px; margin: 2px; min-height: 28px; }
 #LibraryContainer QScrollBar::handle:horizontal, WEffectSelector QAbstractScrollArea QScrollBar::handle:horizontal, WEffectChainPresetSelector QAbstractScrollArea QScrollBar::handle:horizontal, WEffectChainPresetButton QMenu QAbstractScrollArea QScrollBar::handle:horizontal, WSearchLineEdit QAbstractScrollArea QScrollBar::handle:horizontal, QScrollBar::handle:horizontal { background-color: #bdbdbd; border: none; border-radius: 3px; margin: 2px; min-width: 28px; }
 #LibraryContainer QScrollBar::handle:hover, #LibraryContainer QScrollBar::handle:pressed, WEffectSelector QAbstractScrollArea QScrollBar::handle:hover, WEffectSelector QAbstractScrollArea QScrollBar::handle:pressed, WEffectChainPresetSelector QAbstractScrollArea QScrollBar::handle:hover, WEffectChainPresetSelector QAbstractScrollArea QScrollBar::handle:pressed, WEffectChainPresetButton QMenu QAbstractScrollArea QScrollBar::handle:hover, WEffectChainPresetButton QMenu QAbstractScrollArea QScrollBar::handle:pressed, WSearchLineEdit QAbstractScrollArea QScrollBar::handle:hover, WSearchLineEdit QAbstractScrollArea QScrollBar::handle:pressed, QScrollBar::handle:hover, QScrollBar::handle:pressed { background-color: #8f8f8f; }
-#EQKillButton_High[displayValue="1"] { image: url(skin:/paper/buttons/btn__eq_kill_high_on.svg) no-repeat center center; }
-#EQKillButton_Mid[displayValue="1"] { image: url(skin:/paper/buttons/btn__eq_kill_mid_on.svg) no-repeat center center; }
-#EQKillButton_Low[displayValue="1"] { image: url(skin:/paper/buttons/btn__eq_kill_low_on.svg) no-repeat center center; }
+#EQKillButton_High[displayValue="1"] { image: none; color: #ffffff; }
+#EQKillButton_Mid[displayValue="1"] { image: none; color: #ffffff; }
+#EQKillButton_Low[displayValue="1"] { image: none; color: #ffffff; }
 #FxAssignButton3[displayValue="1"], #FxAssignButton4[displayValue="1"] { background-color: #e39a2e; }
 
 WPushButton#PlayIndicator[displayValue="1"], WPushButton#PreviewIndicator[value="1"], WPushButton#PlayDeck[displayValue="1"], WPushButton#PlayDeckMini[displayValue="1"] {
@@ -3728,7 +3728,7 @@ WTrackTableViewHeader::up-arrow, WTrackTableViewHeader::down-arrow { background-
 #ClockWidget { padding-top: 1px; }
 #LatencyBatteryContainer { qproperty-layoutAlignment: 'AlignVCenter'; qproperty-layoutSpacing: 0; }
 #LatencyMeterBox, #LatencyMeterBox[highlight="0"], #LatencyMeterBox[highlight="1"] { background-color: transparent; border: none; }
-#LatencyLabel { color: #8c8c8c; font-size: 10px; font-weight: bold; }
+#LatencyLabel { color: #585858; font-size: 10px; font-weight: bold; }
 /* No padding, so that header, rows and scrollbar touch the border. A radius of up to 3px
    leaves their square corners inside of it. */
 WTrackTableView { border: 1px solid #d9d9d9; border-radius: 3px; padding: 0px; margin: 0px; }
@@ -3763,7 +3763,7 @@ WEffectChainPresetSelector#QuickEffectSelectorLeft::drop-down, WEffectChainPrese
 WEffectChainPresetSelector#QuickEffectSelectorLeft::down-arrow, WEffectChainPresetSelector#QuickEffectSelectorRight::down-arrow, WEffectChainPresetSelector#StemQuickEffectSelector::down-arrow { width: 9px; height: 14px; }
 #XfaderSides, #XfaderSide { background-color: transparent; border: none; margin: 0px; padding: 0px; qproperty-layoutAlignment: 'AlignHCenter'; }
 #PreviewTitle { font-weight: bold; }
-#PreviewArtist, #PreviewKey { color: #6c6c6c; padding-left: 1px; }
+#PreviewArtist, #PreviewKey { color: #585858; padding-left: 1px; }
 
 /* The overlay takes the clicks and lies above the label, so the frame belongs to the label's box. */
 WPushButton#FxExpandOverlay { background-color: transparent; border: none; }
@@ -3843,3 +3843,35 @@ WVuMeterBase { background-color: #efefef; }
 #LatencyMeter WVuMeterBase { background-color: #dcdcdc; }
 
 WSpinnyBase { background-color: #efefef; }
+
+#WaveformDivider { margin: 0px; padding: 0px; border: none; background-color: transparent; }
+#WaveformDivider[highlight="0"] { background-color: #cfcfcf; }
+
+WPushButton#HotcueButton { font-size: 13px; font-weight: bold; }
+WPushButton#CueDeck, WPushButton#SyncDeck { font-size: 12px; font-weight: bold; }
+WPushButton#SplitCue { font-size: 11px; font-weight: bold; }
+#EQKillButton_High, #EQKillButton_Mid, #EQKillButton_Low { font-size: 11px; font-weight: bold; }
+/* Windows puts the arrow above the title. */
+WTrackTableViewHeader::up-arrow, WTrackTableViewHeader::down-arrow {
+  subcontrol-origin: padding; subcontrol-position: center right; right: 3px; width: 12px; height: 12px; background-color: #efefef; }
+
+/* Primary: what you read. Secondary: labels, and buttons that are off. */
+WTrackTableViewHeader, #PreviewLabel, #MainMenu, #MainMenu::item, #MainMenu QMenu, #MainMenu QMenu QCheckBox,
+WEffectSelector:!editable, WEffectSelector:!editable:on, WEffectChainPresetSelector:!editable, WEffectChainPresetSelector:!editable:on,
+#fadeModeCombobox:!editable, #fadeModeCombobox:!editable:on, WSearchLineEdit QAbstractScrollArea, WEffectSelector QAbstractScrollArea,
+WEffectChainPresetSelector QAbstractScrollArea, #fadeModeCombobox QAbstractScrollArea, #SamplerBpm, #SamplerBpmMini { color: #1e1e1e; }
+#Deck1 #ArtistText, #Deck1 #ArtistTextSmall, #Deck2 #ArtistText, #Deck2 #ArtistTextSmall, #Deck3 #ArtistText, #Deck3 #ArtistTextSmall, #Deck4 #ArtistText, #Deck4 #ArtistTextSmall, #DeckCompact1 #ArtistText, #DeckCompact1 #ArtistTextSmall, #DeckCompact2 #ArtistText, #DeckCompact2 #ArtistTextSmall, #DeckCompact3 #ArtistText, #DeckCompact3 #ArtistTextSmall, #DeckCompact4 #ArtistText, #DeckCompact4 #ArtistTextSmall, #DeckMini1 #ArtistText, #DeckMini1 #ArtistTextSmall, #DeckMini2 #ArtistText, #DeckMini2 #ArtistTextSmall, #DeckMini3 #ArtistText, #DeckMini3 #ArtistTextSmall, #DeckMini4 #ArtistText, #DeckMini4 #ArtistTextSmall, #DurationText { color: #585858; }
+#MainMenu::item:disabled, #MainMenu QMenu::item:disabled, WSearchLineEdit:disabled { color: #a2a2a2; }
+
+WEffectSelector QComboBoxPrivateContainer, WEffectChainPresetSelector QComboBoxPrivateContainer, WSearchLineEdit QComboBoxPrivateContainer, #fadeModeCombobox QComboBoxPrivateContainer { background-color: transparent; border: none; }
+#MainMenu QMenu, WLibrarySidebar QMenu, WTrackTableViewHeader QMenu, WLibraryTextBrowser QMenu, WTrackMenu, WTrackMenu QMenu, QLineEdit QMenu, QPlainTextEdit QMenu, WCoverArtMenu, WEffectChainPresetButton QMenu, WEffectSelector QAbstractItemView, WEffectChainPresetSelector QAbstractItemView, WSearchLineEdit QAbstractItemView, #fadeModeCombobox QAbstractItemView {
+  background-color: transparent; border-width: 14px; border-radius: 0px; border-image: url(skin:/paper/style/popup.svg) 14 14 14 14 stretch stretch; }
+#MainMenu QMenu WStarRating, WLibrarySidebar QMenu WStarRating, WTrackTableViewHeader QMenu WStarRating, WLibraryTextBrowser QMenu WStarRating, WTrackMenu WStarRating, WTrackMenu QMenu WStarRating, QLineEdit QMenu WStarRating, QPlainTextEdit QMenu WStarRating, WCoverArtMenu WStarRating, WEffectChainPresetButton QMenu WStarRating { background-color: #fbfbfb; }
+#MainMenu QMenu::item, #MainMenu QMenu QCheckBox, WLibrarySidebar QMenu::item, WLibrarySidebar QMenu QCheckBox, WTrackTableViewHeader QMenu::item, WTrackTableViewHeader QMenu QCheckBox, WLibraryTextBrowser QMenu::item, WLibraryTextBrowser QMenu QCheckBox, WTrackMenu::item, WTrackMenu QCheckBox, WTrackMenu QMenu::item, WTrackMenu QMenu QCheckBox, QLineEdit QMenu::item, QLineEdit QMenu QCheckBox, QPlainTextEdit QMenu::item, QPlainTextEdit QMenu QCheckBox, WCoverArtMenu::item, WCoverArtMenu QCheckBox, WEffectChainPresetButton QMenu::item, WEffectChainPresetButton QMenu QCheckBox { background-color: #fbfbfb; border-radius: 4px; }
+/* A list that scrolls on every system, not a menu. */
+WEffectSelector, WEffectChainPresetSelector, WSearchLineEdit, #fadeModeCombobox { combobox-popup: 0; }
+WEffectSelector::item, WEffectChainPresetSelector::item, WSearchLineEdit::item, #fadeModeCombobox::item { background-color: #fbfbfb; }
+#MainMenu QMenu::item:selected, #MainMenu QMenu QCheckBox:hover, #MainMenu QMenu QCheckBox:focus, WLibrarySidebar QMenu::item:selected, WLibrarySidebar QMenu QCheckBox:hover, WLibrarySidebar QMenu QCheckBox:focus, WTrackTableViewHeader QMenu::item:selected, WTrackTableViewHeader QMenu QCheckBox:hover, WTrackTableViewHeader QMenu QCheckBox:focus, WLibraryTextBrowser QMenu::item:selected, WLibraryTextBrowser QMenu QCheckBox:hover, WLibraryTextBrowser QMenu QCheckBox:focus, WTrackMenu::item:selected, WTrackMenu QCheckBox:hover, WTrackMenu QCheckBox:focus, WTrackMenu QMenu::item:selected, WTrackMenu QMenu QCheckBox:hover, WTrackMenu QMenu QCheckBox:focus, QLineEdit QMenu::item:selected, QLineEdit QMenu QCheckBox:hover, QLineEdit QMenu QCheckBox:focus, QPlainTextEdit QMenu::item:selected, QPlainTextEdit QMenu QCheckBox:hover, QPlainTextEdit QMenu QCheckBox:focus, WCoverArtMenu::item:selected, WCoverArtMenu QCheckBox:hover, WCoverArtMenu QCheckBox:focus, WEffectChainPresetButton QMenu::item:selected, WEffectChainPresetButton QMenu QCheckBox:hover, WEffectChainPresetButton QMenu QCheckBox:focus, WEffectSelector::item:selected, WEffectChainPresetSelector::item:selected, WSearchLineEdit::item:selected, #fadeModeCombobox::item:selected { background-color: #d9e1ee; color: #1e1e1e; }
+#MainMenu QMenu::separator, WLibrarySidebar QMenu::separator, WTrackTableViewHeader QMenu::separator, WLibraryTextBrowser QMenu::separator, WTrackMenu::separator, WTrackMenu QMenu::separator, QLineEdit QMenu::separator, QPlainTextEdit QMenu::separator, WCoverArtMenu::separator, WEffectChainPresetButton QMenu::separator { height: 1px; margin: 4px 8px; border: none; background-color: #dcdcdc; }
+QToolTip, WCueMenuPopup { background-color: #fbfbfb; border: 1px solid #c6c6c6; }
+WCueMenuPopup QLabel { background-color: #fbfbfb; }

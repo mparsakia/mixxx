@@ -960,3 +960,174 @@ s += f"""
 WSpinnyBase {{ background-color: {PANEL}; }}
 """
 open(p, 'w').write(s)
+
+# --- big waveforms: a thin line between two decks while one of them is empty -------------------
+# Two groups on top of each other, one for each deck. Empty decks have the highlight 0.
+def divider(a, b, four=False):
+    def line(deck, inner):
+        return f'<WidgetGroup><ObjectName>WaveformDivider</ObjectName><Layout>horizontal</Layout><Size>1me,1f</Size><Children>{inner}</Children><Connection><ConfigKey>[Channel{deck}],track_loaded</ConfigKey><BindProperty>highlight</BindProperty></Connection>' + ('<Connection><ConfigKey persist="true">[Skin],show_4decks</ConfigKey><BindProperty>visible</BindProperty></Connection>' if four else '') + '</WidgetGroup>'
+    return line(a, line(b, ''))
+s = open(f'{OUT}/waveforms_container.xml').read()
+start = '<WidgetGroup>\n                <Layout>horizontal</Layout>\n                <SizePolicy>me,me</SizePolicy>\n                <Children>\n                  <Template src="skin:/waveform.xml">'
+assert s.count(start) == 4
+parts = s.split(start)
+s = parts[0] + start + parts[1] + divider(3, 1, True) + start + parts[2] + divider(1, 2) + start + parts[3] + divider(2, 4, True) + start + parts[4]
+write('waveforms_container.xml', s)
+s = open(p).read()
+s += """
+#WaveformDivider { margin: 0px; padding: 0px; border: none; background-color: transparent; }
+#WaveformDivider[highlight="0"] { background-color: #cfcfcf; }
+"""
+open(p, 'w').write(s)
+
+import glob
+# --- sharp at 100 percent: labels are text ------------------------------------------------------
+# The originals are images of text with an outline. Text snaps to the pixels, images do not.
+def last_fill(name):
+    return re.findall(r'fill="(#[0-9a-f]+)"', open(f'{OUT}/paper/buttons/{name}.svg').read())[-1]
+s = open(p).read()
+label = r'btn__(?:[1-8](?:_active|_active_dark)?|cue_deck(?:_active)?|sync_deck(?:_active)?|eq_kill_(?:high|mid|low)(?:_on)?|split(?:_active)?)'
+def as_text(m):
+    name = m[1].replace('btn__1', 'btn__2')  # The 1 is a path.
+    return f'image: none; color: {last_fill(name)};'
+s, n = re.subn(rf'image: url\(skin:/paper/buttons/({label})\.svg\) no-repeat center center;', as_text, s); assert n > 30, n
+# The arrows of saved loops and jumps stay images. The number in them is text too.
+s, n = re.subn(r'(image: url\(skin:/paper/buttons/btn__[1-8]_(?:loop|jump)\w*\.svg\) no-repeat center center;)', rf'\1 color: {INK};', s); assert n >= 16, n
+s += f"""
+WPushButton#HotcueButton {{ font-size: 13px; font-weight: bold; }}
+WPushButton#CueDeck, WPushButton#SyncDeck {{ font-size: 12px; font-weight: bold; }}
+WPushButton#SplitCue {{ font-size: 11px; font-weight: bold; }}
+#EQKillButton_High, #EQKillButton_Mid, #EQKillButton_Low {{ font-size: 11px; font-weight: bold; }}
+/* Windows puts the arrow above the title. */
+WTrackTableViewHeader::up-arrow, WTrackTableViewHeader::down-arrow {{
+  subcontrol-origin: padding; subcontrol-position: center right; right: 3px; width: 12px; height: 12px; background-color: #efefef; }}
+"""
+open(p, 'w').write(s)
+for f in glob.glob(f'{OUT}/paper/buttons/btn__[1-8]_loop*.svg') + glob.glob(f'{OUT}/paper/buttons/btn__[1-8]_jump*.svg'):
+    s = open(f).read()
+    s = re.sub(r'<text\b.*?</text>', '', s, flags=re.S)
+    s = re.sub(r'<g [^>]*aria-label="1"[^>]*>.*?</g>', '', s, flags=re.S)
+    open(f, 'w').write(s)
+number = r'(<Number>\d</Number>)'
+for f in ('controls/button_hotcue.xml', 'controls/button_hotcue_soft.xml'):
+    edit(f, (number, r'\1<Text><Variable name="number"/></Text><Alignment>center</Alignment>'))
+for f in ('decks/row_5_transportLoopJump.xml', 'decks/row_5_transportLoopJump_compact.xml'):
+    s = open(f'{OUT}/{f}').read()
+    a = s.index('<ObjectName>CueDeck</ObjectName>'); b = s.index('</CueButton>', a)
+    cue, n = re.subn(r'<Variable name="state_[01]_text"/>', 'CUE', s[a:b]); assert n == 2
+    write(f, s[:a] + cue.replace('<Variable name="Align"/>', 'center') + s[b:])
+for f in ('decks/rate_controls.xml', 'decks/rate_controls_compact.xml'):
+    s = open(f'{OUT}/{f}').read()
+    a = s.index('<ObjectName>SyncDeck</ObjectName>'); k = s.index('<NumberStates>2</NumberStates>', a) + len('<NumberStates>2</NumberStates>')
+    write(f, s[:k] + ''.join(f'<State><Number>{i}</Number><Text>SYNC</Text><Alignment>center</Alignment></State>' for i in (0, 1)) + s[k:])
+s = open(f'{OUT}/mixer/mixer_headphone.xml').read()
+a = s.index('<ObjectName>SplitCue</ObjectName>'); b = s.index('</PushButton>', a)
+split = re.sub(r'\s*<(Unpressed|Pressed)\b.*?</\1>', '', s[a:b], flags=re.S)
+write('mixer/mixer_headphone.xml', s[:a] + re.sub(number, r'\1<Text>SPLIT</Text><Alignment>center</Alignment>', split) + s[b:])
+for f in ('mixer/channel_left.xml', 'mixer/channel_right.xml', 'mixer/channel_4decks.xml'):
+    edit(f, (r'(<SetVariable name="EqRange">([HML])\w+</SetVariable>)', r'\1<SetVariable name="EqLetter">\2</SetVariable>'))
+for f in ('mixer/eq_knob_left.xml', 'mixer/eq_knob_right.xml', 'mixer/eq_knob_4decks.xml'):
+    s = open(f'{OUT}/{f}').read()
+    a = s.index('<ObjectName>EQKillButton_'); b = s.index('</EffectPushButton>', a)
+    write(f, s[:a] + re.sub(number, r'\1<Text><Variable name="EqLetter"/></Text><Alignment>center</Alignment>', s[a:b]) + s[b:])
+
+# --- sharp at 100 percent: icons in their exact size --------------------------------------------
+# A button of 26 pixels has room for 22, so an image of 24 was scaled down, off the pixel grid.
+def crop(name, x, y):
+    f = f'{OUT}/paper/buttons/{name}'; s = open(f).read()
+    w, h = (int(v) for v in re.search(r'viewBox="0 0 (\d+) (\d+)"', s).groups())
+    s = s.replace(f'viewBox="0 0 {w} {h}"', f'viewBox="{x} {y} {w - 2 * x} {h - 2 * y}"', 1)
+    s = re.sub(r'(<svg\b[^>]*?\s)width="\d+"', rf'\g<1>width="{2 * (w - 2 * x)}"', s, count=1)
+    s = re.sub(r'(<svg\b[^>]*?\s)height="\d+"', rf'\g<1>height="{2 * (h - 2 * y)}"', s, count=1)
+    open(f, 'w').write(s)
+for f in sorted(os.listdir(f'{OUT}/paper/buttons')):
+    if not f.startswith('btn__'): continue
+    box = re.search(r'viewBox="0 0 (\d+) (\d+)"', open(f'{OUT}/paper/buttons/{f}').read())
+    size = tuple(int(v) for v in box.groups()) if box else ()
+    if size == (24, 24): crop(f, 1, 1)
+    elif size in ((20, 24), (18, 24), (50, 24)): crop(f, 0, 1)
+    elif f.startswith('btn__key_') and size == (20, 20): crop(f, 1, 1)
+# Pause was pale gray, which is hard to see on orange.
+for name in ('pause_sampler', 'pause_deck_mini', 'lib_preview_pause'):
+    f = f'{OUT}/paper/buttons/btn__{name}.svg'; s = open(f).read(); assert '#cdcdcd' in s
+    open(f, 'w').write(s.replace('#cdcdcd', INK))
+
+# --- sharp at 100 percent: the record. Fewer and clearer grooves, a needle without a soft shadow -
+def svg(size, box, b): return f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {box} {box}">{b}</svg>'
+write('paper/style/spinny_bg.svg', svg(120, 120, '<rect width="120" height="120" fill="#efefef"/><circle cx="60" cy="60" r="56" fill="#dedede" stroke="#b4b4b4" stroke-width="2"/>'
+      + ''.join(f'<circle cx="60" cy="60" r="{r}" fill="none" stroke="#cccccc" stroke-width="2"/>' for r in (44, 32)) + '<circle cx="60" cy="60" r="19" fill="#f7f7f7" stroke="#bcbcbc" stroke-width="2"/>'))
+for name, c in (('spinny_indicator', '#9a9a9a'), ('spinny_indicator_playing', '#ffffff')):
+    write(f'paper/style/{name}.svg', svg(440, 110, f'<rect x="48.6" y="4.5" width="12.8" height="37" rx="6.4" fill="#2b2b2b"/><rect x="51" y="6.9" width="8" height="32.2" rx="4" fill="{c}"/>'))
+
+# --- drag the gap between the decks and the library ---------------------------------------------
+# Three panes: waveforms, decks and racks (always their own height), library.
+s = open(f'{OUT}/skin.xml').read()
+s = one(s, '<SplitSizes>230,600</SplitSizes>', '<SplitSizes>270,210,480</SplitSizes><StretchFactors>0,0,1</StretchFactors>')
+s = one(s, '[Skin],stackedWaveforms_splitSize', '[Paper],main_split_sizes')
+s = one(s, '<Collapsible>0,0</Collapsible>', '<Collapsible>0,0,0</Collapsible>')
+a = s.index('<ObjectName>DecksMixerContainer</ObjectName>'); b = s.index('<SingletonContainer>', a); c = s.index('</SingletonContainer>', b) + len('</SingletonContainer>')
+head = one(s[a:b], '<SizePolicy>me,me</SizePolicy>', '<SizePolicy>me,max</SizePolicy>') if s[a:b].count('<SizePolicy>me,me</SizePolicy>') == 1 else s[a:b].replace('<SizePolicy>me,me</SizePolicy>', '<SizePolicy>me,max</SizePolicy>', 1)
+s = s[:a] + head + '</Children></WidgetGroup><WidgetGroup><Layout>vertical</Layout><SizePolicy>me,me</SizePolicy><Children>' + s[b:]
+write('skin.xml', s)
+
+# --- three text colors --------------------------------------------------------------------------
+PRIMARY, SECONDARY, DISABLED = INK, '#585858', '#a2a2a2'
+SCHEME = {PRIMARY: '#444444 #262626 #1a1a1a #2c2c2c #252525', SECONDARY: '#666666 #606060 #6c6c6c #696969 #545454 #787878 #8c8c8c', DISABLED: '#c2c2c2 #c4c4c4 #b7b7b7'}
+SCHEME = {old: new for new, olds in SCHEME.items() for old in olds.split()}
+s = re.sub(r'(?<![-\w])color:\s*(#[0-9a-f]{6})', lambda m: 'color: ' + SCHEME.get(m[1], m[1]), open(p).read())
+decks = [f'#{d}{n}' for d in ('Deck', 'DeckCompact', 'DeckMini') for n in range(1, 5)]
+s += f"""
+/* Primary: what you read. Secondary: labels, and buttons that are off. */
+WTrackTableViewHeader, #PreviewLabel, #MainMenu, #MainMenu::item, #MainMenu QMenu, #MainMenu QMenu QCheckBox,
+WEffectSelector:!editable, WEffectSelector:!editable:on, WEffectChainPresetSelector:!editable, WEffectChainPresetSelector:!editable:on,
+#fadeModeCombobox:!editable, #fadeModeCombobox:!editable:on, WSearchLineEdit QAbstractScrollArea, WEffectSelector QAbstractScrollArea,
+WEffectChainPresetSelector QAbstractScrollArea, #fadeModeCombobox QAbstractScrollArea, #SamplerBpm, #SamplerBpmMini {{ color: {PRIMARY}; }}
+{', '.join(f'{d} #ArtistText, {d} #ArtistTextSmall' for d in decks)}, #DurationText {{ color: {SECONDARY}; }}
+#MainMenu::item:disabled, #MainMenu QMenu::item:disabled, WSearchLineEdit:disabled {{ color: {DISABLED}; }}
+"""
+open(p, 'w').write(s)
+# Icons follow the text.
+for f in glob.glob(f'{OUT}/paper/buttons/btn__*.svg'):
+    s = open(f).read()
+    open(f, 'w').write(re.sub(r'#[0-9a-f]{6}', lambda m: SCHEME.get(m[0], m[0]) if SCHEME.get(m[0]) != DISABLED else m[0], s))
+
+# --- menus and lists ----------------------------------------------------------------------------
+# A white card with a shadow. SoftPopups is the width of the shadow, the rest of the border is the round corner.
+SHADOW, CORNER = 8, 6
+EDGE = SHADOW + CORNER; W = 2 * EDGE + 20
+layers = ''.join(f'<rect x="{SHADOW - i}" y="{SHADOW - i + 2}" width="{W - 2 * (SHADOW - i)}" height="{W - 2 * (SHADOW - i) - 1}" rx="{CORNER + i}" fill="#000000" fill-opacity="{0.008 + 0.004 * (6 - i):.3f}"/>' for i in range(6, -1, -1))
+write('paper/style/popup.svg', f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{W}" viewBox="0 0 {W} {W}">{layers}'
+      f'<rect x="{SHADOW}" y="{SHADOW}" width="{W - 2 * SHADOW}" height="{W - 2 * SHADOW}" rx="{CORNER}" fill="#c6c6c6"/>'
+      f'<rect x="{SHADOW + 1}" y="{SHADOW + 1}" width="{W - 2 * SHADOW - 2}" height="{W - 2 * SHADOW - 2}" rx="{CORNER - 1}" fill="{KEY}"/></svg>')
+s = open(f'{OUT}/skin.xml').read()
+write('skin.xml', one(s, '</manifest>', f'</manifest>\n  <SoftPopups>{SHADOW}</SoftPopups>'))
+MENUS = ['#MainMenu QMenu', 'WLibrarySidebar QMenu', 'WTrackTableViewHeader QMenu', 'WLibraryTextBrowser QMenu', 'WTrackMenu', 'WTrackMenu QMenu', 'QLineEdit QMenu', 'QPlainTextEdit QMenu', 'WCoverArtMenu', 'WEffectChainPresetButton QMenu']
+LISTS = ['WEffectSelector', 'WEffectChainPresetSelector', 'WSearchLineEdit', '#fadeModeCombobox']
+def each(names, *parts): return ', '.join(n + part for n in names for part in parts)
+s = open(p).read()
+s = s.replace('menu_arrow_white.svg', 'menu_arrow_ivory.svg')
+s += f"""
+{each(LISTS, ' QComboBoxPrivateContainer')} {{ background-color: transparent; border: none; }}
+{each(MENUS, '')}, {each(LISTS, ' QAbstractItemView')} {{
+  background-color: transparent; border-width: {EDGE}px; border-radius: 0px; border-image: url(skin:/paper/style/popup.svg) {EDGE} {EDGE} {EDGE} {EDGE} stretch stretch; }}
+{each(MENUS, ' WStarRating')} {{ background-color: {KEY}; }}
+{each(MENUS, '::item', ' QCheckBox')} {{ background-color: {KEY}; border-radius: 4px; }}
+/* A list that scrolls on every system, not a menu. */
+{each(LISTS, '')} {{ combobox-popup: 0; }}
+{each(LISTS, "::item")} {{ background-color: {KEY}; }}
+{each(MENUS, '::item:selected', ' QCheckBox:hover', ' QCheckBox:focus')}, {each(LISTS, '::item:selected')} {{ background-color: {ROW_ON}; color: {PRIMARY}; }}
+{each(MENUS, '::separator')} {{ height: 1px; margin: 4px 8px; border: none; background-color: #dcdcdc; }}
+QToolTip, WCueMenuPopup {{ background-color: {KEY}; border: 1px solid #c6c6c6; }}
+WCueMenuPopup QLabel {{ background-color: {KEY}; }}
+"""
+open(p, 'w').write(s)
+
+# The longest key name is twice as long as the others.
+s = open(f'{OUT}/decks/key_controls.xml').read(); assert s.count('<MinimumSize>30,') >= 1 and s.count('<MaximumSize>65,') >= 1
+write('decks/key_controls.xml', s.replace('<MinimumSize>30,', '<MinimumSize>86,').replace('<MaximumSize>65,', '<MaximumSize>96,').replace('<MaximumSize>142,', '<MaximumSize>176,'))
+edit('decks/deck_mini.xml', (r'(<ObjectName>KeyTextSmall</ObjectName>.*?<Size>)44min', r'\g<1>84min'))
+
+# The filter knob stays when no filter is selected, so that it can be set before one is.
+for side in ('left', 'right', '4decks'):
+    edit(f'mixer/quick_effect_knob_{side}.xml', (r'\s*<Connection>\s*<ConfigKey><Variable name="QuickEffectGroup"/>,loaded_chain_preset</ConfigKey>.*?</Connection>', ''))
+edit('decks/row_1_keyVinylFx.xml', (r'<MaximumSize>142,', '<MaximumSize>176,'))

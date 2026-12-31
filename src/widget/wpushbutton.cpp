@@ -323,6 +323,11 @@ void WPushButton::paintOnDevice(QPaintDevice* pd, int idx) {
     QStyleOption option;
     option.initFrom(this);
     std::unique_ptr<QStylePainter> p(pd ? new QStylePainter(pd, this) : new QStylePainter(this));
+    if (pd) {
+        // Only a painter for the widget itself starts with its font and color.
+        p->setFont(font());
+        p->setPen(palette().color(foregroundRole()));
+    }
     p->drawPrimitive(QStyle::PE_Widget, option);
 
     if (m_iNoStates == 0) {
@@ -584,6 +589,8 @@ void WPushButton::LongPressLatching::start() {
             static_cast<int>(
                     m_pButton->height() * m_pButton->devicePixelRatio()));
     m_preLongPressPixmap.setDevicePixelRatio(m_pButton->devicePixelRatio());
+    // Skins can have buttons with round corners or margins.
+    m_preLongPressPixmap.fill(Qt::transparent);
     m_pButton->paintOnDevice(&m_preLongPressPixmap, 0);
     // ... and start the long press latching animation
     m_sinceStart.start();

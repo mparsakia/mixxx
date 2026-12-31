@@ -201,7 +201,7 @@
                         <TooltipId>visual_key</TooltipId>
                         <ObjectName>KeyTextSmall</ObjectName>
                         <Channel><Variable name="ChanNum"/></Channel>
-                        <Size>44min,23f</Size>
+                        <Size>84min,23f</Size>
                         <Alignment>center</Alignment>
                         <Elide>right</Elide>
                         <Connection>

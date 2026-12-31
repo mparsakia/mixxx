@@ -24,6 +24,11 @@ inline TrackModel* asTrackModel(
     return pTrackModel;
 }
 
+/// The width of a square cover that fits into the cell.
+inline int coverWidth(const QSize& cell, double scaleFactor) {
+    return static_cast<int>(std::min(cell.width(), cell.height()) * scaleFactor);
+}
+
 } // anonymous namespace
 
 CoverArtDelegate::CoverArtDelegate(QTableView* parent)
@@ -88,14 +93,13 @@ void CoverArtDelegate::slotInhibitLazyLoading(
         return;
     }
     const double scaleFactor = m_pTableView->devicePixelRatioF();
-    const int width = static_cast<int>(m_pTableView->columnWidth(m_column) * scaleFactor);
 
     for (int row : std::as_const(m_cacheMissRows)) {
         const QModelIndex index = m_pTableView->model()->index(row, m_column);
         const QRect rect = m_pTableView->visualRect(index);
         if (rect.intersects(m_pTableView->rect())) {
             const CoverInfo coverInfo = m_pTrackModel->getCoverInfo(index);
-            requestUncachedCover(coverInfo, width, row);
+            requestUncachedCover(coverInfo, coverWidth(rect.size(), scaleFactor), row);
         }
     }
     m_cacheMissRows.clear();
@@ -134,7 +138,7 @@ void CoverArtDelegate::paintItem(
             return;
         }
         const double scaleFactor = m_pTableView->devicePixelRatioF();
-        const int width = static_cast<int>(option.rect.width() * scaleFactor);
+        const int width = coverWidth(option.rect.size(), scaleFactor);
         QPixmap pixmap = CoverArtCache::getCachedCover(coverInfo, width);
         if (pixmap.isNull()) {
             // Cache miss
@@ -151,7 +155,16 @@ void CoverArtDelegate::paintItem(
         } else {
             // Cache hit
             pixmap.setDevicePixelRatio(scaleFactor);
-            painter->drawPixmap(option.rect.topLeft(), pixmap);
+            // Show the whole cover in the center of the cell, also if it is not square.
+            QSizeF size = pixmap.deviceIndependentSize();
+            if (size.height() > option.rect.height()) {
+                size.scale(option.rect.size(), Qt::KeepAspectRatio);
+            }
+            QRect rect(QPoint(), size.toSize());
+            rect.moveCenter(option.rect.center());
+            paintItemBackground(painter, option, index);
+            painter->setRenderHint(QPainter::SmoothPixmapTransform);
+            painter->drawPixmap(rect, pixmap);
             drewPixmap = true;
         }
     }

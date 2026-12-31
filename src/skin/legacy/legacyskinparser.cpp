@@ -32,6 +32,7 @@
 #include "util/xml.h"
 #include "waveform/vsyncthread.h"
 #include "waveform/waveformwidgetfactory.h"
+#include "widget/softpopups.h"
 #include "widget/controlwidgetconnection.h"
 #include "widget/wbasewidget.h"
 #include "widget/wbattery.h"
@@ -445,6 +446,11 @@ QWidget* LegacySkinParser::parseSkin(const QString& skinPath, QWidget* pParent) 
     // We have now registered all widgets with mappable connections.
     // Trigger creation/population of shortcut tooltips.
     m_pKeyboard->updateWidgetShortcuts();
+
+    const int softPopupBorder = m_pContext->selectInt(skinDocument, "SoftPopups");
+    if (softPopupBorder > 0) {
+        new SoftPopups(softPopupBorder, widgets[0]);
+    }
 
     return widgets[0];
 }

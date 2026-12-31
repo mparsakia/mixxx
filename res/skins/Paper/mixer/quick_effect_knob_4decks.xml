@@ -109,14 +109,6 @@
               <WidgetGroup><Size>2f,0min</Size></WidgetGroup>
 
             </Children>
-            <Connection>
-              <ConfigKey><Variable name="QuickEffectGroup"/>,loaded_chain_preset</ConfigKey>
-              <Transform>
-                <IsEqual>0</IsEqual>
-                <Not/>
-              </Transform>
-              <BindProperty>visible</BindProperty>
-            </Connection>
           </WidgetGroup><!-- /Kill button + knob -->
 
         </Children>

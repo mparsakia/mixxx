@@ -51,6 +51,12 @@ void WCueButton::mouseMoveEvent(QMouseEvent* pEvent) {
         return;
     }
 
+    // A drag blocks the user interface on some systems. Start it only when the pointer
+    // leaves the button, not when the mouse moves a little while the button is held.
+    if (rect().contains(pEvent->position().toPoint())) {
+        return;
+    }
+
     if (DragAndDropHelper::mouseMoveInitiatesDrag(pEvent)) {
         const TrackId id = pTrack->getId();
         VERIFY_OR_DEBUG_ASSERT(id.isValid()) {

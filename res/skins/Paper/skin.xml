@@ -120,6 +120,7 @@
       <attribute persist="false" config_key="[EffectRack1_EffectUnit4],group_[BusTalkover]_enable">0</attribute>
     </attributes>
   </manifest>
+  <SoftPopups>8</SoftPopups>
 
   <Schemes>
     <Scheme>
@@ -374,9 +375,9 @@
                   <ObjectName>WaveformSplitter</ObjectName>
                   <Orientation>vertical</Orientation>
                   <SizePolicy>me,min</SizePolicy>
-                  <SplitSizes>230,600</SplitSizes>
-                  <SplitSizesConfigKey>[Skin],stackedWaveforms_splitSize</SplitSizesConfigKey>
-                  <Collapsible>0,0</Collapsible>
+                  <SplitSizes>270,210,480</SplitSizes><StretchFactors>0,0,1</StretchFactors>
+                  <SplitSizesConfigKey>[Paper],main_split_sizes</SplitSizesConfigKey>
+                  <Collapsible>0,0,0</Collapsible>
                   <Children>
 
                     <WidgetGroup>
@@ -394,7 +395,7 @@
                     <WidgetGroup>
                       <ObjectName>DecksMixerContainer</ObjectName>
                       <Layout>vertical</Layout>
-                      <SizePolicy>me,me</SizePolicy>
+                      <SizePolicy>me,max</SizePolicy>
                       <Children>
                         <WidgetGroup><!-- Top spacer when waveforms are hidden -->
                           <ObjectName>ToolbarDeckSpacer</ObjectName>
@@ -419,7 +420,7 @@
                         <Template src="skin:/samplers_rack.xml"/>
                         <Template src="skin:/mic_aux_rack.xml"/>
 
-                        <SingletonContainer>
+                        </Children></WidgetGroup><WidgetGroup><Layout>vertical</Layout><SizePolicy>me,me</SizePolicy><Children><SingletonContainer>
                           <ObjectName>LibrarySingleton</ObjectName>
                         </SingletonContainer>
                       </Children>

@@ -22,6 +22,8 @@ class WSplitter : public QSplitter, public WBaseWidget {
     void slotSplitterMoved();
 
   private:
+    void shrinkToContent();
+
     UserSettingsPointer m_pConfig;
     ConfigKey m_configKey;
 };

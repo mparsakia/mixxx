@@ -31,15 +31,15 @@
                     <DndRectMargin><Variable name="DndRectMarginHotcueBtn"/></DndRectMargin>
                     <State>
                       <Number>0</Number>
-                      <Text><Variable name="state_0_text"/></Text>
-                      <Alignment><Variable name="Align"/></Alignment>
+                      <Text>CUE</Text>
+                      <Alignment>center</Alignment>
                       <Unpressed scalemode="STRETCH">skin:/<Variable name="BtnScheme"/>/buttons/btn_<Variable name="BtnType"/>_medium.svg</Unpressed>
                       <Pressed scalemode="STRETCH">skin:/<Variable name="BtnScheme"/>/buttons/btn_<Variable name="BtnType"/>_medium_active.svg</Pressed>
                     </State>
                     <State>
                       <Number>1</Number>
-                      <Text><Variable name="state_1_text"/></Text>
-                      <Alignment><Variable name="Align"/></Alignment>
+                      <Text>CUE</Text>
+                      <Alignment>center</Alignment>
                       <Unpressed scalemode="STRETCH">skin:/<Variable name="BtnScheme"/>/buttons/btn_<Variable name="BtnType"/>_medium_set.svg</Unpressed>
                       <Pressed scalemode="STRETCH">skin:/<Variable name="BtnScheme"/>/buttons/btn_<Variable name="BtnType"/>_medium_active.svg</Pressed>
                     </State>

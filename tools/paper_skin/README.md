@@ -24,7 +24,10 @@ Other skins opt in to these by setting the same elements, and look the same with
 - `<BarStackBackground>` in `<Visual>` is the color that bars between the beats fade to.
 - `<BarPitch>` and `<BarWidth>` in `<Overview>` draw the overview as bars. `<BarStack>` stacks them in the same way.
 - `<OverviewBarPitch>` in `<Library>` draws the overview column as bars. It finds the sections of a track, and
-  gives each one the `<Signal...Color>` of the band that leads it.
+  gives each one a `<Signal...Color>`: low while the bass plays, otherwise mid or high.
+- `<StretchFactors>` in `<Splitter>` says which children take the space when the window or a child changes its size.
+- `<SoftPopups>` in `<skin>` makes the windows of menus and lists transparent, so that a border image can draw round
+  corners and a shadow. The number is the width of the shadow. On Linux this needs a compositor.
 - `<IconDir>` in `<LibrarySidebar>` replaces the sidebar icons.
 - `<SegmentLength>` in `<VuMeter>` lights whole segments, given in pixels of the meter image.
 - `<PathForegroundPlaying>` in `<Spinny>` is the needle of a playing deck.

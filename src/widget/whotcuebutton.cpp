@@ -240,6 +240,11 @@ void WHotcueButton::mouseMoveEvent(QMouseEvent* pEvent) {
         return;
     }
 
+    // See WCueButton::mouseMoveEvent()
+    if (rect().contains(pEvent->position().toPoint())) {
+        return;
+    }
+
     if (DragAndDropHelper::mouseMoveInitiatesDrag(pEvent)) {
         const TrackId id = pTrack->getId();
         VERIFY_OR_DEBUG_ASSERT(id.isValid()) {
