@@ -21,6 +21,9 @@ GOOD TO KNOW
   for your sound card and controller.
 - Everything too small or too big? Change Options > Preferences >
   Interface > "HiDPI / Retina scaling" and restart.
+- Your antivirus may check the app on its first start, and Mixxx may warn
+  about OpenGL while it does. Let the check finish, close Mixxx and start
+  it again.
 - No bars? Open Options > Preferences > Waveforms and choose the type
   "Filtered".
 

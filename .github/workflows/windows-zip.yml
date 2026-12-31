@@ -19,7 +19,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       # Commit of the build to pack.
-      BUILD: 52b05f4301
+      BUILD: ea9697b104
     steps:
       - uses: actions/checkout@v4
       - name: Get the installer
@@ -103,6 +103,11 @@ jobs:
             [Windows.Forms.SendKeys]::SendWait("{ENTER}")
             Start-Sleep 25
             Shot $name
+            if ($name -eq "repaired") {
+              [Windows.Forms.SendKeys]::SendWait("%l")
+              Start-Sleep 3
+              Shot "menu"
+            }
             Stop-Process -Name mixxx -Force
             Start-Sleep 5
           }
@@ -112,6 +117,11 @@ jobs:
           $settings = "$env:LOCALAPPDATA\Mixxx Paper"
           Get-Content "$settings\mixxx.cfg"
           Get-Content "$settings\mixxx.log" | Select-String "OpenGL|Loaded skin|aveform|Critical|Fatal" | Select-Object -First 60
+          # The launcher turns the bars on again after a start without OpenGL.
+          (Get-Content "$settings\mixxx.cfg") -replace "^WaveformType .*", "WaveformType 0" | Set-Content "$settings\mixxx.cfg"
+          "Before: " + (Select-String "^WaveformType" "$settings\mixxx.cfg").Line
+          Try-Paper "repaired"
+          "After: " + (Select-String "^WaveformType" "$settings\mixxx.cfg").Line
           # Windows often enlarges to 125 or 150 percent.
           $env:QT_SCALE_FACTOR = "1.25"
           Try-Paper "scaled125"
@@ -124,6 +134,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Mixxx-Paper-Windows-52b05f4301
+          name: Mixxx-Paper-Windows-ea9697b104
           path: out
           if-no-files-found: error
