@@ -1,0 +1,99 @@
+# Packs the Windows installer of a finished "paper-skin" build as a folder that starts without
+# installation, and starts it once.
+name: Windows zip
+
+on:
+  push:
+    branches:
+      - "paper/windows-zip"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  pack:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # Commit of the build to pack.
+      BUILD: 71654ad3e7
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the installer
+        shell: bash
+        run: |
+          name="mixxx-$BUILD-amd64.msi"
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name" --jq '.artifacts[0].id')
+          echo "artifact $id"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > download
+          # The artifact is the installer itself, or a zip that contains it.
+          if [ "$(head -c 2 download)" = PK ]; then 7z x download -oinstaller; mv installer/*.msi mixxx.msi; else mv download mixxx.msi; fi
+          ls -l mixxx.msi
+      - name: Unpack and add the launcher
+        shell: pwsh
+        run: |
+          $unpacked = "$env:RUNNER_TEMP\unpacked"
+          $p = Start-Process msiexec -Wait -PassThru -ArgumentList "/a `"$PWD\mixxx.msi`" /qn TARGETDIR=`"$unpacked`""
+          if ($p.ExitCode -ne 0) { throw "msiexec: $($p.ExitCode)" }
+          $exe = Get-ChildItem $unpacked -Recurse -Filter mixxx.exe | Select-Object -First 1
+          if (-not $exe) { throw "mixxx.exe not found" }
+          $out = "$PWD\out\Mixxx Paper"
+          New-Item -ItemType Directory $out | Out-Null
+          Copy-Item $exe.DirectoryName "$out\app" -Recurse
+          Copy-Item files\defaults\mixxx.cfg "$out\app\paper-defaults.cfg"
+          Copy-Item files\paper-scale.ps1 "$out\app"
+          # cmd and Notepad expect Windows line ends.
+          foreach ($f in "Start Mixxx Paper.bat", "README.txt") {
+            $text = (Get-Content -Raw "files\$f").Replace("`r", "").Replace("@COMMIT@", $env:BUILD).Replace("`n", "`r`n")
+            [IO.File]::WriteAllText("$out\$f", $text)
+          }
+          if (-not (Test-Path "$out\app\skins\Paper\skin.xml")) { throw "Paper skin missing" }
+          Get-ChildItem "$out", "$out\app" | Format-Table Name, Length
+          "{0:N0} MB" -f ((Get-ChildItem $out -Recurse | Measure-Object Length -Sum).Sum / 1MB)
+      - name: Start it
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Shot($name) {
+            $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $i = New-Object Drawing.Bitmap $b.Width, $b.Height
+            [Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location, [Drawing.Point]::Empty, $b.Size)
+            $m = New-Object IO.MemoryStream
+            $i.Save($m, [Drawing.Imaging.ImageFormat]::Jpeg)
+            "SHOT-$name " + [Convert]::ToBase64String($m.ToArray())
+          }
+          # A common screen size. The runner starts with a smaller one.
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Continue
+          # Test a copy, so that nothing from this run ends up in the package.
+          Copy-Item "out\Mixxx Paper" "$env:RUNNER_TEMP\Test Folder" -Recurse
+          & "$env:RUNNER_TEMP\Test Folder\Start Mixxx Paper.bat"
+          Start-Sleep 45
+          Shot "first"
+          # Close the question for the music folder.
+          [Windows.Forms.SendKeys]::SendWait("{ESC}")
+          Start-Sleep 45
+          Shot "second"
+          $settings = "$env:LOCALAPPDATA\Mixxx Paper"
+          Get-ChildItem $settings | Format-Table Name, Length
+          Get-Content "$settings\mixxx.cfg" -ErrorAction SilentlyContinue
+          Get-Content "$settings\mixxx.log" -ErrorAction SilentlyContinue | Select-Object -Last 150
+          if (-not (Get-Process mixxx -ErrorAction SilentlyContinue)) { throw "Mixxx is not running" }
+          Stop-Process -Name mixxx -Force
+          Start-Sleep 5
+          # Windows often enlarges to 125 percent.
+          $env:QT_SCALE_FACTOR = "1.25"
+          & "$env:RUNNER_TEMP\Test Folder\Start Mixxx Paper.bat"
+          Start-Sleep 45
+          [Windows.Forms.SendKeys]::SendWait("{ESC}")
+          Start-Sleep 30
+          Shot "scaled"
+          Stop-Process -Name mixxx -Force
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Mixxx-Paper-Windows-71654ad3e7
+          path: out
+          if-no-files-found: error
