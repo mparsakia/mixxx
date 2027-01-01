@@ -19,7 +19,7 @@
 
       <WidgetGroup>
         <Layout>stacked</Layout>
-        <Size>33f,15f</Size>
+        <Size>48f,18f</Size>
         <Children>
           <!-- invisible buttons = actual controls -->
           <WidgetGroup>
@@ -30,7 +30,7 @@
               <PushButton>
                 <ObjectName>Blank</ObjectName>
                 <TooltipId>orientation</TooltipId>
-                <Size>11f,15f</Size>
+                <Size>16f,18f</Size>
                 <NumberStates>2</NumberStates>
                 <State>
                   <Number>0</Number>
@@ -47,7 +47,7 @@
               <PushButton>
                 <ObjectName>Blank</ObjectName>
                 <TooltipId>orientation</TooltipId>
-                <Size>11f,15f</Size>
+                <Size>16f,18f</Size>
                 <NumberStates>2</NumberStates>
                 <State>
                   <Number>0</Number>
@@ -64,7 +64,7 @@
               <PushButton>
                 <ObjectName>Blank</ObjectName>
                 <TooltipId>orientation</TooltipId>
-                <Size>11f,15f</Size>
+                <Size>16f,18f</Size>
                 <NumberStates>2</NumberStates>
                 <State>
                   <Number>0</Number>
@@ -82,7 +82,7 @@
 
           <!-- Pushbutton with icons -->
           <PushButton>
-            <Size>33f,15f</Size>
+            <Size>48f,18f</Size>
             <ObjectName>Blank</ObjectName>
             <NumberStates>3</NumberStates>
             <State>

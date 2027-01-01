@@ -1141,3 +1141,20 @@ for f in masks:
     write(os.path.relpath(f, OUT), svg(496, 124, '<path fill-rule="evenodd" fill="#efefef" d="M0 0H124V124H0ZM62 1.8A60.2 60.2 0 1 0 62 122.2A60.2 60.2 0 1 0 62 1.8Z"/>'))
 for name, c in (('spinny_indicator', '#bdbdbd'), ('spinny_indicator_playing', '#ffffff')):
     write(f'paper/style/{name}.svg', svg(496, 124, f'<rect x="54.5" y="6.5" width="15" height="37" rx="7.5" fill="#000000" fill-opacity="0.35"/><rect x="57" y="9" width="10" height="32" rx="5" fill="{c}"/>'))
+
+# --- crossfader side: larger ----------------------------------------------------------------------
+# Twice the size on the screen, so that the edges are on whole pixels.
+def side_pill(active):
+    glyph = {'L': 'M-3 -5V5H4', '-': 'M-3.5 0H3.5', 'R': 'M-3.5 5V-5H.5A2.9 2.9 0 0 1 .5 .8H-3.5M.3 .8L4 5'}
+    b = f'<rect x="1" y="1" width="94" height="34" rx="8" fill="{KEY}" stroke="#bdbdbd" stroke-width="2"/>'
+    for i, k in enumerate('L-R'):
+        if k == active:
+            b += f'<rect x="{i * 32 + 2}" y="2" width="28" height="32" rx="7" fill="{"#d6d6d6" if k == "-" else PRESSED}"/>'
+        b += f'<path transform="translate({i * 32 + 16} 18) scale(1.5)" d="{glyph[k]}" fill="none" stroke="{PRIMARY if k == active else SECONDARY}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+    return SVG.format(w=96, h=36, b=b)
+for side, k in (('left', 'L'), ('mid', '-'), ('right', 'R')):
+    for kind in ('default', 'warning'):
+        write(f'paper/buttons/btn__xfader_deck_{side}_{kind}.svg', side_pill(k))
+s = open(f'{OUT}/controls/button_xfader_deck.xml').read()
+assert s.count('<Size>33f,15f</Size>') == 2 and s.count('<Size>11f,15f</Size>') == 3
+write('controls/button_xfader_deck.xml', s.replace('<Size>33f,15f</Size>', '<Size>48f,18f</Size>').replace('<Size>11f,15f</Size>', '<Size>16f,18f</Size>'))
