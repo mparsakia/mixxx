@@ -19,7 +19,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       # Commit of the build to pack.
-      BUILD: ea9697b104
+      BUILD: 324fbd5487
     steps:
       - uses: actions/checkout@v4
       - name: Get the installer
@@ -134,6 +134,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Mixxx-Paper-Windows-ea9697b104
+          name: Mixxx-Paper-Windows-324fbd5487
           path: out
           if-no-files-found: error
